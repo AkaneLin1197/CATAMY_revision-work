@@ -84,7 +84,8 @@ def add_row(kind, header, cells, src):
     # 特性词从特性列里抠出来
     words = re.findall(r"【([^】]+)】", rec["特性摘要"])
     rec["特性词"] = "、".join(w for w in words if w in
-                             ("全地形适应", "两栖", "坚韧底盘", "高射界")
+                             ("全地形适应", "两栖", "坚韧底盘", "高射界",
+                              "载员射击孔", "化学战", "可模块化组装", "牵引")
                              or w.startswith("乘员") or w.startswith("外挂步兵"))
     # 掩体从特性列里抠
     m = re.search(r"([一二三])型掩体", rec["特性摘要"])
