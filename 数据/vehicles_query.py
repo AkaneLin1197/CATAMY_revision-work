@@ -45,12 +45,13 @@ def cmd_list(args):
             print("类别只能是 mount/special/general/armor")
             return
         vs = [v for v in vs if v["类别"] == k]
-    print(pad("编号", 8) + pad("名称", 34) + pad("数值", 6) + pad("分级", 11)
-          + pad("弹开", 7) + pad("掩体", 7) + "座型")
+    print(pad("编号", 8) + pad("名称", 30) + pad("档", 13) + pad("结构", 6)
+          + pad("减伤", 6) + pad("撞击", 6) + "掩体")
     for v in vs:
-        print(pad(v["编号"], 8) + pad(v["名称"][:16], 34) + pad(v["数值"], 6)
-              + pad(v["装甲分级"], 11) + pad(v["正面弹开率"], 7)
-              + pad(v["协同掩体"], 7) + v["座型"])
+        print(pad(v["编号"], 8) + pad(v["名称"][:13], 30) + pad(v["档"], 13)
+              + pad(v["结构值"], 6) + pad(v["减伤"], 6) + pad(v["撞击值"], 6)
+              + v["协同掩体"])
+
 
 
 def cmd_show(args):
@@ -81,25 +82,36 @@ def cmd_check(args):
     bad = []
     for v in vs:
         tag = "%s %s" % (v["编号"], v["名称"][:16])
-        if not v["数值"]:
-            bad.append((tag, "缺数值"))
+        if not v["结构值"]:
+            bad.append((tag, "缺结构值"))
         if v["类别"] == "装甲":
-            for f in ("装甲分级", "正面弹开率", "协同掩体"):
+            for f in ("档", "减伤", "撞击值"):
                 if not v[f]:
                     bad.append((tag, "缺" + f))
-    # 分级与结构值的粗略合理性（只是提示，不是判定）
+        if v["类别"] != "坐骑" and not v["撞击值"]:
+            bad.append((tag, "缺撞击值"))
+    # 减伤与档位必须对得上
+    EXPECT = {"非作战车辆": 2, "作战车辆": 5, "装甲车辆": 9, "重装甲车辆": 15, "超重装甲车辆": 20}
     for v in vs:
-        if v["类别"] != "装甲" or not v["数值"].isdigit():
+        if v["类别"] == "坐骑" or not v["档"]:
             continue
-        s, g = int(v["数值"]), v["装甲分级"]
-        if g == "轻型装甲" and s > 50:
-            bad.append(("%s %s" % (v["编号"], v["名称"][:16]), "轻型装甲但结构值 %d 偏高" % s))
-        if g == "重型装甲" and s < 50:
-            bad.append(("%s %s" % (v["编号"], v["名称"][:16]), "重型装甲但结构值 %d 偏低" % s))
-        if g == "超重型装甲" and s < 100:
-            bad.append(("%s %s" % (v["编号"], v["名称"][:16]), "超重型但结构值 %d 偏低" % s))
-    # 武器：原文里有数字，字段却全空
+        want = EXPECT.get(v["档"])
+        if want is not None and v["减伤"] != str(want):
+            bad.append(("%s %s" % (v["编号"], v["名称"][:16]),
+                        "减伤 %s 与档位 %s（应 %d）不符" % (v["减伤"], v["档"], want)))
+    # 撞击值 = 结构值 × 系数（四舍五入）
+    N = {"非作战车辆": 0.5, "作战车辆": 0.8, "装甲车辆": 1, "重装甲车辆": 2, "超重装甲车辆": 4}
+    for v in vs:
+        if v["类别"] == "坐骑" or not v["档"] or not v["结构值"].isdigit():
+            continue
+        exp = int(int(v["结构值"]) * N.get(v["档"], 0) + 0.5)
+        if v["撞击值"] != str(exp):
+            bad.append(("%s %s" % (v["编号"], v["名称"][:16]),
+                        "撞击值 %s，按 %s×%s 应为 %d" % (v["撞击值"], v["结构值"], N.get(v["档"]), exp)))
+    # 武器：原文里有数字，字段却全空（撞击与特性不算）
     for w in ws:
+        if w["类型"] == "攻击" or w["武器"] == "撞击":
+            continue
         nums = ("基础值", "伤害", "穿甲", "范围伤害", "多重射击")
         if not any(w[a] for a in nums) and any(c.isdigit() for c in w["原文"]):
             bad.append(("%s %s" % (w["载具编号"], w["武器"][:16]), "原文有数字，字段未解析"))
