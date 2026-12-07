@@ -7,7 +7,8 @@
   - _交换/out/20261207_glm_地图与图例规格.md  图例结构与美术分工
   - 修订版/text/02_核心规则与子属性.md         数值口径
         地形表 02:381–398｜掩体速查 02:404–407｜环境 02:415–432｜影响半径 02:67｜高度层 02:65
-  - _交换/out/空白战术地图_15x15_底图_GLM.png   配套底图（平顶六角，列 A–O / 行 1–15）
+  - _交换/out/空白战术地图_15x15_底图_行号对位偶数列.png  配套底图（平顶六角，列 A–O / 行 1–15，
+        行号印在偶数列行首位置，「A1 = A 列第 1 格」无歧义；旧稿 ..._底图_GLM.png 按作者决定保留未动）
 
 原则：
   1. 一切区分靠图案 + 字母，不靠颜色——本书核心用法是「为每位玩家复印」（01:25–26）。
@@ -18,7 +19,7 @@
   _交换/out/地图图例_正式稿_300dpi.png
   _交换/out/地图图例_正式稿.svg
 
-署名：GEMINI
+路径按脚本位置解析：_tools/ 的上一级是仓库根，产物进 修订版/_交换/out/（与 gen_hex_map.py 同写法）。
 """
 import math
 from pathlib import Path
@@ -726,7 +727,9 @@ def build():
     assert col_l[1] <= col_m[0] and col_m[1] <= col_r[0], "列区间重叠"
 
     # ── 输出 ──────────────────────────────────────────────────────────
-    out_dir = Path(__file__).resolve().parents[1] / "out"
+    # 输出路径按脚本位置解析：_tools/ 的上一级是仓库根，产物进 修订版/_交换/out/
+    out_dir = Path(__file__).resolve().parents[1] / "_交换" / "out"
+    out_dir.mkdir(parents=True, exist_ok=True)
     png = out_dir / "地图图例_正式稿_300dpi.png"
     svg = out_dir / "地图图例_正式稿.svg"
     c.img.save(png, "PNG", dpi=(DPI, DPI))
