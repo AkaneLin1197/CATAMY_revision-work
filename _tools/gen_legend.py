@@ -54,6 +54,91 @@ TITLE_FONT = "C:/Windows/Fonts/STFANGSO.TTF"   # 仿宋，标题
 REGULAR = "C:/Windows/Fonts/msyh.ttc"          # 微软雅黑，正文
 BOLD = "C:/Windows/Fonts/msyhbd.ttc"
 
+# ── 文字转曲（--outline）所需的字体工具 ───────────────────────────────────
+# 转曲＝把文字换成矢量路径，印厂不再需要装字体（作者三问之一，备用开关）。
+# 依赖 fontTools（DSH 运行时未预装，用 `pip install fonttools` 补）。
+# 缺库或缺字时**不静默降级**：直接报错，避免交出半转曲的稿子。
+_FT_CACHE: dict = {}
+
+
+def _ft_font(path: str):
+    """取 fontTools 字体对象（带缓存）。.ttc 取第 0 号子字体。"""
+    if path in _FT_CACHE:
+        return _FT_CACHE[path]
+    try:
+        from fontTools.ttLib import TTFont, TTCollection
+    except ImportError as exc:  # pragma: no cover
+        raise SystemExit(
+            "文字转曲需要 fontTools，请先运行："
+            "python -m pip install fonttools"
+        ) from exc
+    if path.lower().endswith(".ttc"):
+        font = TTCollection(path).fonts[0]
+    else:
+        font = TTFont(path, fontNumber=0)
+    _FT_CACHE[path] = font
+    return font
+
+
+def _outline_d(value: str, size_mm: float, x: float, y: float,
+               anchor: str, role: str, bold: bool) -> str:
+    """把一行文字转成 SVG 路径数据（d 属性），坐标单位 mm。
+
+    与 <text dominant-baseline="central"> 对齐：
+      · 水平按 text-anchor（start/middle/end）定位；
+      · 垂直按 em 框中心对齐 y（与 central 基线一致）。
+    缺字直接报错，不做静默替换。
+    """
+    from fontTools.misc.transform import Transform
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+
+    path = TITLE_FONT if role == "title" else (BOLD if bold else REGULAR)
+    font = _ft_font(path)
+    upm = font["head"].unitsPerEm
+    scale = size_mm / upm
+    cmap = font.getBestCmap()
+    gs = font.getGlyphSet()
+    hmtx = font["hmtx"]
+    ascent = font["hhea"].ascent
+    descent = font["hhea"].descent          # 负值
+
+    names = []
+    missing = []
+    for ch in value:
+        gn = cmap.get(ord(ch))
+        if gn is None:
+            missing.append(ch)
+        names.append(gn)
+    if missing:
+        raise SystemExit(
+            f"转曲失败：字体 {path.rsplit('/', 1)[-1]} 缺字 "
+            f"{''.join(dict.fromkeys(missing))!r}（文本：{value[:24]!r}）"
+        )
+
+    total = sum(hmtx[gn][0] for gn in names if gn)
+    width = total * scale
+    if anchor == "middle":
+        pen_x = x - width / 2
+    elif anchor == "end":
+        pen_x = x - width
+    else:
+        pen_x = x
+    base_y = y + (ascent + descent) / 2 * scale   # central 基线
+
+    parts = []
+    for gn in names:
+        if gn and gn in gs:
+            spen = SVGPathPen(gs)
+            tpen = TransformPen(spen, Transform(scale, 0, 0, -scale, pen_x, base_y))
+            gs[gn].draw(tpen)
+            cmds = spen.getCommands()
+            if cmds:
+                parts.append(cmds)
+        if gn:
+            pen_x += hmtx[gn][0] * scale
+    return " ".join(parts)
+
 # 行首禁则：这些字符不得出现在折行后的行首（lead 12-08 决断）
 NO_LINE_START = set("」』），。、；：？！》〉】…％%" ")]},.;:?!")
 
@@ -79,12 +164,13 @@ def _u(v: float) -> str:
 class Canvas:
     """PNG + SVG 双后端。坐标系 = 画布 mm，原点在左上，y 向下。"""
 
-    def __init__(self):
+    def __init__(self, outline: bool = False):
         self.img = Image.new("RGB", (CANVAS_W, CANVAS_H), PAPER)
         self.d = ImageDraw.Draw(self.img)
         self.svg: list[str] = []
         self._clip_n = 0
         self._defs: list[str] = []
+        self.outline = outline
         self.svg.append(
             f'<svg xmlns="http://www.w3.org/2000/svg" '
             f'xmlns:xlink="http://www.w3.org/1999/xlink" '
@@ -249,6 +335,14 @@ class Canvas:
         pil_anchor = {"start": "lm", "middle": "mm", "end": "rm"}.get(anchor, "lm")
         fo = _font(px_size, bold, role)
         self.d.text((px_x, px_y), value, font=fo, fill=color, anchor=pil_anchor)
+        if self.outline:
+            # 转曲模式：只出路径，不出 <text>（印厂无需装字体）
+            d = _outline_d(value, size_mm, x, y, anchor, role, bold)
+            if d:
+                self.svg.append(
+                    f'<path d="{d}" fill="rgb{color}" fill-rule="nonzero"/>'
+                )
+            return
         fam = {"title": "FangSong", "serif": "SimSun"}.get(role, "Microsoft YaHei")
         sa = {"start": "start", "middle": "middle", "end": "end"}.get(anchor, "start")
         self.svg.append(
@@ -519,8 +613,8 @@ UNIT_STATES = [
 #  排版
 # ═════════════════════════════════════════════════════════════════════════
 
-def build():
-    c = Canvas()
+def build(outline: bool = False, suffix: str = ""):
+    c = Canvas(outline=outline)
 
     # ── 标题 ──────────────────────────────────────────────────────────
     c.text((L + R) / 2, T + 3.6, "战术地图图例", 6.4, color=INK,
@@ -730,8 +824,8 @@ def build():
     # 输出路径按脚本位置解析：_tools/ 的上一级是仓库根，产物进 修订版/_交换/out/
     out_dir = Path(__file__).resolve().parents[1] / "_交换" / "out"
     out_dir.mkdir(parents=True, exist_ok=True)
-    png = out_dir / "地图图例_正式稿_300dpi.png"
-    svg = out_dir / "地图图例_正式稿.svg"
+    png = out_dir / f"地图图例_正式稿{suffix}_300dpi.png"
+    svg = out_dir / f"地图图例_正式稿{suffix}.svg"
     c.img.save(png, "PNG", dpi=(DPI, DPI))
     body = "\n".join(c.svg)
     if c._defs:
@@ -743,4 +837,23 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+
+    ap = argparse.ArgumentParser(
+        description="地图图例页生成器（双后端：PNG + SVG）",
+        epilog="开关：--outline 出文字转曲版（印厂不需装字体）；"
+               "--suffix 后缀（转曲版用 _转曲）；--all 同时出两版",
+    )
+    ap.add_argument("--outline", action="store_true",
+                    help="文字转曲：SVG 内文字换成矢量路径")
+    ap.add_argument("--suffix", default="",
+                    help="产物文件名后缀，如 _转曲")
+    ap.add_argument("--all", action="store_true",
+                    help="同时出普通版与转曲版")
+    args = ap.parse_args()
+
+    if args.all:
+        build(outline=False, suffix="")
+        build(outline=True, suffix="_转曲")
+    else:
+        build(outline=args.outline, suffix=args.suffix)
