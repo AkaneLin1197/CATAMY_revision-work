@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="216mm" height="303mm" viewBox="0 0 216 303">
+<defs>
+<pattern id="diag" patternUnits="userSpaceOnUse" width="1.1" height="1.1" patternTransform="rotate(-45)"><rect x="0" y="0" width="0.42" height="1.1" fill="rgb(25, 25, 25)"/></pattern>
+</defs>
+<rect x="0" y="0" width="216" height="303" fill="rgb(255, 255, 255)"/>
+<text x="108" y="16.6" font-family="FangSong" font-size="6.4" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="middle" dominant-baseline="central">战术地图图例</text>
+<text x="108" y="24.2" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="middle" dominant-baseline="central">《夺宝猫奇兵》· 15×15 平顶六角格 · 一格两米</text>
+<rect x="13" y="27.5" width="190" height="14" fill="rgb(228, 228, 228)" stroke="none" stroke-width="0.25"/>
+<rect x="13" y="27.5" width="0.7" height="14" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="15.8" y="30.9" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">地形重叠时，移动消耗取最高、战术效果取最不利；同类效果不叠加。「无视掩体」只取消掩体的目标值加值，不改变三型掩体的骰子限制。</text>
+<rect x="13" y="43.7" width="190" height="116.6" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.35"/>
+<rect x="13" y="43.7" width="190" height="6.2" fill="rgb(228, 228, 228)" stroke="none" stroke-width="0.25"/>
+<line x1="13" y1="49.9" x2="203" y2="49.9" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<text x="15" y="46.8" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">符号</text>
+<text x="30" y="46.8" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">码</text>
+<text x="39" y="46.8" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">名称</text>
+<text x="73" y="46.8" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">移动消耗</text>
+<text x="88" y="46.8" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">掩体</text>
+<text x="106" y="46.8" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">战术效果</text>
+<polygon points="24,53.35 22.25,56.381 18.75,56.381 17,53.35 18.75,50.319 22.25,50.319" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<text x="29.4" y="53.35" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">K</text>
+<text x="38.4" y="53.35" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">开阔地</text>
+<text x="72.4" y="53.35" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">1</text>
+<text x="87.4" y="53.35" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无</text>
+<text x="105.4" y="53.35" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">对位于此处的目标进行远程攻击时，目标值 −10</text>
+<line x1="13" y1="56.8" x2="203" y2="56.8" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<text x="29.4" y="60.25" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">—</text>
+<text x="38.4" y="60.25" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">普通地面</text>
+<text x="72.4" y="60.25" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">1</text>
+<text x="87.4" y="60.25" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无</text>
+<text x="105.4" y="60.25" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无特殊效果。空白格即普通地面，不占符号</text>
+<line x1="13" y1="63.7" x2="203" y2="63.7" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,67.15 22.25,70.181 18.75,70.181 17,67.15 18.75,64.119 22.25,64.119" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polyline points="17.95,68.859 18.5,66.919 17.55,65.117" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="19.95,68.859 20.5,66.919 19.55,65.117" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="21.95,68.859 22.5,66.919 21.55,65.117" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29.4" y="67.15" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">C</text>
+<text x="38.4" y="67.15" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">草丛 / 灌木</text>
+<text x="72.4" y="67.15" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">2</text>
+<text x="87.4" y="67.15" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型</text>
+<text x="105.4" y="67.15" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供一型掩体；潜行具有优势</text>
+<line x1="13" y1="70.6" x2="203" y2="70.6" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,74.05 22.25,77.081 18.75,77.081 17,74.05 18.75,71.019 22.25,71.019" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polygon points="22.81,74.05 21.655,76.051 19.345,76.051 18.19,74.05 19.345,72.049 21.655,72.049" fill="rgb(228, 228, 228)" stroke="none" stroke-width="0.25"/>
+<circle cx="18.9" cy="73.55" r="0.62" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="21.1" cy="72.75" r="0.5" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="22.2" cy="74.45" r="0.66" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="20" cy="75.45" r="0.55" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="21.5" cy="75.75" r="0.44" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<text x="29.4" y="74.05" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">S</text>
+<text x="38.4" y="74.05" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">沼泽 / 浅滩</text>
+<text x="72.4" y="74.05" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">2</text>
+<text x="87.4" y="74.05" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型</text>
+<text x="105.4" y="74.05" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供一型掩体；离开时可能留下痕迹，追踪具有优势</text>
+<line x1="13" y1="77.5" x2="203" y2="77.5" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,80.95 22.25,83.981 18.75,83.981 17,80.95 18.75,77.919 22.25,77.919" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polygon points="18.12,80.34 18.588,79.248 19.602,79.794 19.29,80.574" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<polygon points="21.36,80.77 21.744,79.874 22.576,80.322 22.32,80.962" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<polygon points="19.3,82.6 19.72,81.62 20.63,82.11 20.35,82.81" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="29.4" y="80.95" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">R</text>
+<text x="38.4" y="80.95" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">瓦砾 / 废墟</text>
+<text x="72.4" y="80.95" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">1</text>
+<text x="87.4" y="80.95" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型</text>
+<text x="105.4" y="80.95" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供一型掩体；移动发出噪音，潜行具有劣势</text>
+<line x1="13" y1="84.4" x2="203" y2="84.4" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,87.85 22.25,90.881 18.75,90.881 17,87.85 18.75,84.819 22.25,84.819" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polygon points="22.81,87.85 21.655,89.851 19.345,89.851 18.19,87.85 19.345,85.849 21.655,85.849" fill="rgb(228, 228, 228)" stroke="none" stroke-width="0.25"/>
+<circle cx="18.6" cy="86.55" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="19.5" cy="86.15" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="20.3" cy="86.65" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="21.5" cy="86.25" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="22.4" cy="86.85" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="18.5" cy="87.65" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="19.4" cy="87.95" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="20.3" cy="87.55" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="21.3" cy="87.85" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="22.4" cy="88.35" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="18.6" cy="88.75" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="19.5" cy="89.25" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="20.4" cy="88.75" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="21.4" cy="89.15" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="22.3" cy="89.25" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="19.9" cy="89.85" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<circle cx="21.1" cy="89.95" r="0.22" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<text x="29.4" y="87.85" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">D</text>
+<text x="38.4" y="87.85" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">深雪 / 流沙</text>
+<text x="72.4" y="87.85" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">3</text>
+<text x="87.4" y="87.85" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型</text>
+<text x="105.4" y="87.85" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供一型掩体；移动极其困难</text>
+<line x1="13" y1="91.3" x2="203" y2="91.3" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,94.75 22.25,97.781 18.75,97.781 17,94.75 18.75,91.719 22.25,91.719" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polyline points="17.84,93.041 19.16,96.459" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="19.16,93.041 17.84,96.459" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="19.84,93.041 21.16,96.459" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="21.16,93.041 19.84,96.459" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="21.84,93.041 23.16,96.459" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="23.16,93.041 21.84,96.459" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29.4" y="94.75" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">W</text>
+<text x="38.4" y="94.75" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">铁丝网</text>
+<text x="72.4" y="94.75" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">2</text>
+<text x="87.4" y="94.75" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无</text>
+<text x="105.4" y="94.75" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">穿越需体格检定，失败受伤（失去 1 点生命）并停止移动</text>
+<line x1="13" y1="98.2" x2="203" y2="98.2" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,101.65 22.25,104.681 18.75,104.681 17,101.65 18.75,98.619 22.25,98.619" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polygon points="19,100.75 18.26,102.97 19.74,102.97" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<polygon points="21,101.45 20.26,103.37 21.74,103.37" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<polygon points="22.4,100.65 21.66,102.37 23.14,102.37" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="29.4" y="101.65" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">F</text>
+<text x="38.4" y="101.65" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">燃烧地带</text>
+<text x="72.4" y="101.65" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">2</text>
+<text x="87.4" y="101.65" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无</text>
+<text x="105.4" y="101.65" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">在范围内结束回合获得燃烧状态（每回合失去 4 点生命）</text>
+<line x1="13" y1="105.1" x2="203" y2="105.1" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,108.55 22.25,111.581 18.75,111.581 17,108.55 18.75,105.519 22.25,105.519" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<circle cx="20.5" cy="108.55" r="2.033" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<circle cx="20.5" cy="108.55" r="1.016" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<text x="29.4" y="108.55" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">T</text>
+<text x="38.4" y="108.55" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">伊钠毒雾</text>
+<text x="72.4" y="108.55" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">2</text>
+<text x="87.4" y="108.55" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无</text>
+<text x="105.4" y="108.55" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无防护者结束回合受伊钠毒素影响（每回合 2 点）</text>
+<line x1="13" y1="112" x2="203" y2="112" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,115.45 22.25,118.481 18.75,118.481 17,115.45 18.75,112.419 22.25,112.419" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<clipPath id="clip1"><polygon points="22.81,115.45 21.655,117.451 19.345,117.451 18.19,115.45 19.345,113.449 21.655,113.449"/></clipPath>
+<g clip-path="url(#clip1)"><rect x="18.203" y="113.453" width="4.572" height="3.979" fill="url(#diag)"/></g>
+<text x="29.4" y="115.45" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">M</text>
+<text x="38.4" y="115.45" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">烟雾类地形</text>
+<text x="72.4" y="115.45" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">1</text>
+<text x="87.4" y="115.45" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无</text>
+<text x="105.4" y="115.45" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">其内潜行具有优势；视线遮蔽按战场遮蔽档位计（见战场遮蔽栏）</text>
+<line x1="13" y1="118.9" x2="203" y2="118.9" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,122.35 22.25,125.381 18.75,125.381 17,122.35 18.75,119.319 22.25,119.319" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<rect x="18.005" y="121.63" width="4.99" height="1.44" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="29.4" y="122.35" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">H</text>
+<text x="38.4" y="122.35" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">矮墙 / 沙袋</text>
+<text x="72.4" y="122.35" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">翻越 2</text>
+<text x="87.4" y="122.35" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型或二型</text>
+<text x="105.4" y="122.35" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">按高度与坚固度视为一型或二型掩体</text>
+<line x1="13" y1="125.8" x2="203" y2="125.8" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,129.25 22.25,132.281 18.75,132.281 17,129.25 18.75,126.219 22.25,126.219" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polyline points="18.9,131.283 18.9,128.372 22.1,128.372 22.1,131.283" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.38" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29.4" y="129.25" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">E</text>
+<text x="38.4" y="129.25" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">窗框 / 门廊</text>
+<text x="72.4" y="129.25" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">1</text>
+<text x="87.4" y="129.25" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型</text>
+<text x="105.4" y="129.25" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供一型掩体</text>
+<line x1="13" y1="132.7" x2="203" y2="132.7" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,136.15 22.25,139.181 18.75,139.181 17,136.15 18.75,133.119 22.25,133.119" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<line x1="18.144" y1="135.15" x2="22.856" y2="135.15" stroke="rgb(25, 25, 25)" stroke-width="0.42"/>
+<line x1="18.144" y1="137.15" x2="22.856" y2="137.15" stroke="rgb(25, 25, 25)" stroke-width="0.42"/>
+<text x="29.4" y="136.15" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">G</text>
+<text x="38.4" y="136.15" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">战壕 / 堑壕</text>
+<text x="72.4" y="136.15" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">1</text>
+<text x="87.4" y="136.15" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">二型</text>
+<text x="105.4" y="136.15" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供二型掩体；壕外对壕内远程攻击具有劣势</text>
+<line x1="13" y1="139.6" x2="203" y2="139.6" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,143.05 22.25,146.081 18.75,146.081 17,143.05 18.75,140.019 22.25,140.019" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<line x1="19" y1="141.017" x2="19" y2="145.083" stroke="rgb(25, 25, 25)" stroke-width="0.24"/>
+<line x1="20.5" y1="141.017" x2="20.5" y2="145.083" stroke="rgb(25, 25, 25)" stroke-width="0.24"/>
+<line x1="22" y1="141.017" x2="22" y2="145.083" stroke="rgb(25, 25, 25)" stroke-width="0.24"/>
+<line x1="18.305" y1="141.75" x2="22.695" y2="141.75" stroke="rgb(25, 25, 25)" stroke-width="0.24"/>
+<line x1="18.305" y1="143.05" x2="22.695" y2="143.05" stroke="rgb(25, 25, 25)" stroke-width="0.24"/>
+<line x1="18.305" y1="144.35" x2="22.695" y2="144.35" stroke="rgb(25, 25, 25)" stroke-width="0.24"/>
+<text x="29.4" y="143.05" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">B</text>
+<text x="38.4" y="143.05" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">建筑物内部</text>
+<text x="72.4" y="143.05" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">1</text>
+<text x="87.4" y="143.05" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">二型</text>
+<text x="105.4" y="143.05" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供二型掩体，可能阻挡射线；对建筑外目标远程攻击具有优势</text>
+<line x1="13" y1="146.5" x2="203" y2="146.5" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,149.95 22.25,152.981 18.75,152.981 17,149.95 18.75,146.919 22.25,146.919" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polyline points="18.305,149 18.58,149.138 18.854,149.255 19.128,149.333 19.403,149.36 19.677,149.333 19.951,149.255 20.226,149.138 20.5,149 20.774,148.862 21.049,148.745 21.323,148.667 21.597,148.64 21.872,148.667 22.146,148.745 22.42,148.862 22.695,149" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18.305,151.1 18.58,151.238 18.854,151.355 19.128,151.433 19.403,151.46 19.677,151.433 19.951,151.355 20.226,151.238 20.5,151.1 20.774,150.962 21.049,150.845 21.323,150.767 21.597,150.74 21.872,150.767 22.146,150.845 22.42,150.962 22.695,151.1" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29.4" y="149.95" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">P</text>
+<text x="38.4" y="149.95" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">浅水（及膝）</text>
+<text x="72.4" y="149.95" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">2</text>
+<text x="87.4" y="149.95" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型</text>
+<text x="105.4" y="149.95" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供一型掩体</text>
+<line x1="13" y1="153.4" x2="203" y2="153.4" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<polygon points="24,156.85 22.25,159.881 18.75,159.881 17,156.85 18.75,153.819 22.25,153.819" fill="none" stroke="rgb(95, 95, 95)" stroke-width="0.28"/>
+<polyline points="18.305,155.25 18.58,155.365 18.854,155.462 19.128,155.527 19.403,155.55 19.677,155.527 19.951,155.462 20.226,155.365 20.5,155.25 20.774,155.135 21.049,155.038 21.323,154.973 21.597,154.95 21.872,154.973 22.146,155.038 22.42,155.135 22.695,155.25" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18.305,156.85 18.58,156.965 18.854,157.062 19.128,157.127 19.403,157.15 19.677,157.127 19.951,157.062 20.226,156.965 20.5,156.85 20.774,156.735 21.049,156.638 21.323,156.573 21.597,156.55 21.872,156.573 22.146,156.638 22.42,156.735 22.695,156.85" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18.305,158.45 18.58,158.565 18.854,158.662 19.128,158.727 19.403,158.75 19.677,158.727 19.951,158.662 20.226,158.565 20.5,158.45 20.774,158.335 21.049,158.238 21.323,158.173 21.597,158.15 21.872,158.173 22.146,158.238 22.42,158.335 22.695,158.45" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29.4" y="156.85" font-family="Microsoft YaHei" font-size="3.5" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">Q</text>
+<text x="38.4" y="156.85" font-family="Microsoft YaHei" font-size="3.1" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">深水（及腰以上）</text>
+<text x="72.4" y="156.85" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">3</text>
+<text x="87.4" y="156.85" font-family="Microsoft YaHei" font-size="3" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型</text>
+<text x="105.4" y="156.85" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">提供一型掩体；远程伤害减半；非水生单位近战具有劣势</text>
+<line x1="28" y1="43.7" x2="28" y2="160.3" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<line x1="37" y1="43.7" x2="37" y2="160.3" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<line x1="71" y1="43.7" x2="71" y2="160.3" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<line x1="86" y1="43.7" x2="86" y2="160.3" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<line x1="104" y1="43.7" x2="104" y2="160.3" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<text x="13" y="164.8" font-family="Microsoft YaHei" font-size="3.4" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">影响半径</text>
+<line x1="13" y1="167.4" x2="65" y2="167.4" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<text x="26" y="172.8" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="middle" dominant-baseline="central">半径 1 = 7 格</text>
+<polygon points="23.948,182.682 22.274,185.582 18.926,185.582 17.252,182.682 18.926,179.783 22.274,179.783" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="23.948,188.918 22.274,191.817 18.926,191.817 17.252,188.918 18.926,186.018 22.274,186.018" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="29.348,179.565 27.674,182.464 24.326,182.464 22.652,179.565 24.326,176.665 27.674,176.665" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="29.348,185.8 27.674,188.699 24.326,188.699 22.652,185.8 24.326,182.901 27.674,182.901" fill="rgb(25, 25, 25)" stroke="rgb(25, 25, 25)" stroke-width="0.2"/>
+<polygon points="29.348,192.035 27.674,194.935 24.326,194.935 22.652,192.035 24.326,189.136 27.674,189.136" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="34.748,182.682 33.074,185.582 29.726,185.582 28.052,182.682 29.726,179.783 33.074,179.783" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="34.748,188.918 33.074,191.817 29.726,191.817 28.052,188.918 29.726,186.018 33.074,186.018" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<text x="51" y="172.8" font-family="Microsoft YaHei" font-size="2.9" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="middle" dominant-baseline="central">半径 2 = 19 格</text>
+<polygon points="46.239,181.816 45.169,183.669 43.031,183.669 41.961,181.816 43.031,179.964 45.169,179.964" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="46.239,185.8 45.169,187.652 43.031,187.652 41.961,185.8 43.031,183.948 45.169,183.948" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="46.239,189.784 45.169,191.636 43.031,191.636 41.961,189.784 43.031,187.931 45.169,187.931" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="49.689,179.824 48.619,181.677 46.48,181.677 45.411,179.824 46.48,177.972 48.619,177.972" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="49.689,183.808 48.619,185.661 46.48,185.661 45.411,183.808 46.48,181.956 48.619,181.956" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="49.689,187.792 48.619,189.644 46.48,189.644 45.411,187.792 46.48,185.939 48.619,185.939" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="49.689,191.776 48.619,193.628 46.48,193.628 45.411,191.776 46.48,189.923 48.619,189.923" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="53.139,177.833 52.069,179.685 49.931,179.685 48.861,177.833 49.931,175.98 52.069,175.98" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="53.139,181.816 52.069,183.669 49.931,183.669 48.861,181.816 49.931,179.964 52.069,179.964" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="53.139,185.8 52.069,187.652 49.931,187.652 48.861,185.8 49.931,183.948 52.069,183.948" fill="rgb(25, 25, 25)" stroke="rgb(25, 25, 25)" stroke-width="0.2"/>
+<polygon points="53.139,189.784 52.069,191.636 49.931,191.636 48.861,189.784 49.931,187.931 52.069,187.931" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="53.139,193.767 52.069,195.62 49.931,195.62 48.861,193.767 49.931,191.915 52.069,191.915" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="56.589,179.824 55.52,181.677 53.381,181.677 52.311,179.824 53.381,177.972 55.52,177.972" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="56.589,183.808 55.52,185.661 53.381,185.661 52.311,183.808 53.381,181.956 55.52,181.956" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="56.589,187.792 55.52,189.644 53.381,189.644 52.311,187.792 53.381,185.939 55.52,185.939" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="56.589,191.776 55.52,193.628 53.381,193.628 52.311,191.776 53.381,189.923 55.52,189.923" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="60.039,181.816 58.969,183.669 56.831,183.669 55.761,181.816 56.831,179.964 58.969,179.964" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="60.039,185.8 58.969,187.652 56.831,187.652 55.761,185.8 56.831,183.948 58.969,183.948" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<polygon points="60.039,189.784 58.969,191.636 56.831,191.636 55.761,189.784 56.831,187.931 58.969,187.931" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.26"/>
+<text x="13" y="197.8" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">范围按影响半径计算：半径 1 是中心格加</text>
+<text x="13" y="201.6" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">周围一圈，共 7 格；半径 2 是 19 格。地</text>
+<text x="13" y="205.4" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">格有六个相邻方向：左、右、左上、右上、</text>
+<text x="13" y="209.2" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">左下、右下，垂直方向另计。</text>
+<text x="69" y="164.8" font-family="Microsoft YaHei" font-size="3.4" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">环境效果</text>
+<line x1="69" y1="167.4" x2="115" y2="167.4" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<text x="69" y="172.3" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">同一时刻只取最不利的一档，不叠加。</text>
+<text x="69" y="177.3" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无</text>
+<text x="78.5" y="177.3" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">—</text>
+<text x="88" y="177.3" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">无风的阴天、多云</text>
+<text x="69" y="187.3" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">轻度</text>
+<text x="78.5" y="187.3" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">+10</text>
+<text x="88" y="187.3" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">晴朗直射／小雨／薄雾</text>
+<text x="88" y="190.6" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">／小雪／黄昏／大风</text>
+<text x="69" y="197.3" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">重度</text>
+<text x="78.5" y="197.3" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">+20</text>
+<text x="88" y="197.3" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">大雨／浓雾／暴雪／深</text>
+<text x="88" y="200.6" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">夜／强风／暴风</text>
+<line x1="69" y1="204.2" x2="115" y2="204.2" stroke="rgb(185, 185, 185)" stroke-width="0.18"/>
+<text x="69" y="207.8" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">战场遮蔽</text>
+<text x="115" y="207.8" font-family="Microsoft YaHei" font-size="2.4" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="end" dominant-baseline="central">与掩体加值叠加</text>
+<text x="70" y="213.4" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">烟幕（手持烟幕罐、</text>
+<text x="104" y="213.4" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">重度 +20</text>
+<text x="70" y="216.8" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">发烟弹）</text>
+<text x="70" y="223.8" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">火焰与燃烧地带；</text>
+<text x="104" y="223.8" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">轻度 +10</text>
+<text x="70" y="227.2" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">扬尘、碎屑、建筑倒塌后的粉尘</text>
+<text x="119" y="164.8" font-family="Microsoft YaHei" font-size="3.4" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">掩体</text>
+<line x1="119" y1="167.4" x2="203" y2="167.4" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<text x="120" y="174.8" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">无符号</text>
+<text x="131" y="172.8" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">开阔地</text>
+<text x="131" y="177" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">远程攻击目标值 −10</text>
+<text x="120" y="181" font-family="Microsoft YaHei" font-size="2.4" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">平地、无遮蔽的街面</text>
+<rect x="120.5" y="186.25" width="8" height="2.3" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.42"/>
+<text x="131" y="185.4" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">一型掩体</text>
+<text x="131" y="189.6" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">远程攻击目标值 +15</text>
+<text x="120" y="193.6" font-family="Microsoft YaHei" font-size="2.4" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">弹坑、洼地、窗框、低土堆、草丛</text>
+<clipPath id="clip2"><rect x="120.5" y="198.85" width="8" height="2.3" rx="1.15"/></clipPath>
+<g clip-path="url(#clip2)"><rect x="120.481" y="198.882" width="8.043" height="2.286" fill="url(#diag)"/></g>
+<rect x="120.5" y="198.85" width="8" height="2.3" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.42"/>
+<text x="131" y="198" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">二型掩体</text>
+<text x="131" y="202.2" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">远程攻击目标值 +30</text>
+<text x="120" y="206.2" font-family="Microsoft YaHei" font-size="2.4" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">沙袋墙、矮墙、战壕、载具侧面、建筑内部</text>
+<rect x="120.5" y="211.45" width="8" height="2.3" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="131" y="210.6" font-family="Microsoft YaHei" font-size="3" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">三型掩体</text>
+<text x="131" y="214.8" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">远程攻击目标值 +50</text>
+<text x="120" y="218.8" font-family="Microsoft YaHei" font-size="2.4" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">坚固工事射击孔、坦克内部</text>
+<text x="119" y="226.7" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">三型掩体：只有骰子本身掷出 96–100 才能</text>
+<text x="119" y="230.3" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">命中。</text>
+<text x="13" y="240.2" font-family="Microsoft YaHei" font-size="3.4" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">单位标记</text>
+<line x1="13" y1="242.8" x2="125" y2="242.8" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<text x="125" y="240.2" font-family="Microsoft YaHei" font-size="2.6" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="end" dominant-baseline="central">颜色只作辅助，一切区分靠图案与填充</text>
+<text x="13" y="248.2" font-family="Microsoft YaHei" font-size="2.7" font-weight="bold" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">圆环 = 人员单位</text>
+<circle cx="21" cy="255.7" r="2.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<circle cx="21" cy="255.7" r="2.42" fill="rgb(25, 25, 25)" stroke="rgbNone" stroke-width="0.3"/>
+<text x="26.4" y="254.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">玩家单位</text>
+<text x="26.4" y="257.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">实心</text>
+<circle cx="47" cy="255.7" r="2.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<path d="M 47 253.28 A 2.42 2.42 0 0 0 47 258.12 Z" fill="rgb(25, 25, 25)"/>
+<text x="52.4" y="254.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">友军单位</text>
+<text x="52.4" y="257.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">左半填充</text>
+<circle cx="73" cy="255.7" r="2.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<text x="78.4" y="254.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">中立单位</text>
+<text x="78.4" y="257.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">空心</text>
+<circle cx="99" cy="255.7" r="2.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<polyline points="97.758,254.458 100.242,256.942" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.242,254.458 97.758,256.942" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="104.4" y="254.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">敌对单位</text>
+<text x="104.4" y="257.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">空心 + ×</text>
+<text x="13" y="264.2" font-family="Microsoft YaHei" font-size="2.7" font-weight="bold" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">菱形 = 载具单位</text>
+<polygon points="21,268.19 24.51,271.7 21,275.21 17.49,271.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<polygon points="21,269.173 23.527,271.7 21,274.227 18.473,271.7" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="26.4" y="270.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">玩家载具</text>
+<text x="26.4" y="273.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">实心</text>
+<polygon points="47,268.19 50.51,271.7 47,275.21 43.49,271.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<polygon points="47,269.173 47,271.7 47,274.227 44.473,271.7" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="52.4" y="270.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">友军载具</text>
+<text x="52.4" y="273.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">左半填充</text>
+<polygon points="73,268.19 76.51,271.7 73,275.21 69.49,271.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<text x="78.4" y="270.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">中立载具</text>
+<text x="78.4" y="273.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">空心</text>
+<polygon points="99,268.19 102.51,271.7 99,275.21 95.49,271.7" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.62"/>
+<polyline points="97.812,270.512 100.188,272.888" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="100.188,270.512 97.812,272.888" fill="none" stroke="rgb(25, 25, 25)" stroke-width="0.45" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="104.4" y="270.1" font-family="Microsoft YaHei" font-size="2.8" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">敌对载具</text>
+<text x="104.4" y="273.7" font-family="Microsoft YaHei" font-size="2.3" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">空心 + ×</text>
+<text x="129" y="240.2" font-family="Microsoft YaHei" font-size="3.4" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">高度层</text>
+<line x1="129" y1="242.8" x2="203" y2="242.8" stroke="rgb(25, 25, 25)" stroke-width="0.3"/>
+<text x="129" y="248.2" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">▲ 高一层</text>
+<text x="144" y="248.2" font-family="Microsoft YaHei" font-size="2.7" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">屋顶、二楼、胸墙</text>
+<text x="129" y="253.7" font-family="Microsoft YaHei" font-size="2.9" font-weight="bold" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">▼ 低一层</text>
+<text x="144" y="253.7" font-family="Microsoft YaHei" font-size="2.7" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">战壕、弹坑、地下室</text>
+<text x="129" y="259.2" font-family="Microsoft YaHei" font-size="2.5" font-weight="normal" fill="rgb(95, 95, 95)" text-anchor="start" dominant-baseline="central">写在单位标记旁，垂直方向另计。</text>
+<rect x="13" y="278.2" width="190" height="11.8" fill="rgb(228, 228, 228)" stroke="none" stroke-width="0.25"/>
+<rect x="13" y="278.2" width="0.7" height="11.8" fill="rgb(25, 25, 25)" stroke="none" stroke-width="0.25"/>
+<text x="15.8" y="281.8" font-family="Microsoft YaHei" font-size="2.7" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central">占多格的单位按尺寸换算：一辆军车往往占有 4 格以上。坐标看地图图框边缘的列标与行标，格内留给地形符号与手写标记。行号印在偶数列一侧；A1 指</text>
+<text x="15.8" y="285.8" font-family="Microsoft YaHei" font-size="2.7" font-weight="normal" fill="rgb(25, 25, 25)" text-anchor="start" dominant-baseline="central"> A 列第 1 格。</text>
+<line x1="2" y1="3" x2="0" y2="3" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+<line x1="3" y1="2" x2="3" y2="0" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+<line x1="214" y1="3" x2="216" y2="3" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+<line x1="213" y1="2" x2="213" y2="0" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+<line x1="2" y1="300" x2="0" y2="300" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+<line x1="3" y1="301" x2="3" y2="303" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+<line x1="214" y1="300" x2="216" y2="300" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+<line x1="213" y1="301" x2="213" y2="303" stroke="rgb(25, 25, 25)" stroke-width="0.25"/>
+</svg>
