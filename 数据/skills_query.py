@@ -9,10 +9,14 @@
   python skills_query.py list <系>         按系列出
 
 数据源：技能.csv（由 07 章总表 144 行 + 正文条目机械解析生成，见 rev_tmp/skills_build.py）。
-字段口径：
-  类型 = 通用 / 军种限定 / 身份限定（按正文技能名后括号标签客观判定，无臆造主动/被动）
+字段口径（lead 12-09 钉死）：
+  类型 = 通用 / 军种限定 / 兵种类别 / 身份限定 / 混合（按正文技能名后括号标签判定）
+         军种限定=具体军种名；兵种类别=步兵/骑兵（G-新94/116，不并入身份）；
+         身份限定=军官/精锐部队；需求…不参与分类；多类别=混合。不填主动/被动（正文没标）。
+  标签原文 = 技能名后括号串一字不改（含需求…），供复核回滚
   成本或解锁条件 = 总表「前置」列原文
-  效果摘要 = 正文条目首句（规则描述，不含引号台词与 flavor；完整效果看正文锚点）
+  效果摘要 = 正文条目首段原意压缩（不改写、不发明；完整效果看正文锚点）
+  正文锚点 = 07:行号
 """
 import csv
 import os
@@ -110,6 +114,11 @@ def cmd_check(args):
     for w in ws:
         if not w["技能名"] or not w["效果摘要"] or not w["正文锚点"]:
             bad.append("%s 字段缺失" % w["技能名"])
+        if w["类型"] not in VALID_TYPES:
+            bad.append("%s 类型非法(%s)" % (w["技能名"], w["类型"]))
+    print("\n类型分布：%s" % dict(Counter(w["类型"] for w in ws)))
+    print("标签原文非空：%d 条（含需求标签，一字不改）"
+          % len([w for w in ws if w["标签原文"]]))
     # 档位例外交叉验证：操作系 3 档应 5、6 档应 6；其余 3 档 6、6 档 5
     op = Counter(int(w["档位/等级"]) for w in ws if w["系"] == "操作")
     print("\n档位例外核验：操作系 3档=%d（期望5）、6档=%d（期望6）；其余五系 3档各6、6档各5（见上表）"
@@ -120,6 +129,21 @@ def cmd_check(args):
             print("  -", b)
         sys.exit(1)
     print("\n✅ 计数与档位校验通过（含操作系 7/5/6/4/2 例外）")
+
+
+def cmd_tags(args):
+    ws = load()
+    print("== 标签原文反查（类型 ← 标签，含需求标签）==")
+    print(pad("类型", 10) + pad("标签原文", 40) + "技能名")
+    for w in ws:
+        if w["标签原文"]:
+            print(pad(w["类型"], 10) + pad(w["标签原文"][:19], 40) + w["技能名"])
+    if args:
+        key = args[0]
+        hits = [w for w in ws if key in w["标签原文"]]
+        print("\n筛选「%s」：%d 条" % (key, len(hits)))
+        for w in hits[:20]:
+            print("  %s %s %s" % (w["技能名"], w["类型"], w["标签原文"]))
 
 
 def cmd_show(args):
@@ -148,10 +172,13 @@ def cmd_list(args):
               + pad(w["类型"], 10) + pad(w["成本或解锁条件"][:6], 14) + w["正文锚点"])
 
 
+VALID_TYPES = {"通用", "军种限定", "兵种类别", "身份限定", "混合"}
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     rest = sys.argv[2:]
-    table = {"dist": cmd_dist, "dup": cmd_dup, "check": cmd_check, "show": cmd_show, "list": cmd_list}
+    table = {"dist": cmd_dist, "dup": cmd_dup, "check": cmd_check, "show": cmd_show,
+             "list": cmd_list, "tags": cmd_tags}
     if cmd not in table:
         print(__doc__)
     else:
