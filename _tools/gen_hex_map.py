@@ -49,15 +49,23 @@ for q in range(COLS):
         d.polygon(hex_points(cx, cy), outline=LINE, width=2)
 
 # —— 坐标标签：列 A–O 上方；行 1–15 左右两侧 ——
+# 行号印在偶数列（A、C、E…）所在行首位置：odd-q 偏移下奇数列下移半格，
+# 行号若取奇偶中间位，A1 那排会既不属 A 列也不属 B 列（读者易混）。
+# 对准偶数列后「A1 = A 列第 1 格」无歧义。
 letters = "ABCDEFGHIJKLMNO"
 for q in range(COLS):
     cx = MX + S + 1.5 * S * q
     d.text((cx, MY - 52), letters[q], fill=DARK, font=f_label, anchor="mm")
 for r in range(ROWS):
-    cy_even = MY + SQ3 / 2.0 * S + SQ3 * S * r
-    y = cy_even + (SQ3 / 2.0 * S) / 2.0   # 奇偶列平均行位，标签取视觉中线
-    d.text((MX - 58, y), str(r + 1), fill=DARK, font=f_label, anchor="mm")
-    d.text((W - 108, y), str(r + 1), fill=DARK, font=f_label, anchor="mm")
+    cy_even = MY + SQ3 / 2.0 * S + SQ3 * S * r   # 偶数列（q=0, A 列）该行的 y
+    d.text((MX - 58, cy_even), str(r + 1), fill=DARK, font=f_label, anchor="mm")
+    d.text((W - 108, cy_even), str(r + 1), fill=DARK, font=f_label, anchor="mm")
+
+# —— 图框边注明行号对位 ——
+d.text((MX - 58, MY - 52), "行号对准偶数列", fill=(120, 120, 120),
+       font=f_sign, anchor="mm")
+d.text((W - 108, MY - 52), "行号对准偶数列", fill=(120, 120, 120),
+       font=f_sign, anchor="mm")
 
 # —— 标题与署名 ——
 d.text((W / 2, 56), "空白战术地图（15×15 六角格 · 平顶 · 列 A–O / 行 1–15）",
@@ -68,7 +76,9 @@ d.text((W - 60, H - 46),
 d.text((60, H - 46),
        "地形与单位图例：见配套图例稿（GEMINI）",
        fill=(120, 120, 120), font=f_sign, anchor="lm")
-
-out = r"E:\documents_txtandword\_交换\out\空白战术地图_15x15_底图_GLM.png"
+d.text((60, H - 78),
+       "行号对准偶数列：A1 指 A 列第 1 格",
+       fill=(120, 120, 120), font=f_sign, anchor="lm")
+out = r"E:\documents_txtandword\_交换\out\空白战术地图_15x15_底图_行号对位偶数列.png"
 img.save(out, "PNG")
 print("saved:", out, img.size)
