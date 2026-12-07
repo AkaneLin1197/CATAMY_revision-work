@@ -69,4 +69,4 @@
 
 - 状态：`修订版/工单/当前状态与断点.md`
 - 口径：`修订版/工单/口径与裁定索引.md`
-- 交接：`_交换/out/YYYYMMDD_lead_给GEMINI_*.md`（日期最大者为准）
+- 交接：`修订版/_交换/out/YYYYMMDD_lead_给GEMINI_*.md`（日期最大者为准）
