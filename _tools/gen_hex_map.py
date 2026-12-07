@@ -8,6 +8,7 @@
 署名：GLM
 """
 import math
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 S = 78.0                     # 六角外接圆半径（中心到角）
@@ -65,6 +66,9 @@ d.text((W / 2, 56), "空白战术地图（15×15 六角格 · 平顶 · 列 A–
        fill=DARK, font=f_title, anchor="mm")
 # 底图只印产品本身：标题、坐标标签、网格。署名、生成工具、日期、
 # 协作署名一律不进成品；坐标读法由配套图例页承载。
-out = r"E:\documents_txtandword\_交换\out\空白战术地图_15x15_底图_行号对位偶数列.png"
+# 输出路径按脚本位置解析：_tools/ 的上一级是仓库根，产物进 修订版/_交换/out/
+OUT_DIR = Path(__file__).resolve().parents[1] / "_交换" / "out"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+out = str(OUT_DIR / "空白战术地图_15x15_底图_行号对位偶数列.png")
 img.save(out, "PNG")
 print("saved:", out, img.size)
