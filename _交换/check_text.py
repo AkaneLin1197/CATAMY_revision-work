@@ -18,8 +18,7 @@
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
-TEXT = ROOT / "修订版" / "text"
+TEXT = Path(__file__).resolve().parents[1] / "text"
 
 # ── 1 术语黑名单 ──
 TERMS = {
