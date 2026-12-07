@@ -15,7 +15,7 @@ SQ3 = math.sqrt(3.0)
 COLS, ROWS = 15, 15
 MX, MY = 150.0, 170.0        # 网格左上留白
 W = int(MX + S + 1.5 * S * (COLS - 1) + S + 190)
-H = int(MY + 15.5 * SQ3 * S + 150)
+H = int(MY + 15.5 * SQ3 * S + 30)   # 底部只留网格余量，不留注记带
 
 img = Image.new("RGB", (W, H), "white")
 d = ImageDraw.Draw(img)
@@ -33,7 +33,6 @@ def font(size):
 
 f_title = font(46)
 f_label = font(30)
-f_sign  = font(24)
 
 def hex_points(cx, cy):
     """平顶六角：角在 0°/60°/…/300°（顶边为平边）"""
@@ -61,24 +60,11 @@ for r in range(ROWS):
     d.text((MX - 58, cy_even), str(r + 1), fill=DARK, font=f_label, anchor="mm")
     d.text((W - 108, cy_even), str(r + 1), fill=DARK, font=f_label, anchor="mm")
 
-# —— 图框边注明行号对位 ——
-d.text((MX - 58, MY - 52), "行号对准偶数列", fill=(120, 120, 120),
-       font=f_sign, anchor="mm")
-d.text((W - 108, MY - 52), "行号对准偶数列", fill=(120, 120, 120),
-       font=f_sign, anchor="mm")
-
-# —— 标题与署名 ——
+# —— 标题 ——
 d.text((W / 2, 56), "空白战术地图（15×15 六角格 · 平顶 · 列 A–O / 行 1–15）",
        fill=DARK, font=f_title, anchor="mm")
-d.text((W - 60, H - 46),
-       "底图生成：GLM（Python/Pillow）· 2026-12-07 · 《夺宝猫奇兵》修订项目",
-       fill=(120, 120, 120), font=f_sign, anchor="rm")
-d.text((60, H - 46),
-       "地形与单位图例：见配套图例稿（GEMINI）",
-       fill=(120, 120, 120), font=f_sign, anchor="lm")
-d.text((60, H - 78),
-       "行号对准偶数列：A1 指 A 列第 1 格",
-       fill=(120, 120, 120), font=f_sign, anchor="lm")
+# 底图只印产品本身：标题、坐标标签、网格。署名、生成工具、日期、
+# 协作署名一律不进成品；坐标读法由配套图例页承载。
 out = r"E:\documents_txtandword\_交换\out\空白战术地图_15x15_底图_行号对位偶数列.png"
 img.save(out, "PNG")
 print("saved:", out, img.size)
