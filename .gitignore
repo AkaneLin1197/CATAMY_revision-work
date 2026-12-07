@@ -1,1 +1,11 @@
 rev_tmp/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.lock
+debug.log
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
