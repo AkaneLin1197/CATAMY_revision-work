@@ -10,3 +10,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 z_txt/
+
+# 美术素材派生物：脚本(_tools/)入库，成图只留本地
+_交换/out/美术素材_*/
