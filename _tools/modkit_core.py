@@ -193,6 +193,10 @@ class Page:
         self.audit = {"panels": [], "texts": [], "shapes": [], "tags": []}
         self._panel_stack: list[str] = []
         self._panel_content_bottom: dict[str, float] = {}
+        self._content_bottom_override: dict[str, float] = {}
+        self._clip_stack: list[tuple] = []
+        self._save_d = None
+        self._clip_n = 0
         self.svg.append(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{_u(PRINT_W_MM)}mm" '
             f'height="{_u(PRINT_H_MM)}mm" viewBox="0 0 {_u(PRINT_W_MM)} {_u(PRINT_H_MM)}">'
@@ -245,6 +249,20 @@ class Page:
             f'<g data-panel="{_esc(name)}" data-x1="{_u(x1)}" data-y1="{_u(y1)}" '
             f'data-x2="{_u(x2)}" data-y2="{_u(y2)}">'
         )
+
+    def set_content_bottom(self, panel_name: str, y: float):
+        """声明某面板的「内容区底边」。
+
+        用途：4-up 拼版的卡**必须等高**（裁切才对齐），但卡内内容多的
+        少——「面板底 − 内容末行」会误判成大片空白。
+        声明内容区底边后，空白判定以**内容区底边**为准：
+        内容填满内容区即算通过，格子里余下的空当属于拼版留白。
+
+        ⚠️ 这个声明必须**落进成品 SVG**（data-content-bottom），
+        否则成品复核脚本 check_modkit.py 看不到它，会把拼版留白误判成空白超标。
+        （回填在 save() 里做——此处面板组可能跨多行拼接，不便就地改。）
+        """
+        self._content_bottom_override[panel_name] = y
 
     def close_panel(self):
         self.svg.append("</g>")
@@ -331,6 +349,93 @@ class Page:
         self._rec_shape(cx - rx, cy - ry, cx + rx, cy + ry, "ellipse",
                         w if stroke else 0.0, fill, role)
 
+    def arc(self, cx, cy, rx, ry, start_deg, end_deg, *, color=INK, w=0.25,
+            role="shape"):
+        """椭圆弧（Pillow 的 arc 同名函数；SVG 用 A 弧命令）。
+
+        角度按 Pillow 约定：0° 在 3 点钟方向，顺时针为正。
+        SVG 的 y 轴向下，故需翻转符号。
+        """
+        self._check_bounds(cx - rx, cy - ry, cx + rx, cy + ry, "arc")
+        s = math.radians(start_deg)
+        e = math.radians(end_deg)
+        x1 = cx + rx * math.cos(s)
+        y1 = cy - ry * math.sin(s)          # 翻转：Pillow 顺时针 → SVG 逆时针
+        x2 = cx + rx * math.cos(e)
+        y2 = cy - ry * math.sin(e)
+        large = 1 if (end_deg - start_deg) % 360 > 180 else 0
+        sweep = 0
+        self.d.arc([round((cx - rx) * PX_PER_MM), round((cy - ry) * PX_PER_MM),
+                    round((cx + rx) * PX_PER_MM), round((cy + ry) * PX_PER_MM)],
+                   start_deg, end_deg, fill=color, width=max(1, round(w * PX_PER_MM)))
+        self.svg.append(
+            f'<path d="M {_u(x1)} {_u(y1)} A {_u(rx)} {_u(ry)} 0 {large} {sweep} '
+            f'{_u(x2)} {_u(y2)}" fill="none" stroke="{_rgb(color)}" '
+            f'stroke-width="{_u(w)}" stroke-linecap="round"/>'
+        )
+        self._rec_shape(cx - rx, cy - ry, cx + rx, cy + ry, "arc", w, None, role)
+
+    def rounded_rect(self, x1, y1, x2, y2, radius=1.0, *, fill=None, stroke=None,
+                     w=0.25, role="shape"):
+        """圆角矩形（Pillow 圆角半径按像素给，SVG 用 rx/ry）。"""
+        self._check_bounds(x1, y1, x2, y2, "rounded_rect")
+        r_px = max(1, round(radius * PX_PER_MM))
+        p1 = (round(x1 * PX_PER_MM), round(y1 * PX_PER_MM))
+        p2 = (round(x2 * PX_PER_MM), round(y2 * PX_PER_MM))
+        if fill:
+            self.d.rounded_rectangle((p1[0], p1[1], p2[0], p2[1]), radius=r_px,
+                                     fill=fill)
+        if stroke:
+            self.d.rounded_rectangle((p1[0], p1[1], p2[0], p2[1]), radius=r_px,
+                                     outline=stroke, width=max(1, round(w * PX_PER_MM)))
+        self.svg.append(
+            f'<rect x="{_u(x1)}" y="{_u(y1)}" width="{_u(x2 - x1)}" '
+            f'height="{_u(y2 - y1)}" rx="{_u(radius)}" ry="{_u(radius)}"'
+            + (f' fill="{_rgb(fill)}"' if fill else ' fill="none"')
+            + (f' stroke="{_rgb(stroke)}" stroke-width="{_u(w)}"' if stroke else "")
+            + "/>"
+        )
+        self._rec_shape(x1, y1, x2, y2, "rrect", w if stroke else 0.0, fill, role)
+
+    # -- 裁剪组 ----------------------------------------------------------
+    def push_clip_shape(self, pts, clip_id: str):
+        """开一个按多边形裁剪的组（SVG clipPath）。
+
+        用途：袖标的斜贯色带要**裁在盾形轮廓内**——
+        旧稿用遮罩合成实现，矢量重画必须显式裁，否则色带会伸出盾外。
+        """
+        pts_s = " ".join(f"{_u(x)},{_u(y)}" for x, y in pts)
+        self.svg.append(
+            f'<clipPath id="{_esc(clip_id)}"><polygon points="{pts_s}"/></clipPath>'
+        )
+        self.svg.append(f'<g clip-path="url(#{_esc(clip_id)})">')
+        self._clip_n += 1
+        # 位图后端：用遮罩实现同样的裁剪——
+        # 裁剪层与画布同模式（RGB），合成时按遮罩 paste。
+        from PIL import ImageDraw as _ID
+        mask = Image.new("L", (CANVAS_W, CANVAS_H), 0)
+        _ID.Draw(mask).polygon(
+            [(round(x * PX_PER_MM), round(y * PX_PER_MM)) for x, y in pts], fill=255)
+        layer = Image.new("RGB", (CANVAS_W, CANVAS_H), PAPER)
+        self._clip_stack.append((mask, layer))
+        self._save_d = self.d
+        self.d = ImageDraw.Draw(layer)
+
+    def pop_clip_shape(self):
+        """结束裁剪组：把裁剪层按遮罩合成回画面。
+
+        ⚠️ 必须用 `paste(layer, (0,0), mask)`——用 alpha_composite 会把
+        遮罩外的透明像素也合成进去，裁剪等于没做。
+        """
+        self.svg.append("</g>")
+        if self._clip_n:
+            self._clip_n -= 1
+        if self._clip_stack:
+            mask, layer = self._clip_stack.pop()
+            self.d = self._save_d
+            self.img.paste(layer, (0, 0), mask)
+            self.d = ImageDraw.Draw(self.img)
+
     # -- 文字度量 ----------------------------------------------------------
     def text_w(self, value: str, size_mm: float, bold: bool = False,
                role: str = "body") -> float:
@@ -394,22 +499,55 @@ class Page:
             return
         fam = {"title": "FangSong", "serif": "SimSun"}.get(role, "Microsoft YaHei")
         sa = {"start": "start", "middle": "middle", "end": "end"}.get(anchor, "start")
+        # 文本带上几何属性——成品复核脚本（check_modkit.py）要**只凭成品 SVG**
+        # 复算「压字 / 越面板 / 字号 / 缩印」四条，不能依赖生成期的内存数据。
         self.svg.append(
             f'<text x="{_u(x)}" y="{_u(y)}" font-family="{fam}" '
             f'font-size="{_u(size_mm)}" font-weight="{"bold" if bold else "normal"}" '
             f'fill="{_rgb(color)}" text-anchor="{sa}" '
-            f'dominant-baseline="central">{_esc(value)}</text>'
+            f'dominant-baseline="central" '
+            f'data-bbox="{_u(bb[0] / PX_PER_MM)},{_u(bb[1] / PX_PER_MM)},'
+            f'{_u(bb[2] / PX_PER_MM)},{_u(bb[3] / PX_PER_MM)}" '
+            f'data-size="{_u(size_mm)}" data-role="{_esc(role)}" '
+            f'data-panel="{_esc(self._panel_stack[-1] if self._panel_stack else "")}">'
+            f'{_esc(value)}</text>'
         )
 
     # -- 输出 --------------------------------------------------------------
     def save(self, png_path: Path, svg_path: Path, audit_path: Path | None = None):
         png_path.parent.mkdir(parents=True, exist_ok=True)
         self.img.save(png_path, dpi=(DPI, DPI))
-        svg_path.write_text("\n".join(self.svg) + "\n", encoding="utf-8")
+        svg_path.write_text("\n".join(self._svg_with_content_bottom()) + "\n",
+                            encoding="utf-8")
         if audit_path:
             import json
             audit_path.write_text(
                 json.dumps(self.audit, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def _svg_with_content_bottom(self) -> list[str]:
+        """把「内容区底边」回填进 SVG 的面板组。
+
+        成品复核脚本 check_modkit.py 只凭成品 SVG 复算七条硬约束，
+        必须能读到这项声明——否则 4-up 拼版的留白会被误判成空白超标。
+        """
+        if not self._content_bottom_override:
+            return self.svg
+        out = list(self.svg)
+        for name, y in self._content_bottom_override.items():
+            marker = f'data-panel="{_esc(name)}"'
+            for i, line in enumerate(out):
+                if marker in line and "data-content-bottom" not in line:
+                    # 面板组可能是跨行拼接，属性加在 data-y2="..." 之后
+                    out[i] = line.replace('data-y2="', 'data-y2="', 1)
+                    # 若本行以 ">" 结尾，直接插入属性
+                    if line.rstrip().endswith(">"):
+                        out[i] = line.rstrip()[:-1].rstrip() + \
+                            f' data-content-bottom="{_u(y)}">'
+                    else:
+                        # 续行：在下一行开头前插入
+                        out.insert(i + 1, f' data-content-bottom="{_u(y)}"')
+                    break
+        return out
 
 
 # ═════════════════════════════════════════════════════════════════════════
@@ -1116,7 +1254,9 @@ class Check:
             bottom = self.page._panel_content_bottom.get(p["name"])
             if bottom is None:
                 continue     # 面板内没有文字（如纯色块栏），不判
-            gap = p["y2"] - bottom
+            # 内容区底边可被覆盖声明（4-up 拼版：卡等高但内容区按内容算）
+            limit = self.page._content_bottom_override.get(p["name"], p["y2"])
+            gap = limit - bottom
             if gap > self.max_panel_gap + 0.01:
                 bad += 1
                 gap_px = round(gap / 25.4 * DPI)
