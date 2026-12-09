@@ -116,6 +116,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -125,6 +126,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -134,6 +136,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -143,6 +146,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -152,6 +156,7 @@
           "hp": 13,
           "maxhp": 13,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -161,6 +166,7 @@
           "hp": 13,
           "maxhp": 13,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -170,6 +176,7 @@
           "hp": 10,
           "maxhp": 10,
           "down": 0,
+          "fate": null,
           "status": []
         }
       ]
@@ -439,6 +446,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -448,6 +456,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -457,6 +466,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -466,6 +476,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -475,6 +486,7 @@
           "hp": 6,
           "maxhp": 13,
           "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -486,6 +498,7 @@
           "hp": 13,
           "maxhp": 13,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -495,6 +508,7 @@
           "hp": 0,
           "maxhp": 10,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -792,6 +806,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -801,6 +816,7 @@
           "hp": 20,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -810,6 +826,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -819,6 +836,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -828,6 +846,7 @@
           "hp": 0,
           "maxhp": 13,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -839,6 +858,7 @@
           "hp": 0,
           "maxhp": 13,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -850,6 +870,7 @@
           "hp": 0,
           "maxhp": 10,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]

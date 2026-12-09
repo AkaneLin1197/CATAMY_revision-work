@@ -1,0 +1,30 @@
+{"type": "battle_start", "seq": 1, "seed": 20261208, "players": ["掷弹兵", "猎骑兵", "战斗工兵", "医疗兵"], "enemies": ["伊萨征召兵 #1", "伊萨征召兵 #2", "伊萨征召兵 #3", "伊萨征召兵 #4", "伊萨征召兵 #5"], "grid_mode": "one_d", "max_rounds": 20}
+{"type": "turn_start", "seq": 2, "t": 1}
+{"type": "turn_snapshot", "seq": 3, "t": 1, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 0, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召兵 #1", "side": "e", "pos": 11, "hp": 13, "maxhp": 13, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召兵 #2", "side": "e", "pos": 11, "hp": 13, "maxhp": 13, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召兵 #3", "side": "e", "pos": 11, "hp": 13, "maxhp": 13, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召兵 #4", "side": "e", "pos": 11, "hp": 13, "maxhp": 13, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召兵 #5", "side": "e", "pos": 11, "hp": 13, "maxhp": 13, "down": 0, "fate": null, "status": []}]}
+{"type": "initiative_order", "seq": 4, "t": 1, "order": ["战斗工兵", "伊萨征召兵 #2", "掷弹兵", "伊萨征召兵 #1", "伊萨征召兵 #3", "猎骑兵", "伊萨征召兵 #4", "医疗兵", "伊萨征召兵 #5"]}
+{"type": "move", "seq": 5, "t": 1, "who": "战斗工兵", "from": 0, "to": 1, "step": 1, "left_cover": false}
+{"type": "decision", "seq": 6, "t": 1, "who": "战斗工兵", "action": "ranged", "reason": "射程内", "vs": "伊萨征召兵 #1", "reach": {"n": 8, "min": 0, "extend": true}}
+{"type": "roll", "seq": 7, "t": 1, "who": "战斗工兵", "vs": "伊萨征召兵 #1", "kind": "ranged", "reach": {"n": 8, "min": 0, "extend": true}, "dice": 79, "bonus": 20, "total": 99, "target": 50, "mods": {"range": -10, "cover": 0, "close": 0, "morale": 0, "evade": 0, "skill": 0}, "result": "hit"}
+{"type": "damage", "seq": 8, "t": 1, "who": "战斗工兵", "vs": "伊萨征召兵 #1", "kind": "ranged", "raw": 7, "crit": false, "flat": 0, "armor": 0, "final": 7}
+{"type": "status", "seq": 9, "t": 1, "who": "伊萨征召兵 #1", "kind": "suppressed"}
+{"type": "move", "seq": 10, "t": 1, "who": "伊萨征召兵 #2", "from": 11, "to": 5, "step": 6, "left_cover": true}
+{"type": "move", "seq": 11, "t": 1, "who": "伊萨征召兵 #3", "from": 11, "to": 5, "step": 6, "left_cover": true}
+{"type": "decision", "seq": 12, "t": 1, "who": "猎骑兵", "action": "ranged", "reason": "射程内", "vs": "伊萨征召兵 #3", "reach": {"n": 10, "min": 0, "extend": true}}
+{"type": "roll", "seq": 13, "t": 1, "who": "猎骑兵", "vs": "伊萨征召兵 #3", "kind": "ranged", "reach": {"n": 10, "min": 0, "extend": true}, "dice": 30, "bonus": 45, "total": 75, "target": 50, "mods": {"range": 0, "cover": 0, "close": 0, "morale": 0, "evade": 0, "skill": 0}, "result": "hit"}
+{"type": "damage", "seq": 14, "t": 1, "who": "猎骑兵", "vs": "伊萨征召兵 #3", "kind": "ranged", "raw": 10, "crit": false, "flat": 0, "armor": 0, "final": 10}
+{"type": "status", "seq": 15, "t": 1, "who": "伊萨征召兵 #3", "kind": "suppressed"}
+{"type": "move", "seq": 16, "t": 1, "who": "伊萨征召兵 #4", "from": 11, "to": 5, "step": 6, "left_cover": true}
+{"type": "decision", "seq": 17, "t": 1, "who": "医疗兵", "action": "ranged", "reason": "射程内", "vs": "伊萨征召兵 #4", "reach": {"n": 8, "min": 0, "extend": true}}
+{"type": "roll", "seq": 18, "t": 1, "who": "医疗兵", "vs": "伊萨征召兵 #4", "kind": "ranged", "reach": {"n": 8, "min": 0, "extend": true}, "dice": 77, "bonus": 30, "total": 107, "target": 50, "mods": {"range": 0, "cover": 0, "close": 0, "morale": 0, "evade": 0, "skill": 0}, "result": "hit"}
+{"type": "damage", "seq": 19, "t": 1, "who": "医疗兵", "vs": "伊萨征召兵 #4", "kind": "ranged", "raw": 7, "crit": false, "flat": 0, "armor": 0, "final": 7}
+{"type": "status", "seq": 20, "t": 1, "who": "伊萨征召兵 #4", "kind": "suppressed"}
+{"type": "move", "seq": 21, "t": 1, "who": "伊萨征召兵 #5", "from": 11, "to": 5, "step": 6, "left_cover": true}
+{"type": "unit_down", "seq": 22, "t": 1, "who": "伊萨征召兵 #1", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 23, "t": 1, "who": "伊萨征召兵 #3", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 24, "t": 1, "who": "伊萨征召兵 #4", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 25, "t": 1, "who": "伊萨征召兵 #2", "down": 3, "down_t": 0, "note": "溃散逃离"}
+{"type": "unit_down", "seq": 26, "t": 1, "who": "伊萨征召兵 #5", "down": 3, "down_t": 0, "note": "溃散逃离"}
+{"type": "turn_end", "seq": 27, "t": 1}
+{"type": "turn_start", "seq": 28, "t": 2}
+{"type": "turn_snapshot", "seq": 29, "t": 2, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 1, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召兵 #1", "side": "e", "pos": 11, "hp": 0, "maxhp": 13, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨征召兵 #2", "side": "e", "pos": 5, "hp": 13, "maxhp": 13, "down": 3, "fate": "逃离", "status": []}, {"label": "伊萨征召兵 #3", "side": "e", "pos": 5, "hp": 0, "maxhp": 13, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨征召兵 #4", "side": "e", "pos": 5, "hp": 0, "maxhp": 13, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨征召兵 #5", "side": "e", "pos": 5, "hp": 1, "maxhp": 13, "down": 3, "fate": "逃离", "status": []}]}
+{"type": "battle_end", "seq": 30, "outcome": "溃逃", "rounds": 2, "win": 1}

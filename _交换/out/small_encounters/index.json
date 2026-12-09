@@ -1,16 +1,16 @@
 [
   {
-    "label": "征召兵×3",
-    "slug": "conscripts3",
-    "outcome": "全歼",
+    "label": "征召兵×5",
+    "slug": "conscripts5",
+    "outcome": "溃逃",
     "win": 1,
     "rounds": 2,
-    "events": 27,
+    "events": 30,
     "survivors": 4,
     "loss": 0.0,
     "rout_fled": 2,
     "over5": false,
-    "path": "small_encounters/conscripts3/"
+    "path": "small_encounters/conscripts5/"
   },
   {
     "label": "征召兵×2+弓手×1",
