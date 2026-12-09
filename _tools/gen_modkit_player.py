@@ -154,7 +154,7 @@ def build(outline: bool = False, page_no: int = 1):
         moves_shown = moves[:MOVES_SHOWN]
         mv_h = 118.0
         page.open_panel("移动消耗", L, body_top, R, body_top + mv_h)
-        page.rect(L, body_top, R, body_top + mv_h, fill=PANEL_BG, stroke=INK, w=0.35)
+        page.rect(L, body_top, R, body_top + mv_h, fill=PANEL_BG, stroke=INK, w=0.35, role="panel_bg")
         page.rect(L, body_top, R, body_top + 7.2, fill=SOFT_FILL)
         page.text(L + 2.0, body_top + 3.8,
                   f"移动消耗 · 常用 {MOVES_SHOWN} 种（02 章地形表，共 {len(moves)} 种）",
@@ -192,7 +192,7 @@ def build(outline: bool = False, page_no: int = 1):
         st_y = body_top + mv_h + 2.4
         st_h = BOT - 5.6 - st_y
         page.open_panel("回合与状态", L, st_y, R, st_y + st_h)
-        page.rect(L, st_y, R, st_y + st_h, fill=PANEL_BG, stroke=INK, w=0.35)
+        page.rect(L, st_y, R, st_y + st_h, fill=PANEL_BG, stroke=INK, w=0.35, role="panel_bg")
         page.rect(L, st_y, R, st_y + 7.2, fill=SOFT_FILL)
         page.text(L + 2.0, st_y + 3.8, "回合顺序 · 疲劳 · 濒死（02 章）", 3.8,
                   bold=True, color=CRIMSON)
@@ -248,7 +248,7 @@ def build(outline: bool = False, page_no: int = 1):
     for i, step in enumerate(flow[:4]):
         tx = L + i * (tw + gap)
         head, _, rest = step.partition("：")
-        page.open_panel(f"步 {i + 1}", tx, body_top, tx + tw, body_top + flow_h)
+        page.open_panel(f"步 {i + 1}", tx, body_top, tx + tw, body_top + flow_h, kind="grid")
         page.rect(tx, body_top, tx + tw, body_top + flow_h, fill=PANEL_BG,
                   stroke=INK, w=0.35)
         page.rect(tx, body_top, tx + tw, body_top + 8.0, fill=SOFT_FILL)

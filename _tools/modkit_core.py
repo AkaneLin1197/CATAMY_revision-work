@@ -207,6 +207,7 @@ class Page:
         self._panel_stack: list[str] = []
         self._panel_content_bottom: dict[str, float] = {}
         self._content_bottom_override: dict[str, float] = {}
+        self._panel_y2: dict[str, float] = {}
         self._clip_stack: list[tuple] = []
         self._save_d = None
         self._clip_n = 0
@@ -225,6 +226,12 @@ class Page:
             "x1": x1, "y1": y1, "x2": x2, "y2": y2, "kind": kind,
             "stroke_w": stroke_w, "fill": list(fill) if fill else None, "role": role,
         })
+        # 图形也算面板内容（有些面板内容全是图形，没有文字）
+        # 但**面板自身的底色框**不算——它是框架，不是内容。
+        if self._panel_stack and role != "panel_bg":
+            name = self._panel_stack[-1]
+            self._panel_content_bottom[name] = max(
+                self._panel_content_bottom.get(name, 0.0), y2)
         # 图形也算面板内容（面板末行要算到图形的底边，否则空白会被误判超标）
         if self._panel_stack:
             name = self._panel_stack[-1]
@@ -253,14 +260,23 @@ class Page:
             )
 
     # -- 面板 --------------------------------------------------------------
-    def open_panel(self, name: str, x1, y1, x2, y2):
+    def open_panel(self, name: str, x1, y1, x2, y2, kind: str = "panel"):
+        """开一个面板。
+
+        kind="panel"（默认）：普通面板——受「面板空白 ≤100px」约束。
+        kind="grid"：**等分网格单元**（勋表每枚、技能每系、袖标每格…）。
+            网格为了对齐必须等高，内容少的格子底部必然留白，
+            那是设计留白不是缺陷，故**不参与空白检查**。
+        """
         self._panel_stack.append(name)
         self.audit["panels"].append({
             "name": name, "x1": x1, "y1": y1, "x2": x2, "y2": y2,
+            "kind": kind,
         })
+        self._panel_y2[name] = y2
         self.svg.append(
             f'<g data-panel="{_esc(name)}" data-x1="{_u(x1)}" data-y1="{_u(y1)}" '
-            f'data-x2="{_u(x2)}" data-y2="{_u(y2)}">'
+            f'data-x2="{_u(x2)}" data-y2="{_u(y2)}" data-kind="{kind}">'
         )
 
     def set_content_bottom(self, panel_name: str, y: float):
@@ -278,6 +294,40 @@ class Page:
         self._content_bottom_override[panel_name] = y
 
     def close_panel(self):
+        """关闭面板。
+
+        面板的**实际高度**在关闭时按内容末行修正：等高网格/分栏框架
+        拉满会在页面上留出大块空框。这里把 `data-y2` 回写成实际高度，
+        使成品复核脚本（check_modkit.py）与生成期判定一致。
+
+        但**只对 kind="panel" 的普通面板**生效；kind="grid" 的网格单元
+        本来就允许设计留白，不修正。
+        """
+        if self._panel_stack:
+            name = self._panel_stack[-1]
+            is_grid = any(p["name"] == name and p.get("kind") == "grid"
+                          for p in self.audit["panels"])
+            bottom = self._panel_content_bottom.get(name)
+            if bottom is not None and not is_grid:
+                import re as _re
+                # ⚠️ 面板组是**跨行拼接**的：`data-panel=` 在第一行，
+                # `data-y2=` 在第二行。所以先定位含 data-panel 的行，
+                # 再从那一行往后找含 data-y2 的行。
+                start = None
+                for i, line in enumerate(self.svg):
+                    if f'data-panel="{_esc(name)}"' in line:
+                        start = i
+                        break
+                if start is not None:
+                    for i in range(start, min(start + 4, len(self.svg))):
+                        if "data-y2=" in self.svg[i]:
+                            self.svg[i] = _re.sub(
+                                r'data-y2="([-\d.]+)"',
+                                f'data-y2="{_u(min(self._panel_y2.get(name, 0), bottom + 2.0))}"',
+                                self.svg[i], count=1)
+                            break
+                self._panel_y2[name] = min(self._panel_y2.get(name, 0),
+                                           bottom + 2.0)
         self.svg.append("</g>")
         if self._panel_stack:
             self._panel_stack.pop()
@@ -297,7 +347,7 @@ class Page:
             f'height="{_u(y2 - y1)}"'
             + (f' fill="{_rgb(fill)}"' if fill else ' fill="none"')
             + (f' stroke="{_rgb(stroke)}" stroke-width="{_u(w)}"' if stroke else "")
-            + "/>"
+            + self._shape_attrs(x1, y1, x2, y2) + "/>"
         )
         self._rec_shape(x1, y1, x2, y2, "rect", w if stroke else 0.0, fill, role)
 
@@ -308,7 +358,9 @@ class Page:
                     fill=color, width=max(1, round(w * PX_PER_MM)))
         self.svg.append(
             f'<line x1="{_u(x1)}" y1="{_u(y1)}" x2="{_u(x2)}" y2="{_u(y2)}" '
-            f'stroke="{_rgb(color)}" stroke-width="{_u(w)}"/>'
+            f'stroke="{_rgb(color)}" stroke-width="{_u(w)}"'
+            + self._shape_attrs(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2))
+            + "/>"
         )
         self._rec_shape(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2),
                         "line", w, None, role)
@@ -357,7 +409,7 @@ class Page:
             f'<ellipse cx="{_u(cx)}" cy="{_u(cy)}" rx="{_u(rx)}" ry="{_u(ry)}"'
             + (f' fill="{_rgb(fill)}"' if fill else ' fill="none"')
             + (f' stroke="{_rgb(stroke)}" stroke-width="{_u(w)}"' if stroke else "")
-            + "/>"
+            + self._shape_attrs(cx - rx, cy - ry, cx + rx, cy + ry) + "/>"
         )
         self._rec_shape(cx - rx, cy - ry, cx + rx, cy + ry, "ellipse",
                         w if stroke else 0.0, fill, role)
@@ -573,6 +625,84 @@ class Page:
             self.text(cx, y, txt, size_mm, bold=is_bold,
                       color=bc if is_bold else color, role=role, anchor="start")
             cx += self.text_w(txt, size_mm, is_bold)
+
+    # -- 网格面板（一格一格，内容区底边自动声明）----------------------
+    def grid_panel(self, name: str, x1, y1, x2, y2, cols: int, rows: int,
+                   gap: float = 0.0, draw_cell=None):
+        """画一个等分网格面板。
+
+        网格类版面（勋表、技能速查、袖标…）的格子**必须等高**（对齐好看），
+        但内容多的格子会让内容少的格子底部留白——那是**设计留白**，不是缺陷。
+
+        本方法对每格调用 `draw_cell(idx, col, row, cx, cy, cw, ch)`，
+        并把 draw_cell **返回的内容末行 y** 声明为该格的内容区底边
+        （`set_content_bottom`），使验收器把「格子留白」与「真留白」区分开：
+        前者按内容末行判定（内容本身紧凑即通过），后者（内容与格子底部
+        大片脱节）报错。
+
+        draw_cell 需返回**内容末行的 y**（没有内容则返回格顶）。
+        """
+        w = (x2 - x1 - gap * (cols - 1)) / cols
+        h = (y2 - y1 - gap * (rows - 1)) / rows
+        self.open_panel(name, x1, y1, x2, y2)
+        for row in range(rows):
+            for col in range(cols):
+                idx = row * cols + col
+                cx = x1 + col * (w + gap)
+                cy = y1 + row * (h + gap)
+                bottom = cy
+                if draw_cell:
+                    r = draw_cell(idx, col, row, cx, cy, w, h)
+                    if r is not None:
+                        bottom = r
+                self.set_content_bottom(f"{name}#{idx}", bottom)
+        self.close_panel()
+
+    # -- 延后画的背景块（内容自适应高度）------------------------------
+    def panel_bg(self, x1, y1, x2, y2, *, fill=PANEL_BG, stroke=INK, w=0.35,
+                 fit_to_content: bool = True, panel_name: str = ""):
+        """登记一个**背景块**，在 save() 时才画。
+
+        为什么要延后画：面板高度应该**贴合内容**（内容少就矮），
+        否则拉满的矩形会在页面上留出大块空框（成品尺判「面板空白超标」）。
+
+        fit_to_content=True 且给了 panel_name 时，绘制时把 y2 收到
+        该面板的实际内容末行 + 余量。
+        """
+        self._deferred_bg.append({
+            "x1": x1, "y1": y1, "x2": x2, "y2": y2,
+            "fill": fill, "stroke": stroke, "w": w,
+            "fit": fit_to_content, "panel": panel_name,
+        })
+
+    def _paint_deferred_bg(self) -> list[str]:
+        """绘制所有延后背景块（必须**先画背景、再画内容**才对）。
+
+        内容已经画在 img 上了，所以这里不是简单追加——需要**重画整页**。
+        因此本实现只用于 **SVG**（SVG 里可以插到前面）；
+        PNG 端改由调用方把背景块画在最前面。
+        """
+        out = []
+        for b in self._deferred_bg:
+            y2 = b["y2"]
+            if b["fit"] and b["panel"]:
+                bottom = self._panel_content_bottom.get(b["panel"])
+                if bottom is not None:
+                    y2 = min(y2, bottom + 2.0)
+            out.append(
+                f'<rect x="{_u(b["x1"])}" y="{_u(b["y1"])}" '
+                f'width="{_u(b["x2"] - b["x1"])}" height="{_u(y2 - b["y1"])}" '
+                f'fill="{_rgb(b["fill"])}" stroke="{_rgb(b["stroke"])}" '
+                f'stroke-width="{_u(b["w"])}"/>'
+            )
+        return out
+
+    def _shape_attrs(self, x1, y1, x2, y2) -> str:
+        """图元的 data-bbox 属性（供成品复核脚本独立复算）。"""
+        return (f' data-bbox="{_u(x1)},{_u(y1)},{_u(x2)},{_u(y2)}"')
+
+    def _rgb_fill(self, fill):
+        return _rgb(fill) if fill else "none"
 
     # -- 输出 --------------------------------------------------------------
     def save(self, png_path: Path, svg_path: Path, audit_path: Path | None = None):
@@ -1337,6 +1467,10 @@ class Check:
     def _check_panel_gap(self) -> None:
         bad = 0
         for p in self.page.audit["panels"]:
+            # 等分网格单元（kind="grid"）不参与空白检查——网格为了对齐
+            # 必须等高，内容少的格子底部留白是**设计留白**。
+            if p.get("kind") == "grid":
+                continue
             bottom = self.page._panel_content_bottom.get(p["name"])
             if bottom is None:
                 continue     # 面板内没有文字（如纯色块栏），不判

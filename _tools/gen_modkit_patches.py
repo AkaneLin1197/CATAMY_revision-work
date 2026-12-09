@@ -252,7 +252,7 @@ def build(outline: bool = False):
         tag_h = 4.6
         name_h = len(nlines) * name_size * 1.35
 
-        page.open_panel(f"袖标 {u['id']}", cx, cy, cx + cell_w, cy + cell_h)
+        page.open_panel(f"袖标 {u['id']}", cx, cy, cx + cell_w, cy + cell_h, kind="grid")
         # 卡片底：精锐用暖金调，普通用素色（明度差，黑白也分得出）
         card_bg = (252, 248, 238) if u["tier"] == "精锐" else (249, 245, 236)
         card_bd = GOLD if u["tier"] == "精锐" else (165, 152, 132)

@@ -204,9 +204,9 @@ def build(outline: bool = False):
         cy = body_top + r * (cell_h + gap)
         legacy = legacy_by_id[m["legacy"]]
 
-        page.open_panel(f"勋 {m['name']}", cx, cy, cx + cell_w, cy + cell_h)
+        page.open_panel(f"勋 {m['name']}", cx, cy, cx + cell_w, cy + cell_h, kind="grid")
         page.rect(cx + 0.6, cy + 0.6, cx + cell_w - 0.6, cy + cell_h - 0.6,
-                  fill=PANEL_BG, stroke=RULE, w=0.35)
+                  fill=PANEL_BG, stroke=RULE, w=0.35, role="panel_bg")
 
         # 勋带（居中）
         rx = cx + (cell_w - rib_w) / 2

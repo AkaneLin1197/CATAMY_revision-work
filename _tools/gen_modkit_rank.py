@@ -133,7 +133,7 @@ def build(outline: bool = False):
     body_h = head_h + sum(row_hs)
 
     page.open_panel("军衔序列", L, y, R, y + body_h)
-    page.rect(L, y, R, y + body_h, fill=PANEL_BG, stroke=INK, w=0.4)
+    page.rect(L, y, R, y + body_h, fill=PANEL_BG, stroke=INK, w=0.4, role="panel_bg")
     page.rect(L, y, R, y + head_h, fill=SOFT_FILL)
     heads = ["级", "军衔", "累计点数", "约需", "装备期", "指挥权"]
     cx = L + 1.5

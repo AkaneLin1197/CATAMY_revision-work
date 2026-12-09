@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_modkit as cm
 
 BASE = '''<svg xmlns="http://www.w3.org/2000/svg" width="216mm" height="303mm" viewBox="0 0 216 303">
-<g data-panel="P1" data-x1="13" data-y1="13" data-x2="203" data-y2="60"{CB}>
+<g data-panel="P1" data-x1="13" data-y1="13" data-x2="203" data-y2="60" data-kind="panel"{CB}>
 <rect x="13" y="13" width="190" height="47" fill="none" stroke="rgb(0,0,0)" stroke-width="{SW}"/>
 <text x="20" y="20" font-size="3.6" data-bbox="20,18,40,23" data-size="3.6" data-role="body" data-panel="P1">正常文字</text>
 <text x="60" y="30" font-size="3.6" data-bbox="60,28,80,33" data-size="3.6" data-role="body" data-panel="P1">另一段</text>

@@ -148,7 +148,7 @@ def build(outline: bool = False, page_no: int = 1):
     if page_no == 2:
         st_h = BOT - 5.6 - body_top
         page.open_panel("状态", L, body_top, R, body_top + st_h)
-        page.rect(L, body_top, R, body_top + st_h, fill=PANEL_BG, stroke=INK, w=0.35)
+        page.rect(L, body_top, R, body_top + st_h, fill=PANEL_BG, stroke=INK, w=0.35, role="panel_bg")
         page.rect(L, body_top, R, body_top + 6.6, fill=SOFT_FILL)
         page.text(L + 2.0, body_top + 3.4,
                   f"状态一览（02 章五 · {len(statuses)} 条）", 3.8, bold=True,
@@ -193,13 +193,24 @@ def build(outline: bool = False, page_no: int = 1):
     row1_h = 140.0
     row2_h = BOT - 5.6 - body_top - gap - row1_h
 
+    def block_h(title, lines_):
+        """量一块的内容高（标题占高 + 内容行数）。"""
+        tls = page.wrap(title, tw - 4.0, 3.6, bold=True)
+        h = 2.6 + len(tls) * 3.6 * mk.LINE_FACTOR + 1.4 + 3.0
+        for head, body_txt in lines_:
+            h += len(page.wrap(head, tw - 4.0, 3.6)) * 3.6 * mk.LINE_FACTOR + 0.8
+            h += len(page.wrap(body_txt, tw - 4.0, 3.6)) * 3.6 * mk.LINE_FACTOR + 1.6
+        return h
+
     def block(tx, ty, th, title, lines_, color):
         # 标题可能折行——标题占高必须按**实际行数**算，
         # 否则第二行标题会压到块内第一行内容上。
         tls = page.wrap(title, tw - 4.0, 3.6, bold=True)
         title_h = 2.6 + len(tls) * 3.6 * mk.LINE_FACTOR + 1.4
         page.open_panel(title, tx, ty, tx + tw, ty + th)
-        page.rect(tx, ty, tx + tw, ty + th, fill=PANEL_BG, stroke=INK, w=0.35)
+        # 背景整块先铺（无边框），边框在内容画完后按**实际内容高**补——
+        # 边框拉满会在页面上留出大块空框（成品尺判「面板空白超标」）。
+        page.rect(tx, ty, tx + tw, ty + th, fill=PANEL_BG, stroke=None, role="panel_bg")
         page.rect(tx, ty, tx + tw, ty + title_h, fill=SOFT_FILL)
         for li, tl in enumerate(tls):
             page.text(tx + 2.0, ty + 2.6 + li * 3.6 * mk.LINE_FACTOR, tl,
@@ -216,6 +227,11 @@ def build(outline: bool = False, page_no: int = 1):
                 page.text(tx + 2.0, cy, ln, 3.6, color=SUB)
                 cy += 3.6 * mk.LINE_FACTOR
             cy += 1.6
+        # 边框按内容末行收
+        bh = min(th, cy - ty)
+        page.line(tx, ty + bh, tx + tw, ty + bh, color=INK, w=0.35)
+        page.line(tx, ty, tx, ty + bh, color=INK, w=0.35)
+        page.line(tx + tw, ty, tx + tw, ty + bh, color=INK, w=0.35)
         page.close_panel()
 
     cover_lines = [(r[0], (f"{r[1]}　{r[2]}" if len(r) > 2 else r[1]))
@@ -229,11 +245,21 @@ def build(outline: bool = False, page_no: int = 1):
             "成功率（+0/+20/+40）",
             "　".join(f"{r[0]} {r[2]}/{r[3]}/{r[4]}" for r in diffs)))
 
-    block(L, body_top, row1_h, "掩体速查（02 章六）", cover_lines, BLUE)
-    block(L + tw + gap, body_top, row1_h,
+    # 每块栏高按**自身内容**算——四块不等高，避免内容少的块底部留白
+    def blk_h(t, ls):
+        return block_h(t, ls)
+
+    h_cover = blk_h("掩体速查（02 章六）", cover_lines)
+    h_env = blk_h("环境效果（只取最不利一档）", env_lines)
+    h_mor = blk_h("士气档（02 章五）", mor_lines)
+    h_diff = blk_h("检定难度（02 章一）", diff_lines)
+    r1 = max(h_cover, h_env)
+    r2 = max(h_mor, h_diff)
+    block(L, body_top, r1, "掩体速查（02 章六）", cover_lines, BLUE)
+    block(L + tw + gap, body_top, r1,
           "环境效果（只取最不利一档）", env_lines, OCHRE)
-    block(L, body_top + row1_h + gap, row2_h, "士气档（02 章五）", mor_lines, CRIMSON)
-    block(L + tw + gap, body_top + row1_h + gap, row2_h,
+    block(L, body_top + r1 + gap, r2, "士气档（02 章五）", mor_lines, CRIMSON)
+    block(L + tw + gap, body_top + r1 + gap, r2,
           "检定难度（02 章一）", diff_lines, PURPLE)
 
     mk.page_footer(page, "《夺宝猫奇兵》模组套件 · GM 战术速查",

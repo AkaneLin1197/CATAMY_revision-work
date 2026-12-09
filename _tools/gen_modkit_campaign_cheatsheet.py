@@ -132,7 +132,7 @@ def build(outline: bool = False):
 
     def draw_d6_table(tx, ty, tw_, th, title, rows, color):
         page.open_panel(title, tx, ty, tx + tw_, ty + th)
-        page.rect(tx, ty, tx + tw_, ty + th, fill=PANEL_BG, stroke=INK, w=0.35)
+        page.rect(tx, ty, tx + tw_, ty + th, fill=PANEL_BG, stroke=INK, w=0.35, role="panel_bg")
         page.rect(tx, ty, tx + tw_, ty + 6.6, fill=SOFT_FILL)
         page.text(tx + 2.0, ty + 3.4, title, 3.8, bold=True, color=color)
         page.line(tx + 2.0, ty + 6.6, tx + tw_ - 2.0, ty + 6.6, color=INK, w=0.3)

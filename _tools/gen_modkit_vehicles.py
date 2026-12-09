@@ -296,7 +296,7 @@ def draw_card(page, x, y, w, h, e, idx):
     desc_lines = page.wrap(e.get("desc", ""), w - pad * 2, desc_size) if e.get("desc") else []
 
     page.open_panel(f"卡 {e.get('code', idx)}", x, y, x + w, y + h)
-    page.rect(x, y, x + w, y + h, fill=PANEL_BG, stroke=INK, w=0.4)
+    page.rect(x, y, x + w, y + h, fill=PANEL_BG, stroke=INK, w=0.4, role="panel_bg")
     # ── 顶部标题条 ────────────────────────────────────────────────
     page.rect(x + 0.6, y + 0.6, x + w - 0.6, y + head_h, fill=color)
     page.rounded_rect(x + 2.2, y + 2.8, x + 19.6, y + 10.6, radius=1.2,

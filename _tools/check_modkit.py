@@ -53,12 +53,14 @@ def parse_svg(path: Path) -> dict:
     panels = []
     for m in re.finditer(
             r'<g data-panel="([^"]*)" data-x1="([-\d.]+)" data-y1="([-\d.]+)" '
-            r'data-x2="([-\d.]+)" data-y2="([-\d.]+)"(.*?)>', svg, re.S):
-        cb = re.search(r'data-content-bottom="([-\d.]+)"', m.group(6))
+            r'data-x2="([-\d.]+)" data-y2="([-\d.]+)" data-kind="([^"]*)"(.*?)>',
+            svg, re.S):
+        cb = re.search(r'data-content-bottom="([-\d.]+)"', m.group(7))
         panels.append({
             "name": m.group(1),
             "x1": _f(m.group(2)), "y1": _f(m.group(3)),
             "x2": _f(m.group(4)), "y2": _f(m.group(5)),
+            "kind": m.group(6),
             "content_bottom": _f(cb.group(1)) if cb else None,
         })
 
@@ -152,11 +154,32 @@ def check(svg_path: Path) -> tuple[bool, list[str], dict]:
 
     # 3 面板空白
     gaps = 0
-    for p in d["panels"]:
-        inner = [t for t in ts if t["panel"] == p["name"]]
-        if not inner:
+    # 面板内的内容末行 = 文本 bbox 与**图形 bbox**的最大下沿
+    # （有些面板内容全是图形/表格线，没有文字）
+    shape_bottoms: dict = {}
+    raw = d["raw"]
+    for m in re.finditer(r'data-bbox="([-\d.,]+)"', raw):
+        vals = [_f(v) for v in m.group(1).split(",")]
+        if len(vals) != 4:
             continue
-        bottom = max(t["y2"] for t in inner)
+        # 找出这个 bbox 属于哪个面板：取其前面的最近 data-panel
+        head = raw[:m.start()]
+        pm = None
+        for pm2 in re.finditer(r'data-panel="([^"]*)"', head):
+            pm = pm2.group(1)
+        if pm:
+            key = pm
+            shape_bottoms[key] = max(shape_bottoms.get(key, 0.0), vals[3])
+    for p in d["panels"]:
+        # 等分网格单元（kind="grid"）不参与空白检查——网格为了对齐必须
+        # 等高，内容少的格子底部留白是**设计留白**。
+        if p.get("kind") == "grid":
+            continue
+        inner = [t for t in ts if t["panel"] == p["name"]]
+        text_bottom = max((t["y2"] for t in inner), default=0.0)
+        bottom = max(text_bottom, shape_bottoms.get(p["name"], 0.0))
+        if bottom <= 0:
+            continue
         # 内容区底边声明优先（4-up 拼版等高格的留白属正常）
         limit = p["content_bottom"] if p["content_bottom"] is not None else p["y2"]
         gap = limit - bottom
@@ -240,6 +263,18 @@ TARGETS = [
     ("第 2 套 战车档案卡 4-up P3", "战车档案卡_4up_A4_P3.svg"),
     ("第 2 套 战车档案卡 4-up P4", "战车档案卡_4up_A4_P4.svg"),
     ("第 3 套 营部袖标总览", "营部袖标总览_A4.svg"),
+    ("第 4 套 军衔晋升速查", "军衔晋升速查_A4.svg"),
+    ("第 5 套 勋表", "勋表_A4.svg"),
+    ("第 6 套 载具交战速查", "载具交战速查_A4.svg"),
+    ("第 7 套 载具小队状态卡 4-up", "载具小队状态卡_4up_A4.svg"),
+    ("第 8 套 战役拓扑图", "战役拓扑图_A4.svg"),
+    ("第 9 套 战役行军速查", "战役行军速查_A4.svg"),
+    ("第 10 套 GM 战术速查 P1", "GM战术速查_A4.svg"),
+    ("第 10 套 GM 战术速查 P2", "GM战术速查_A4_P2.svg"),
+    ("第 11 套 玩家战术速查 P1", "玩家战术速查_A4.svg"),
+    ("第 11 套 玩家战术速查 P2", "玩家战术速查_A4_P2.svg"),
+    ("第 12 套 技能速查", "技能速查_A4.svg"),
+    ("第 13 套 遭遇速查", "遭遇速查_A4.svg"),
 ]
 
 

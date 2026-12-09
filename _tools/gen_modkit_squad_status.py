@@ -145,7 +145,7 @@ def draw_status_card(page, x, y, w, h, v, idx):
     name_size = 4.0
 
     page.open_panel(f"状态卡 {v.get('code', idx)}", x, y, x + w, y + h)
-    page.rect(x, y, x + w, y + h, fill=PANEL_BG, stroke=INK, w=0.4)
+    page.rect(x, y, x + w, y + h, fill=PANEL_BG, stroke=INK, w=0.4, role="panel_bg")
 
     # ── 抬头 ─────────────────────────────────────────────────────
     head_h = 11.5

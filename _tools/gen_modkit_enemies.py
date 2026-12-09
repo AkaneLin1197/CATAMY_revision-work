@@ -122,7 +122,7 @@ def build(outline: bool = False):
         row_metrics.append((row, 3.3 + n_lines * 3.2))
     rules_h = 5.6 + 1.4 + sum(h for _, h in row_metrics) + 0.9 * len(rows) + 1.2
     page.open_panel("数值通则", L, y, R, y + rules_h)
-    page.rect(L, y, R, y + rules_h, fill=PANEL_BG, stroke=INK, w=0.35)
+    page.rect(L, y, R, y + rules_h, fill=PANEL_BG, stroke=INK, w=0.35, role="panel_bg")
     page.rect(L, y, R, y + 5.6, fill=SOFT_FILL)
     page.text(L + 2.0, y + 2.9, "一、数值通则（抄 11 章 · 作战前对一遍）",
               3.4, bold=True, color=INK, role="label")
