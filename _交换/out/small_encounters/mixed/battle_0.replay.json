@@ -524,83 +524,22 @@
       "seq": 25,
       "t": 2,
       "order": [
-        "猎骑兵",
         "医疗兵",
+        "掷弹兵",
+        "猎骑兵",
         "伊萨征召兵 #2",
-        "战斗工兵",
         "伊萨征召兵 #1",
-        "掷弹兵"
+        "战斗工兵"
       ]
     },
     {
       "type": "decision",
       "seq": 26,
       "t": 2,
-      "who": "猎骑兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "伊萨征召兵 #1",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 27,
-      "t": 2,
-      "who": "猎骑兵",
-      "vs": "伊萨征召兵 #1",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 84,
-      "bonus": 45,
-      "total": 129,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 28,
-      "t": 2,
-      "who": "猎骑兵",
-      "vs": "伊萨征召兵 #1",
-      "kind": "ranged",
-      "raw": 12,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 12
-    },
-    {
-      "type": "status",
-      "seq": 29,
-      "t": 2,
-      "who": "伊萨征召兵 #1",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 30,
-      "t": 2,
       "who": "医疗兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "伊萨征召兵 #2",
+      "vs": "伊萨征召兵 #1",
       "reach": {
         "n": 8,
         "min": 0,
@@ -609,10 +548,10 @@
     },
     {
       "type": "roll",
-      "seq": 31,
+      "seq": 27,
       "t": 2,
       "who": "医疗兵",
-      "vs": "伊萨征召兵 #2",
+      "vs": "伊萨征召兵 #1",
       "kind": "ranged",
       "reach": {
         "n": 8,
@@ -636,10 +575,10 @@
     },
     {
       "type": "damage",
-      "seq": 32,
+      "seq": 28,
       "t": 2,
       "who": "医疗兵",
-      "vs": "伊萨征召兵 #2",
+      "vs": "伊萨征召兵 #1",
       "kind": "ranged",
       "raw": 8,
       "crit": false,
@@ -649,76 +588,16 @@
     },
     {
       "type": "status",
-      "seq": 33,
+      "seq": 29,
       "t": 2,
-      "who": "伊萨征召兵 #2",
+      "who": "伊萨征召兵 #1",
       "kind": "suppressed"
     },
     {
-      "type": "move",
-      "seq": 34,
-      "t": 2,
-      "who": "伊萨征召兵 #2",
-      "from": 5,
-      "to": 2,
-      "step": 3,
-      "left_cover": false
-    },
-    {
       "type": "decision",
-      "seq": 35,
+      "seq": 30,
       "t": 2,
-      "who": "伊萨征召兵 #2",
-      "action": "melee",
-      "reason": "接敌",
-      "vs": "猎骑兵"
-    },
-    {
-      "type": "roll",
-      "seq": 36,
-      "t": 2,
-      "who": "伊萨征召兵 #2",
-      "vs": "猎骑兵",
-      "kind": "melee",
-      "bonus": 20,
-      "mods": {
-        "morale": 0,
-        "parry": 15,
-        "mass_atk": 0,
-        "mass_def": 0,
-        "fatigue": 0,
-        "grapple_adv": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 37,
-      "t": 2,
-      "who": "伊萨征召兵 #2",
-      "vs": "猎骑兵",
-      "kind": "melee",
-      "raw": 6,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 5
-    },
-    {
-      "type": "move",
-      "seq": 38,
-      "t": 2,
-      "who": "战斗工兵",
-      "from": 1,
-      "to": 0,
-      "step": -1,
-      "left_cover": false
-    },
-    {
-      "type": "decision",
-      "seq": 39,
-      "t": 2,
-      "who": "战斗工兵",
+      "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
       "vs": "伊萨征召兵 #2",
@@ -730,9 +609,9 @@
     },
     {
       "type": "roll",
-      "seq": 40,
+      "seq": 31,
       "t": 2,
-      "who": "战斗工兵",
+      "who": "掷弹兵",
       "vs": "伊萨征召兵 #2",
       "kind": "ranged",
       "reach": {
@@ -740,9 +619,9 @@
         "min": 0,
         "extend": true
       },
-      "dice": 76,
+      "dice": 34,
       "bonus": 30,
-      "total": 106,
+      "total": 64,
       "target": 50,
       "mods": {
         "range": 0,
@@ -757,9 +636,9 @@
     },
     {
       "type": "damage",
-      "seq": 41,
+      "seq": 32,
       "t": 2,
-      "who": "战斗工兵",
+      "who": "掷弹兵",
       "vs": "伊萨征召兵 #2",
       "kind": "ranged",
       "raw": 7,
@@ -770,44 +649,105 @@
     },
     {
       "type": "status",
-      "seq": 42,
+      "seq": 33,
+      "t": 2,
+      "who": "伊萨征召兵 #2",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 34,
+      "t": 2,
+      "who": "猎骑兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "伊萨征召兵 #2",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 35,
+      "t": 2,
+      "who": "猎骑兵",
+      "vs": "伊萨征召兵 #2",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 74,
+      "bonus": 45,
+      "total": 119,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 36,
+      "t": 2,
+      "who": "猎骑兵",
+      "vs": "伊萨征召兵 #2",
+      "kind": "ranged",
+      "raw": 11,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 11
+    },
+    {
+      "type": "status",
+      "seq": 37,
       "t": 2,
       "who": "伊萨征召兵 #2",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 43,
+      "seq": 38,
       "t": 2,
       "who": "伊萨征召兵 #1",
+      "down": 3,
+      "down_t": 0,
+      "killer": "医疗兵",
+      "note": "死亡"
+    },
+    {
+      "type": "unit_down",
+      "seq": 39,
+      "t": 2,
+      "who": "伊萨征召兵 #2",
       "down": 3,
       "down_t": 0,
       "killer": "猎骑兵",
       "note": "死亡"
     },
     {
-      "type": "unit_down",
-      "seq": 44,
-      "t": 2,
-      "who": "伊萨征召兵 #2",
-      "down": 3,
-      "down_t": 0,
-      "killer": "战斗工兵",
-      "note": "死亡"
-    },
-    {
       "type": "turn_end",
-      "seq": 45,
+      "seq": 40,
       "t": 2
     },
     {
       "type": "turn_start",
-      "seq": 46,
+      "seq": 41,
       "t": 3
     },
     {
       "type": "turn_snapshot",
-      "seq": 47,
+      "seq": 42,
       "t": 3,
       "units": [
         {
@@ -824,7 +764,7 @@
           "label": "猎骑兵",
           "side": "p",
           "pos": 0,
-          "hp": 20,
+          "hp": 25,
           "maxhp": 25,
           "down": 0,
           "fate": null,
@@ -833,7 +773,7 @@
         {
           "label": "战斗工兵",
           "side": "p",
-          "pos": 0,
+          "pos": 1,
           "hp": 28,
           "maxhp": 28,
           "down": 0,
@@ -865,7 +805,7 @@
         {
           "label": "伊萨征召兵 #2",
           "side": "e",
-          "pos": 2,
+          "pos": 5,
           "hp": 0,
           "maxhp": 13,
           "down": 3,
@@ -890,8 +830,8 @@
     },
     {
       "type": "final_snapshot",
-      "seq": 48,
-      "dmg_sum": 58,
+      "seq": 43,
+      "dmg_sum": 52,
       "t": 3,
       "units": [
         {
@@ -908,7 +848,7 @@
           "label": "猎骑兵",
           "side": "p",
           "pos": 0,
-          "hp": 20,
+          "hp": 25,
           "maxhp": 25,
           "down": 0,
           "fate": null,
@@ -917,7 +857,7 @@
         {
           "label": "战斗工兵",
           "side": "p",
-          "pos": 0,
+          "pos": 1,
           "hp": 28,
           "maxhp": 28,
           "down": 0,
@@ -949,7 +889,7 @@
         {
           "label": "伊萨征召兵 #2",
           "side": "e",
-          "pos": 2,
+          "pos": 5,
           "hp": 0,
           "maxhp": 13,
           "down": 3,
@@ -974,7 +914,7 @@
     },
     {
       "type": "battle_end",
-      "seq": 49,
+      "seq": 44,
       "outcome": "全歼",
       "rounds": 3,
       "win": 1

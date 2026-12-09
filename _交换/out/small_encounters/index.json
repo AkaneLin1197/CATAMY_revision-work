@@ -18,9 +18,9 @@
     "outcome": "全歼",
     "win": 1,
     "rounds": 3,
-    "events": 49,
+    "events": 44,
     "survivors": 4,
-    "loss": 4.6,
+    "loss": 0.0,
     "rout_fled": 0,
     "over5": false,
     "path": "small_encounters/mixed/"

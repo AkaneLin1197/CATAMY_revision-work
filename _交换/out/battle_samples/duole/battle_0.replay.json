@@ -989,25 +989,25 @@
       "seq": 53,
       "t": 2,
       "order": [
-        "铎勒正规军 #4",
-        "铎勒正规军 #3",
+        "战斗工兵",
         "掷弹兵",
+        "铎勒正规军 #5",
         "医疗兵",
         "铎勒正规军 #1",
-        "铎勒正规军 #5",
-        "战斗工兵"
+        "铎勒正规军 #3",
+        "铎勒正规军 #4"
       ]
     },
     {
       "type": "decision",
       "seq": 54,
       "t": 2,
-      "who": "铎勒正规军 #4",
+      "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "医疗兵",
+      "vs": "铎勒正规军 #1",
       "reach": {
-        "n": 10,
+        "n": 8,
         "min": 0,
         "extend": true
       }
@@ -1016,116 +1016,7 @@
       "type": "roll",
       "seq": 55,
       "t": 2,
-      "who": "铎勒正规军 #4",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 48,
-      "bonus": 30,
-      "total": 78,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 56,
-      "t": 2,
-      "who": "铎勒正规军 #4",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 57,
-      "t": 2,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 58,
-      "t": 2,
-      "who": "铎勒正规军 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 59,
-      "t": 2,
-      "who": "铎勒正规军 #3",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 9,
-      "bonus": 30,
-      "total": 39,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 60,
-      "t": 2,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 61,
-      "t": 2,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #1",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 62,
-      "t": 2,
-      "who": "掷弹兵",
+      "who": "战斗工兵",
       "vs": "铎勒正规军 #1",
       "kind": "ranged",
       "reach": {
@@ -1133,9 +1024,9 @@
         "min": 0,
         "extend": true
       },
-      "dice": 8,
+      "dice": 27,
       "bonus": 20,
-      "total": 28,
+      "total": 47,
       "target": 50,
       "mods": {
         "range": -10,
@@ -1150,9 +1041,118 @@
     },
     {
       "type": "status",
-      "seq": 63,
+      "seq": 56,
       "t": 2,
       "who": "铎勒正规军 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 57,
+      "t": 2,
+      "who": "掷弹兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "铎勒正规军 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 58,
+      "t": 2,
+      "who": "掷弹兵",
+      "vs": "铎勒正规军 #1",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 62,
+      "bonus": 20,
+      "total": 82,
+      "target": 50,
+      "mods": {
+        "range": -10,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 59,
+      "t": 2,
+      "who": "掷弹兵",
+      "vs": "铎勒正规军 #1",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 7
+    },
+    {
+      "type": "status",
+      "seq": 60,
+      "t": 2,
+      "who": "铎勒正规军 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 61,
+      "t": 2,
+      "who": "铎勒正规军 #5",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "医疗兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 62,
+      "t": 2,
+      "who": "铎勒正规军 #5",
+      "vs": "医疗兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 17,
+      "bonus": 30,
+      "total": 47,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 63,
+      "t": 2,
+      "who": "医疗兵",
       "kind": "suppressed"
     },
     {
@@ -1200,9 +1200,9 @@
         "min": 0,
         "extend": true
       },
-      "dice": 27,
+      "dice": 43,
       "bonus": 30,
-      "total": 57,
+      "total": 73,
       "target": 50,
       "mods": {
         "range": 0,
@@ -1213,849 +1213,48 @@
         "evade": 0,
         "skill": 0
       },
-      "result": "miss"
+      "result": "hit"
     },
     {
-      "type": "status",
+      "type": "damage",
       "seq": 68,
       "t": 2,
-      "who": "医疗兵",
-      "kind": "suppressed"
+      "who": "铎勒正规军 #1",
+      "vs": "医疗兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
     },
     {
-      "type": "decision",
+      "type": "status",
       "seq": 69,
       "t": 2,
-      "who": "铎勒正规军 #5",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
+      "who": "医疗兵",
+      "kind": "suppressed"
     },
     {
-      "type": "roll",
+      "type": "decision",
       "seq": 70,
       "t": 2,
-      "who": "铎勒正规军 #5",
+      "who": "铎勒正规军 #3",
+      "action": "ranged",
+      "reason": "射程内",
       "vs": "医疗兵",
-      "kind": "ranged",
       "reach": {
         "n": 10,
         "min": 0,
         "extend": true
-      },
-      "dice": 62,
-      "bonus": 30,
-      "total": 92,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
+      }
     },
     {
-      "type": "damage",
+      "type": "roll",
       "seq": 71,
       "t": 2,
-      "who": "铎勒正规军 #5",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 72,
-      "t": 2,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 73,
-      "t": 2,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #1",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 74,
-      "t": 2,
-      "who": "战斗工兵",
-      "vs": "铎勒正规军 #1",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 17,
-      "bonus": 20,
-      "total": 37,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 75,
-      "t": 2,
-      "who": "铎勒正规军 #1",
-      "kind": "suppressed"
-    },
-    {
-      "type": "turn_end",
-      "seq": 76,
-      "t": 2
-    },
-    {
-      "type": "turn_start",
-      "seq": 77,
-      "t": 3
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 78,
-      "t": 3,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 31,
-          "maxhp": 31,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 2,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 28,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 13,
-          "maxhp": 25,
-          "down": 0,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 9,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 28,
-          "down": 3,
-          "fate": "死亡",
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "铎勒正规军 #4",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "铎勒正规军 #5",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 79,
-      "t": 3,
-      "order": [
-        "铎勒正规军 #5",
-        "铎勒正规军 #1",
-        "掷弹兵",
-        "铎勒正规军 #4",
-        "战斗工兵",
-        "医疗兵",
-        "铎勒正规军 #3"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 80,
-      "t": 3,
-      "who": "铎勒正规军 #5",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 81,
-      "t": 3,
-      "who": "铎勒正规军 #5",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 41,
-      "bonus": 30,
-      "total": 71,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 82,
-      "t": 3,
-      "who": "铎勒正规军 #5",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 83,
-      "t": 3,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 84,
-      "t": 3,
-      "who": "铎勒正规军 #1",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 85,
-      "t": 3,
-      "who": "铎勒正规军 #1",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 76,
-      "bonus": 30,
-      "total": 106,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 86,
-      "t": 3,
-      "who": "铎勒正规军 #1",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 87,
-      "t": 3,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 88,
-      "t": 3,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #1",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 89,
-      "t": 3,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #1",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 92,
-      "bonus": 20,
-      "total": 112,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 90,
-      "t": 3,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #1",
-      "kind": "ranged",
-      "raw": 8,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 8
-    },
-    {
-      "type": "status",
-      "seq": 91,
-      "t": 3,
-      "who": "铎勒正规军 #1",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 92,
-      "t": 3,
-      "who": "铎勒正规军 #4",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 93,
-      "t": 3,
-      "who": "铎勒正规军 #4",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 85,
-      "bonus": 30,
-      "total": 115,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 94,
-      "t": 3,
-      "who": "铎勒正规军 #4",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "raw": 8,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 7
-    },
-    {
-      "type": "status",
-      "seq": 95,
-      "t": 3,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 96,
-      "t": 3,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #1",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 97,
-      "t": 3,
-      "who": "战斗工兵",
-      "vs": "铎勒正规军 #1",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 20,
-      "bonus": 20,
-      "total": 40,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 98,
-      "t": 3,
-      "who": "铎勒正规军 #1",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 99,
-      "t": 3,
       "who": "铎勒正规军 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 100,
-      "t": 3,
-      "who": "铎勒正规军 #3",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 8,
-      "bonus": 30,
-      "total": 38,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 101,
-      "t": 3,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "unit_down",
-      "seq": 102,
-      "t": 3,
-      "who": "医疗兵",
-      "down": 1,
-      "down_t": 0,
-      "killer": "铎勒正规军 #4",
-      "note": "濒死（可挣扎，未死亡）"
-    },
-    {
-      "type": "turn_end",
-      "seq": 103,
-      "t": 3
-    },
-    {
-      "type": "turn_start",
-      "seq": 104,
-      "t": 4
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 105,
-      "t": 4,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 31,
-          "maxhp": 31,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 2,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 28,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 1,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 1,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 28,
-          "down": 3,
-          "fate": "死亡",
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "铎勒正规军 #4",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "铎勒正规军 #5",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 106,
-      "t": 4,
-      "order": [
-        "铎勒正规军 #5",
-        "铎勒正规军 #3",
-        "铎勒正规军 #4",
-        "铎勒正规军 #1",
-        "掷弹兵",
-        "战斗工兵"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 107,
-      "t": 4,
-      "who": "铎勒正规军 #5",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 108,
-      "t": 4,
-      "who": "铎勒正规军 #5",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 20,
-      "bonus": 30,
-      "total": 50,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 109,
-      "t": 4,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 110,
-      "t": 4,
-      "who": "铎勒正规军 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 111,
-      "t": 4,
-      "who": "铎勒正规军 #3",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 25,
-      "bonus": 30,
-      "total": 55,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 112,
-      "t": 4,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 113,
-      "t": 4,
-      "who": "铎勒正规军 #4",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 114,
-      "t": 4,
-      "who": "铎勒正规军 #4",
-      "vs": "战斗工兵",
+      "vs": "医疗兵",
       "kind": "ranged",
       "reach": {
         "n": 10,
@@ -2079,19 +1278,19 @@
     },
     {
       "type": "status",
-      "seq": 115,
-      "t": 4,
-      "who": "战斗工兵",
+      "seq": 72,
+      "t": 2,
+      "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 116,
-      "t": 4,
-      "who": "铎勒正规军 #1",
+      "seq": 73,
+      "t": 2,
+      "who": "铎勒正规军 #4",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵",
+      "vs": "医疗兵",
       "reach": {
         "n": 10,
         "min": 0,
@@ -2100,118 +1299,22 @@
     },
     {
       "type": "roll",
-      "seq": 117,
-      "t": 4,
-      "who": "铎勒正规军 #1",
-      "vs": "战斗工兵",
+      "seq": 74,
+      "t": 2,
+      "who": "铎勒正规军 #4",
+      "vs": "医疗兵",
       "kind": "ranged",
       "reach": {
         "n": 10,
         "min": 0,
         "extend": true
       },
-      "dice": 22,
+      "dice": 89,
       "bonus": 30,
-      "total": 52,
+      "total": 119,
       "target": 50,
       "mods": {
         "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 118,
-      "t": 4,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 119,
-      "t": 4,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #1",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 120,
-      "t": 4,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #1",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 4,
-      "bonus": 20,
-      "total": 24,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 121,
-      "t": 4,
-      "who": "铎勒正规军 #1",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 122,
-      "t": 4,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #1",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 123,
-      "t": 4,
-      "who": "战斗工兵",
-      "vs": "铎勒正规军 #1",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 53,
-      "bonus": 20,
-      "total": 73,
-      "target": 50,
-      "mods": {
-        "range": -10,
         "cover": 0,
         "close": 0,
         "morale": 0,
@@ -2223,48 +1326,38 @@
     },
     {
       "type": "damage",
-      "seq": 124,
-      "t": 4,
-      "who": "战斗工兵",
-      "vs": "铎勒正规军 #1",
+      "seq": 75,
+      "t": 2,
+      "who": "铎勒正规军 #4",
+      "vs": "医疗兵",
       "kind": "ranged",
-      "raw": 7,
+      "raw": 8,
       "crit": false,
       "flat": 0,
-      "armor": 0,
+      "armor": 1,
       "final": 7
     },
     {
       "type": "status",
-      "seq": 125,
-      "t": 4,
-      "who": "铎勒正规军 #1",
+      "seq": 76,
+      "t": 2,
+      "who": "医疗兵",
       "kind": "suppressed"
     },
     {
-      "type": "unit_down",
-      "seq": 126,
-      "t": 4,
-      "who": "铎勒正规军 #1",
-      "down": 3,
-      "down_t": 0,
-      "killer": "战斗工兵",
-      "note": "死亡"
-    },
-    {
       "type": "turn_end",
-      "seq": 127,
-      "t": 4
+      "seq": 77,
+      "t": 2
     },
     {
       "type": "turn_start",
-      "seq": 128,
-      "t": 5
+      "seq": 78,
+      "t": 3
     },
     {
       "type": "turn_snapshot",
-      "seq": 129,
-      "t": 5,
+      "seq": 79,
+      "t": 3,
       "units": [
         {
           "label": "掷弹兵",
@@ -2302,9 +1395,9 @@
           "label": "医疗兵",
           "side": "p",
           "pos": 0,
-          "hp": 0,
+          "hp": 12,
           "maxhp": 25,
-          "down": 1,
+          "down": 0,
           "fate": null,
           "status": [
             "suppressed"
@@ -2314,10 +1407,457 @@
           "label": "铎勒正规军 #1",
           "side": "e",
           "pos": 10,
+          "hp": 2,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "铎勒正规军 #2",
+          "side": "e",
+          "pos": 10,
           "hp": 0,
           "maxhp": 28,
           "down": 3,
           "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #3",
+          "side": "e",
+          "pos": 10,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "铎勒正规军 #4",
+          "side": "e",
+          "pos": 10,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "铎勒正规军 #5",
+          "side": "e",
+          "pos": 10,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 80,
+      "t": 3,
+      "order": [
+        "医疗兵",
+        "铎勒正规军 #4",
+        "铎勒正规军 #5",
+        "铎勒正规军 #3",
+        "战斗工兵",
+        "铎勒正规军 #1",
+        "掷弹兵"
+      ]
+    },
+    {
+      "type": "decision",
+      "seq": 81,
+      "t": 3,
+      "who": "医疗兵",
+      "action": "revive_comatose",
+      "reason": "昏迷治疗成功",
+      "vs": "猎骑兵"
+    },
+    {
+      "type": "decision",
+      "seq": 82,
+      "t": 3,
+      "who": "铎勒正规军 #4",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 83,
+      "t": 3,
+      "who": "铎勒正规军 #4",
+      "vs": "猎骑兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 8,
+      "bonus": 30,
+      "total": 38,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 84,
+      "t": 3,
+      "who": "猎骑兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 85,
+      "t": 3,
+      "who": "铎勒正规军 #5",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 86,
+      "t": 3,
+      "who": "铎勒正规军 #5",
+      "vs": "猎骑兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 23,
+      "bonus": 30,
+      "total": 53,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 87,
+      "t": 3,
+      "who": "猎骑兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 88,
+      "t": 3,
+      "who": "铎勒正规军 #3",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 89,
+      "t": 3,
+      "who": "铎勒正规军 #3",
+      "vs": "猎骑兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 4,
+      "bonus": 30,
+      "total": 34,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 90,
+      "t": 3,
+      "who": "猎骑兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 91,
+      "t": 3,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "铎勒正规军 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 92,
+      "t": 3,
+      "who": "战斗工兵",
+      "vs": "铎勒正规军 #1",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 23,
+      "bonus": 20,
+      "total": 43,
+      "target": 50,
+      "mods": {
+        "range": -10,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 93,
+      "t": 3,
+      "who": "铎勒正规军 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 94,
+      "t": 3,
+      "who": "铎勒正规军 #1",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 95,
+      "t": 3,
+      "who": "铎勒正规军 #1",
+      "vs": "猎骑兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 44,
+      "bonus": 30,
+      "total": 74,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 96,
+      "t": 3,
+      "who": "铎勒正规军 #1",
+      "vs": "猎骑兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
+    },
+    {
+      "type": "status",
+      "seq": 97,
+      "t": 3,
+      "who": "猎骑兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 98,
+      "t": 3,
+      "who": "掷弹兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "铎勒正规军 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 99,
+      "t": 3,
+      "who": "掷弹兵",
+      "vs": "铎勒正规军 #1",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 28,
+      "bonus": 20,
+      "total": 48,
+      "target": 50,
+      "mods": {
+        "range": -10,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 100,
+      "t": 3,
+      "who": "铎勒正规军 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "unit_down",
+      "seq": 101,
+      "t": 3,
+      "who": "猎骑兵",
+      "down": 1,
+      "down_t": 0,
+      "killer": "铎勒正规军 #1",
+      "note": "濒死（可挣扎，未死亡）"
+    },
+    {
+      "type": "turn_end",
+      "seq": 102,
+      "t": 3
+    },
+    {
+      "type": "turn_start",
+      "seq": 103,
+      "t": 4
+    },
+    {
+      "type": "turn_snapshot",
+      "seq": 104,
+      "t": 4,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 1,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 28,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 12,
+          "maxhp": 25,
+          "down": 0,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #1",
+          "side": "e",
+          "pos": 10,
+          "hp": 2,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -2368,24 +1908,74 @@
     },
     {
       "type": "initiative_order",
-      "seq": 130,
-      "t": 5,
+      "seq": 105,
+      "t": 4,
       "order": [
-        "铎勒正规军 #4",
-        "铎勒正规军 #5",
-        "铎勒正规军 #3",
         "掷弹兵",
-        "战斗工兵"
+        "铎勒正规军 #5",
+        "医疗兵",
+        "铎勒正规军 #3",
+        "战斗工兵",
+        "铎勒正规军 #1",
+        "铎勒正规军 #4"
       ]
     },
     {
       "type": "decision",
-      "seq": 131,
-      "t": 5,
-      "who": "铎勒正规军 #4",
+      "seq": 106,
+      "t": 4,
+      "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵",
+      "vs": "铎勒正规军 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 107,
+      "t": 4,
+      "who": "掷弹兵",
+      "vs": "铎勒正规军 #1",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 33,
+      "bonus": 20,
+      "total": 53,
+      "target": 50,
+      "mods": {
+        "range": -10,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 108,
+      "t": 4,
+      "who": "铎勒正规军 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 109,
+      "t": 4,
+      "who": "铎勒正规军 #5",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "医疗兵",
       "reach": {
         "n": 10,
         "min": 0,
@@ -2394,19 +1984,19 @@
     },
     {
       "type": "roll",
-      "seq": 132,
-      "t": 5,
-      "who": "铎勒正规军 #4",
-      "vs": "战斗工兵",
+      "seq": 110,
+      "t": 4,
+      "who": "铎勒正规军 #5",
+      "vs": "医疗兵",
       "kind": "ranged",
       "reach": {
         "n": 10,
         "min": 0,
         "extend": true
       },
-      "dice": 53,
+      "dice": 32,
       "bonus": 30,
-      "total": 83,
+      "total": 62,
       "target": 50,
       "mods": {
         "range": 0,
@@ -2421,10 +2011,10 @@
     },
     {
       "type": "damage",
-      "seq": 133,
-      "t": 5,
-      "who": "铎勒正规军 #4",
-      "vs": "战斗工兵",
+      "seq": 111,
+      "t": 4,
+      "who": "铎勒正规军 #5",
+      "vs": "医疗兵",
       "kind": "ranged",
       "raw": 7,
       "crit": false,
@@ -2434,16 +2024,147 @@
     },
     {
       "type": "status",
-      "seq": 134,
-      "t": 5,
-      "who": "战斗工兵",
+      "seq": 112,
+      "t": 4,
+      "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 135,
-      "t": 5,
-      "who": "铎勒正规军 #5",
+      "seq": 113,
+      "t": 4,
+      "who": "医疗兵",
+      "action": "revive",
+      "reason": "队友急救失败",
+      "vs": "猎骑兵"
+    },
+    {
+      "type": "decision",
+      "seq": 114,
+      "t": 4,
+      "who": "铎勒正规军 #3",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "医疗兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 115,
+      "t": 4,
+      "who": "铎勒正规军 #3",
+      "vs": "医疗兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 35,
+      "bonus": 30,
+      "total": 65,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 116,
+      "t": 4,
+      "who": "铎勒正规军 #3",
+      "vs": "医疗兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
+    },
+    {
+      "type": "status",
+      "seq": 117,
+      "t": 4,
+      "who": "医疗兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 118,
+      "t": 4,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "铎勒正规军 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 119,
+      "t": 4,
+      "who": "战斗工兵",
+      "vs": "铎勒正规军 #1",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 84,
+      "bonus": 20,
+      "total": 104,
+      "target": 50,
+      "mods": {
+        "range": -10,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 120,
+      "t": 4,
+      "who": "战斗工兵",
+      "vs": "铎勒正规军 #1",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 7
+    },
+    {
+      "type": "status",
+      "seq": 121,
+      "t": 4,
+      "who": "铎勒正规军 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 122,
+      "t": 4,
+      "who": "铎勒正规军 #4",
       "action": "ranged",
       "reason": "射程内",
       "vs": "战斗工兵",
@@ -2455,9 +2176,9 @@
     },
     {
       "type": "roll",
-      "seq": 136,
-      "t": 5,
-      "who": "铎勒正规军 #5",
+      "seq": 123,
+      "t": 4,
+      "who": "铎勒正规军 #4",
       "vs": "战斗工兵",
       "kind": "ranged",
       "reach": {
@@ -2482,9 +2203,9 @@
     },
     {
       "type": "damage",
-      "seq": 137,
-      "t": 5,
-      "who": "铎勒正规军 #5",
+      "seq": 124,
+      "t": 4,
+      "who": "铎勒正规军 #4",
       "vs": "战斗工兵",
       "kind": "ranged",
       "raw": 7,
@@ -2495,195 +2216,45 @@
     },
     {
       "type": "status",
-      "seq": 138,
-      "t": 5,
+      "seq": 125,
+      "t": 4,
       "who": "战斗工兵",
       "kind": "suppressed"
     },
     {
-      "type": "decision",
-      "seq": 139,
-      "t": 5,
-      "who": "铎勒正规军 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
+      "type": "unit_down",
+      "seq": 126,
+      "t": 4,
+      "who": "医疗兵",
+      "down": 1,
+      "down_t": 0,
+      "killer": "铎勒正规军 #3",
+      "note": "濒死（可挣扎，未死亡）"
     },
     {
-      "type": "roll",
-      "seq": 140,
-      "t": 5,
-      "who": "铎勒正规军 #3",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 39,
-      "bonus": 30,
-      "total": 69,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 141,
-      "t": 5,
-      "who": "铎勒正规军 #3",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 142,
-      "t": 5,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 143,
-      "t": 5,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 144,
-      "t": 5,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 63,
-      "bonus": 20,
-      "total": 83,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 145,
-      "t": 5,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #3",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 7
-    },
-    {
-      "type": "status",
-      "seq": 146,
-      "t": 5,
-      "who": "铎勒正规军 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 147,
-      "t": 5,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 148,
-      "t": 5,
-      "who": "战斗工兵",
-      "vs": "铎勒正规军 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 19,
-      "bonus": 20,
-      "total": 39,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 149,
-      "t": 5,
-      "who": "铎勒正规军 #3",
-      "kind": "suppressed"
+      "type": "unit_down",
+      "seq": 127,
+      "t": 4,
+      "who": "铎勒正规军 #1",
+      "down": 3,
+      "down_t": 0,
+      "killer": "战斗工兵",
+      "note": "死亡"
     },
     {
       "type": "turn_end",
-      "seq": 150,
-      "t": 5
+      "seq": 128,
+      "t": 4
     },
     {
       "type": "turn_start",
-      "seq": 151,
-      "t": 6
+      "seq": 129,
+      "t": 5
     },
     {
       "type": "turn_snapshot",
-      "seq": 152,
-      "t": 6,
+      "seq": 130,
+      "t": 5,
       "units": [
         {
           "label": "掷弹兵",
@@ -2701,7 +2272,7 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 2,
+          "down": 1,
           "fate": null,
           "status": [
             "suppressed"
@@ -2711,11 +2282,13 @@
           "label": "战斗工兵",
           "side": "p",
           "pos": 0,
-          "hp": 10,
+          "hp": 22,
           "maxhp": 28,
           "down": 0,
           "fate": null,
-          "status": []
+          "status": [
+            "suppressed"
+          ]
         },
         {
           "label": "医疗兵",
@@ -2757,7 +2330,445 @@
           "label": "铎勒正规军 #3",
           "side": "e",
           "pos": 10,
-          "hp": 9,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "铎勒正规军 #4",
+          "side": "e",
+          "pos": 10,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "铎勒正规军 #5",
+          "side": "e",
+          "pos": 10,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 131,
+      "t": 5,
+      "order": [
+        "铎勒正规军 #3",
+        "铎勒正规军 #5",
+        "掷弹兵",
+        "战斗工兵",
+        "铎勒正规军 #4"
+      ]
+    },
+    {
+      "type": "decision",
+      "seq": 132,
+      "t": 5,
+      "who": "铎勒正规军 #3",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 133,
+      "t": 5,
+      "who": "铎勒正规军 #3",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 36,
+      "bonus": 30,
+      "total": 66,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 134,
+      "t": 5,
+      "who": "铎勒正规军 #3",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
+    },
+    {
+      "type": "status",
+      "seq": 135,
+      "t": 5,
+      "who": "战斗工兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 136,
+      "t": 5,
+      "who": "铎勒正规军 #5",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 137,
+      "t": 5,
+      "who": "铎勒正规军 #5",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 96,
+      "bonus": 30,
+      "total": 126,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 138,
+      "t": 5,
+      "who": "铎勒正规军 #5",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "raw": 9,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 8
+    },
+    {
+      "type": "status",
+      "seq": 139,
+      "t": 5,
+      "who": "战斗工兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 140,
+      "t": 5,
+      "who": "掷弹兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "铎勒正规军 #3",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 141,
+      "t": 5,
+      "who": "掷弹兵",
+      "vs": "铎勒正规军 #3",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 94,
+      "bonus": 20,
+      "total": 114,
+      "target": 50,
+      "mods": {
+        "range": -10,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 142,
+      "t": 5,
+      "who": "掷弹兵",
+      "vs": "铎勒正规军 #3",
+      "kind": "ranged",
+      "raw": 8,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 8
+    },
+    {
+      "type": "status",
+      "seq": 143,
+      "t": 5,
+      "who": "铎勒正规军 #3",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 144,
+      "t": 5,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "铎勒正规军 #3",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 145,
+      "t": 5,
+      "who": "战斗工兵",
+      "vs": "铎勒正规军 #3",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 8,
+      "bonus": 20,
+      "total": 28,
+      "target": 50,
+      "mods": {
+        "range": -10,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 146,
+      "t": 5,
+      "who": "铎勒正规军 #3",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 147,
+      "t": 5,
+      "who": "铎勒正规军 #4",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 148,
+      "t": 5,
+      "who": "铎勒正规军 #4",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 10,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 80,
+      "bonus": 30,
+      "total": 110,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 149,
+      "t": 5,
+      "who": "铎勒正规军 #4",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "raw": 8,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 7
+    },
+    {
+      "type": "status",
+      "seq": 150,
+      "t": 5,
+      "who": "战斗工兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "unit_down",
+      "seq": 151,
+      "t": 5,
+      "who": "医疗兵",
+      "down": 2,
+      "down_t": 1,
+      "killer": null,
+      "note": "濒死挣脱失败→昏迷"
+    },
+    {
+      "type": "status",
+      "seq": 152,
+      "t": 5,
+      "who": "医疗兵",
+      "kind": "comatose"
+    },
+    {
+      "type": "turn_end",
+      "seq": 153,
+      "t": 5
+    },
+    {
+      "type": "turn_start",
+      "seq": 154,
+      "t": 6
+    },
+    {
+      "type": "turn_snapshot",
+      "seq": 155,
+      "t": 6,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 1,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 1,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #1",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #2",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #3",
+          "side": "e",
+          "pos": 10,
+          "hp": 8,
           "maxhp": 28,
           "down": 0,
           "fate": null,
@@ -2789,21 +2800,21 @@
     },
     {
       "type": "initiative_order",
-      "seq": 153,
+      "seq": 156,
       "t": 6,
       "order": [
-        "铎勒正规军 #3",
-        "战斗工兵",
         "铎勒正规军 #5",
         "掷弹兵",
+        "战斗工兵",
+        "铎勒正规军 #3",
         "铎勒正规军 #4"
       ]
     },
     {
       "type": "decision",
-      "seq": 154,
+      "seq": 157,
       "t": 6,
-      "who": "铎勒正规军 #3",
+      "who": "铎勒正规军 #5",
       "action": "ranged",
       "reason": "射程内",
       "vs": "战斗工兵",
@@ -2815,9 +2826,9 @@
     },
     {
       "type": "roll",
-      "seq": 155,
+      "seq": 158,
       "t": 6,
-      "who": "铎勒正规军 #3",
+      "who": "铎勒正规军 #5",
       "vs": "战斗工兵",
       "kind": "ranged",
       "reach": {
@@ -2825,9 +2836,9 @@
         "min": 0,
         "extend": true
       },
-      "dice": 3,
+      "dice": 22,
       "bonus": 30,
-      "total": 33,
+      "total": 52,
       "target": 50,
       "mods": {
         "range": 0,
@@ -2842,16 +2853,16 @@
     },
     {
       "type": "status",
-      "seq": 156,
+      "seq": 159,
       "t": 6,
       "who": "战斗工兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 157,
+      "seq": 160,
       "t": 6,
-      "who": "战斗工兵",
+      "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
       "vs": "铎勒正规军 #3",
@@ -2863,9 +2874,9 @@
     },
     {
       "type": "roll",
-      "seq": 158,
+      "seq": 161,
       "t": 6,
-      "who": "战斗工兵",
+      "who": "掷弹兵",
       "vs": "铎勒正规军 #3",
       "kind": "ranged",
       "reach": {
@@ -2873,9 +2884,9 @@
         "min": 0,
         "extend": true
       },
-      "dice": 93,
+      "dice": 97,
       "bonus": 20,
-      "total": 113,
+      "total": 117,
       "target": 50,
       "mods": {
         "range": -10,
@@ -2890,9 +2901,9 @@
     },
     {
       "type": "damage",
-      "seq": 159,
+      "seq": 162,
       "t": 6,
-      "who": "战斗工兵",
+      "who": "掷弹兵",
       "vs": "铎勒正规军 #3",
       "kind": "ranged",
       "raw": 8,
@@ -2903,43 +2914,43 @@
     },
     {
       "type": "status",
-      "seq": 160,
+      "seq": 163,
       "t": 6,
       "who": "铎勒正规军 #3",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 161,
+      "seq": 164,
       "t": 6,
-      "who": "铎勒正规军 #5",
+      "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵",
+      "vs": "铎勒正规军 #4",
       "reach": {
-        "n": 10,
+        "n": 8,
         "min": 0,
         "extend": true
       }
     },
     {
       "type": "roll",
-      "seq": 162,
+      "seq": 165,
       "t": 6,
-      "who": "铎勒正规军 #5",
-      "vs": "战斗工兵",
+      "who": "战斗工兵",
+      "vs": "铎勒正规军 #4",
       "kind": "ranged",
       "reach": {
-        "n": 10,
+        "n": 8,
         "min": 0,
         "extend": true
       },
-      "dice": 41,
-      "bonus": 30,
-      "total": 71,
+      "dice": 53,
+      "bonus": 20,
+      "total": 73,
       "target": 50,
       "mods": {
-        "range": 0,
+        "range": -10,
         "cover": 0,
         "close": 0,
         "morale": 0,
@@ -2951,70 +2962,22 @@
     },
     {
       "type": "damage",
-      "seq": 163,
+      "seq": 166,
       "t": 6,
-      "who": "铎勒正规军 #5",
-      "vs": "战斗工兵",
+      "who": "战斗工兵",
+      "vs": "铎勒正规军 #4",
       "kind": "ranged",
       "raw": 7,
       "crit": false,
       "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 164,
-      "t": 6,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 165,
-      "t": 6,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 166,
-      "t": 6,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 33,
-      "bonus": 20,
-      "total": 53,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
+      "armor": 0,
+      "final": 7
     },
     {
       "type": "status",
       "seq": 167,
       "t": 6,
-      "who": "铎勒正规军 #3",
+      "who": "铎勒正规军 #4",
       "kind": "suppressed"
     },
     {
@@ -3043,9 +3006,9 @@
         "min": 0,
         "extend": true
       },
-      "dice": 27,
+      "dice": 35,
       "bonus": 30,
-      "total": 57,
+      "total": 65,
       "target": 50,
       "mods": {
         "range": 0,
@@ -3056,38 +3019,71 @@
         "evade": 0,
         "skill": 0
       },
-      "result": "miss"
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 170,
+      "t": 6,
+      "who": "铎勒正规军 #4",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
     },
     {
       "type": "status",
-      "seq": 170,
+      "seq": 171,
       "t": 6,
       "who": "战斗工兵",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 171,
+      "seq": 172,
       "t": 6,
-      "who": "医疗兵",
+      "who": "猎骑兵",
       "down": 3,
       "down_t": 3,
+      "killer": "铎勒正规军 #1",
+      "note": "死亡"
+    },
+    {
+      "type": "unit_down",
+      "seq": 173,
+      "t": 6,
+      "who": "战斗工兵",
+      "down": 1,
+      "down_t": 0,
       "killer": "铎勒正规军 #4",
+      "note": "濒死（可挣扎，未死亡）"
+    },
+    {
+      "type": "unit_down",
+      "seq": 174,
+      "t": 6,
+      "who": "铎勒正规军 #3",
+      "down": 3,
+      "down_t": 0,
+      "killer": "掷弹兵",
       "note": "死亡"
     },
     {
       "type": "turn_end",
-      "seq": 172,
+      "seq": 175,
       "t": 6
     },
     {
       "type": "turn_start",
-      "seq": 173,
+      "seq": 176,
       "t": 7
     },
     {
       "type": "turn_snapshot",
-      "seq": 174,
+      "seq": 177,
       "t": 7,
       "units": [
         {
@@ -3106,391 +3102,7 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 2,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 4,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
           "down": 3,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 28,
-          "down": 3,
-          "fate": "死亡",
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 28,
-          "down": 3,
-          "fate": "死亡",
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 1,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "铎勒正规军 #4",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        },
-        {
-          "label": "铎勒正规军 #5",
-          "side": "e",
-          "pos": 10,
-          "hp": 16,
-          "maxhp": 28,
-          "down": 0,
-          "fate": null,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 175,
-      "t": 7,
-      "order": [
-        "铎勒正规军 #3",
-        "掷弹兵",
-        "铎勒正规军 #4",
-        "铎勒正规军 #5",
-        "战斗工兵"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 176,
-      "t": 7,
-      "who": "铎勒正规军 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 177,
-      "t": 7,
-      "who": "铎勒正规军 #3",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 17,
-      "bonus": 30,
-      "total": 47,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 178,
-      "t": 7,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 179,
-      "t": 7,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "铎勒正规军 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 180,
-      "t": 7,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 54,
-      "bonus": 10,
-      "total": 64,
-      "target": 50,
-      "mods": {
-        "range": -10,
-        "cover": 0,
-        "close": 0,
-        "morale": -10,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 181,
-      "t": 7,
-      "who": "掷弹兵",
-      "vs": "铎勒正规军 #3",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 7
-    },
-    {
-      "type": "status",
-      "seq": 182,
-      "t": 7,
-      "who": "铎勒正规军 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 183,
-      "t": 7,
-      "who": "铎勒正规军 #4",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 184,
-      "t": 7,
-      "who": "铎勒正规军 #4",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 74,
-      "bonus": 30,
-      "total": 104,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 185,
-      "t": 7,
-      "who": "铎勒正规军 #4",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 186,
-      "t": 7,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 187,
-      "t": 7,
-      "who": "铎勒正规军 #5",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "掷弹兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 188,
-      "t": 7,
-      "who": "铎勒正规军 #5",
-      "vs": "掷弹兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 95,
-      "bonus": 30,
-      "total": 125,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "fatigue": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 189,
-      "t": 7,
-      "who": "铎勒正规军 #5",
-      "vs": "掷弹兵",
-      "kind": "ranged",
-      "raw": 9,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 8
-    },
-    {
-      "type": "status",
-      "seq": 190,
-      "t": 7,
-      "who": "掷弹兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "unit_down",
-      "seq": 191,
-      "t": 7,
-      "who": "战斗工兵",
-      "down": 1,
-      "down_t": 0,
-      "killer": "铎勒正规军 #4",
-      "note": "濒死（可挣扎，未死亡）"
-    },
-    {
-      "type": "unit_down",
-      "seq": 192,
-      "t": 7,
-      "who": "铎勒正规军 #3",
-      "down": 3,
-      "down_t": 0,
-      "killer": "掷弹兵",
-      "note": "死亡"
-    },
-    {
-      "type": "turn_end",
-      "seq": 193,
-      "t": 7
-    },
-    {
-      "type": "turn_start",
-      "seq": 194,
-      "t": 8
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 195,
-      "t": 8,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 23,
-          "maxhp": 31,
-          "down": 0,
-          "fate": null,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 2,
           "fate": null,
           "status": [
             "suppressed"
@@ -3514,7 +3126,7 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 3,
+          "down": 2,
           "fate": null,
           "status": [
             "suppressed"
@@ -3560,7 +3172,7 @@
           "label": "铎勒正规军 #4",
           "side": "e",
           "pos": 10,
-          "hp": 16,
+          "hp": 9,
           "maxhp": 28,
           "down": 0,
           "fate": null,
@@ -3580,21 +3192,19 @@
     },
     {
       "type": "final_snapshot",
-      "seq": 196,
-      "dmg_sum": 223,
-      "t": 8,
+      "seq": 178,
+      "dmg_sum": 218,
+      "t": 7,
       "units": [
         {
           "label": "掷弹兵",
           "side": "p",
           "pos": 0,
-          "hp": 23,
+          "hp": 31,
           "maxhp": 31,
           "down": 0,
           "fate": null,
-          "status": [
-            "suppressed"
-          ]
+          "status": []
         },
         {
           "label": "猎骑兵",
@@ -3602,7 +3212,7 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 2,
+          "down": 3,
           "fate": null,
           "status": [
             "suppressed"
@@ -3626,7 +3236,7 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 3,
+          "down": 2,
           "fate": null,
           "status": [
             "suppressed"
@@ -3672,7 +3282,7 @@
           "label": "铎勒正规军 #4",
           "side": "e",
           "pos": 10,
-          "hp": 16,
+          "hp": 9,
           "maxhp": 28,
           "down": 0,
           "fate": "逃离",
@@ -3692,9 +3302,9 @@
     },
     {
       "type": "battle_end",
-      "seq": 197,
+      "seq": 179,
       "outcome": "撤退",
-      "rounds": 8,
+      "rounds": 7,
       "win": 0
     }
   ]

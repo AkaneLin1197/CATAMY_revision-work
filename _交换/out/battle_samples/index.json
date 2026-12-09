@@ -2,12 +2,12 @@
   {
     "faction": "伊萨",
     "slug": "isa",
-    "outcome": "全歼",
-    "win": 1,
-    "rounds": 10,
-    "survivors": 2,
-    "loss": 66.1,
-    "events": 189,
+    "outcome": "撤退",
+    "win": 0,
+    "rounds": 5,
+    "survivors": 1,
+    "loss": 71.6,
+    "events": 117,
     "path": "battle_samples/isa/"
   },
   {
@@ -18,7 +18,7 @@
     "rounds": 3,
     "survivors": 1,
     "loss": 71.6,
-    "events": 92,
+    "events": 89,
     "path": "battle_samples/ankoer/"
   },
   {
@@ -26,10 +26,10 @@
     "slug": "xile",
     "outcome": "全歼",
     "win": 1,
-    "rounds": 5,
-    "survivors": 4,
-    "loss": 27.5,
-    "events": 94,
+    "rounds": 4,
+    "survivors": 3,
+    "loss": 28.4,
+    "events": 89,
     "path": "battle_samples/xile/"
   },
   {
@@ -37,10 +37,10 @@
     "slug": "duole",
     "outcome": "撤退",
     "win": 0,
-    "rounds": 8,
+    "rounds": 7,
     "survivors": 1,
-    "loss": 78.9,
-    "events": 197,
+    "loss": 71.6,
+    "events": 179,
     "path": "battle_samples/duole/"
   }
 ]
