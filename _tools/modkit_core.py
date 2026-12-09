@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -173,6 +174,18 @@ def _u(v: float) -> str:
 def _esc(v: str) -> str:
     return (v.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
              .replace('"', "&quot;"))
+
+
+def clean_md(text: str) -> str:
+    """去掉 Markdown 标记——成品不印星号。
+
+    正文里 `**+40**`、`**500**` 这类粗体标记**不能印到成品上**——
+    星号是排版标记，不是给读者看的内容。这里剥掉粗体标记但保留文字。
+    （注意：不是「排版标记」，是**内容标记**；读者要的是文字本身。）
+    """
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    text = text.replace("**", "")
+    return text.strip()
 
 
 def _rgb(c) -> str:
@@ -513,6 +526,54 @@ class Page:
             f'{_esc(value)}</text>'
         )
 
+    # -- 富文本（支持 **加粗** 内联标记）-------------------------------
+    def _rich_lines(self, value: str, width_mm: float, size_mm: float,
+                    role: str = "body") -> list[str]:
+        """把带 `**` 标记的文本折行，**保留标记**且避头尾生效。
+
+        先把标记剥掉按纯文本折行（避头尾由 wrap 负责），
+        再把行内成对的 `**` 补回——只补本行内的配对，
+        跨行的标记直接丢弃（宁可少一处加粗，也不要印出星号）。
+        """
+        plain = re.sub(r"\*\*(.+?)\*\*", r"\1", value)
+        lines = self.wrap(plain, width_mm, size_mm, role=role)
+        out = []
+        for ln in lines:
+            if ln.count("**") >= 2 and ln.count("**") % 2 == 0:
+                out.append(ln)
+            else:
+                out.append(ln.replace("**", ""))
+        return out
+
+    def rich_text(self, x, y, value: str, size_mm=3.2, *, color=INK,
+                  width_mm=None, role="body", bold_color=None, anchor="start"):
+        """渲染带 `**加粗**` 标记的一段文字。
+
+        正文里的 `**500 SP**` 这类标记要么剥掉（clean_md），要么排成加粗。
+        这里选后者——加粗是正文本来就有的强调层级，剥掉会丢信息。
+
+        width_mm 给定时按宽度折行（**避头尾生效**），标记不参与宽度计算。
+        """
+        if not value:
+            return
+        bc = bold_color or color
+        if width_mm is not None:
+            for li, ln in enumerate(self._rich_lines(value, width_mm, size_mm, role)):
+                self.rich_text(x, y + li * size_mm * LINE_FACTOR, ln, size_mm,
+                               color=color, role=role, bold_color=bc)
+            return
+        # 切成 [文本, 是否加粗] 段
+        segs = []
+        for i, part in enumerate(re.split(r"\*\*(.+?)\*\*", value)):
+            if not part:
+                continue
+            segs.append((part, i % 2 == 1))
+        cx = x
+        for txt, is_bold in segs:
+            self.text(cx, y, txt, size_mm, bold=is_bold,
+                      color=bc if is_bold else color, role=role, anchor="start")
+            cx += self.text_w(txt, size_mm, is_bold)
+
     # -- 输出 --------------------------------------------------------------
     def save(self, png_path: Path, svg_path: Path, audit_path: Path | None = None):
         png_path.parent.mkdir(parents=True, exist_ok=True)
@@ -576,9 +637,12 @@ class Flow:
         return self
 
     def para(self, text, *, size=3.2, color=INK, gap=1.0, bold=False,
-             role="body", indent=0.0):
+             role="body", indent=0.0, rich=False, bold_color=None):
+        """一段文字。rich=True 时支持 `**加粗**` 内联标记。"""
         self.items.append(("para", dict(text=text, size=size, color=color,
-                                        gap=gap, bold=bold, role=role, indent=indent)))
+                                        gap=gap, bold=bold, role=role,
+                                        indent=indent, rich=rich,
+                                        bold_color=bold_color)))
         return self
 
     def kv(self, key, val, *, size=3.2, key_color=CRIMSON, gap=0.7, bold=False):
@@ -651,8 +715,14 @@ class Flow:
             if kind == "head":
                 total += data["size"] * 1.35 + data["gap"] + (1.6 if data["rule"] else 0)
             elif kind == "para":
-                lines = self.page.wrap(data["text"], self.w - data["indent"], data["size"],
-                                       data["bold"], data["role"])
+                avail = self.w - data["indent"]
+                txt = data["text"]
+                if data.get("rich"):
+                    lines = self.page._rich_lines(txt, avail, data["size"],
+                                                  data["role"])
+                else:
+                    lines = self.page.wrap(txt, avail, data["size"],
+                                           data["bold"], data["role"])
                 total += max(1, len(lines)) * data["size"] * LINE_FACTOR + data["gap"]
             elif kind == "kv":
                 lines = self.page.wrap(data["val"], self.w - key_w - 1.2, data["size"])
@@ -675,6 +745,8 @@ class Flow:
     # -- 渲染 --------------------------------------------------------------
     def render(self, panel_name: str | None = None, y: float | None = None) -> float:
         """渲染并返回结束 y。"""
+        page = self.page
+        x0 = self.x
         w = self.w
         y0 = self.y if y is None else y
         total = self.height()
@@ -693,13 +765,27 @@ class Flow:
                     y += 1.6
                 y += data["gap"]
             elif kind == "para":
-                lines = page.wrap(data["text"], w - 2 * self.pad - data["indent"],
-                                  data["size"], data["bold"], data["role"])
-                for ln in lines:
-                    page.text(x0 + self.pad + data["indent"], y + data["size"] * 0.7,
-                              ln, data["size"], bold=data["bold"], color=data["color"],
-                              role=data["role"])
-                    y += data["size"] * LINE_FACTOR
+                avail = w - 2 * self.pad - data["indent"]
+                if data.get("rich"):
+                    # 富文本：折行由 page._rich_lines 负责（**避头尾生效**）
+                    lines = page._rich_lines(data["text"], avail, data["size"],
+                                             data["role"])
+                    for ln in lines:
+                        page.rich_text(x0 + self.pad + data["indent"],
+                                       y + data["size"] * 0.7, ln,
+                                       data["size"], color=data["color"],
+                                       width_mm=avail, role=data["role"],
+                                       bold_color=data.get("bold_color"))
+                        y += data["size"] * LINE_FACTOR
+                else:
+                    lines = page.wrap(data["text"], avail, data["size"],
+                                      data["bold"], data["role"])
+                    for ln in lines:
+                        page.text(x0 + self.pad + data["indent"],
+                                  y + data["size"] * 0.7, ln, data["size"],
+                                  bold=data["bold"], color=data["color"],
+                                  role=data["role"])
+                        y += data["size"] * LINE_FACTOR
                 y += data["gap"]
             elif kind == "kv":
                 lines = page.wrap(data["val"], w - 2 * self.pad - key_w - 1.2, data["size"])
