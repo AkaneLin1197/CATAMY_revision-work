@@ -138,6 +138,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -147,6 +148,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -156,6 +158,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -165,6 +168,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -174,6 +178,7 @@
           "hp": 16,
           "maxhp": 16,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -183,6 +188,7 @@
           "hp": 16,
           "maxhp": 16,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -192,6 +198,7 @@
           "hp": 16,
           "maxhp": 16,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -201,6 +208,7 @@
           "hp": 13,
           "maxhp": 13,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -210,6 +218,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         }
       ]
@@ -269,12 +278,13 @@
       "dice": 79,
       "bonus": 35,
       "total": 114,
-      "target": 90,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -308,7 +318,7 @@
       "from": 0,
       "to": 1,
       "step": 1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
@@ -345,6 +355,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -409,27 +420,41 @@
       "dice": 30,
       "bonus": 35,
       "total": 65,
-      "target": 90,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
-      "result": "miss"
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 18,
+      "t": 1,
+      "who": "西勒游击队员 #1",
+      "vs": "猎骑兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
     },
     {
       "type": "status",
-      "seq": 18,
+      "seq": 19,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 19,
+      "seq": 20,
       "t": 1,
       "who": "西勒游击队员 #3",
       "from": 11,
@@ -439,7 +464,7 @@
     },
     {
       "type": "decision",
-      "seq": 20,
+      "seq": 21,
       "t": 1,
       "who": "西勒游击队员 #3",
       "action": "ranged",
@@ -453,7 +478,7 @@
     },
     {
       "type": "roll",
-      "seq": 21,
+      "seq": 22,
       "t": 1,
       "who": "西勒游击队员 #3",
       "vs": "猎骑兵",
@@ -466,12 +491,13 @@
       "dice": 67,
       "bonus": 35,
       "total": 102,
-      "target": 90,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -479,7 +505,7 @@
     },
     {
       "type": "damage",
-      "seq": 22,
+      "seq": 23,
       "t": 1,
       "who": "西勒游击队员 #3",
       "vs": "猎骑兵",
@@ -492,14 +518,14 @@
     },
     {
       "type": "status",
-      "seq": 23,
+      "seq": 24,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 24,
+      "seq": 25,
       "t": 1,
       "who": "西勒游击指挥官",
       "from": 11,
@@ -509,7 +535,7 @@
     },
     {
       "type": "decision",
-      "seq": 25,
+      "seq": 26,
       "t": 1,
       "who": "西勒游击指挥官",
       "action": "ranged",
@@ -523,7 +549,7 @@
     },
     {
       "type": "roll",
-      "seq": 26,
+      "seq": 27,
       "t": 1,
       "who": "西勒游击指挥官",
       "vs": "猎骑兵",
@@ -536,12 +562,13 @@
       "dice": 68,
       "bonus": 40,
       "total": 108,
-      "target": 90,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -549,7 +576,7 @@
     },
     {
       "type": "damage",
-      "seq": 27,
+      "seq": 28,
       "t": 1,
       "who": "西勒游击指挥官",
       "vs": "猎骑兵",
@@ -562,106 +589,47 @@
     },
     {
       "type": "status",
-      "seq": 28,
+      "seq": 29,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 29,
+      "seq": 30,
       "t": 1,
-      "who": "猎骑兵",
+      "who": "医疗兵",
       "action": "ranged",
       "reason": "射程内",
       "vs": "西勒游击队员 #1",
       "reach": {
-        "n": 10,
+        "n": 8,
         "min": 0,
         "extend": true
       }
     },
     {
       "type": "roll",
-      "seq": 30,
+      "seq": 31,
       "t": 1,
-      "who": "猎骑兵",
+      "who": "医疗兵",
       "vs": "西勒游击队员 #1",
       "kind": "ranged",
       "reach": {
-        "n": 10,
+        "n": 8,
         "min": 0,
         "extend": true
       },
       "dice": 77,
-      "bonus": 45,
-      "total": 122,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 31,
-      "t": 1,
-      "who": "猎骑兵",
-      "vs": "西勒游击队员 #1",
-      "kind": "ranged",
-      "raw": 12,
-      "crit": false,
-      "flat": 1,
-      "armor": 0,
-      "final": 11
-    },
-    {
-      "type": "status",
-      "seq": 32,
-      "t": 1,
-      "who": "西勒游击队员 #1",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 33,
-      "t": 1,
-      "who": "医疗兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #2",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 34,
-      "t": 1,
-      "who": "医疗兵",
-      "vs": "西勒游击队员 #2",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 83,
       "bonus": 20,
-      "total": 103,
+      "total": 97,
       "target": 50,
       "mods": {
         "range": -10,
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -669,10 +637,10 @@
     },
     {
       "type": "damage",
-      "seq": 35,
+      "seq": 32,
       "t": 1,
       "who": "医疗兵",
-      "vs": "西勒游击队员 #2",
+      "vs": "西勒游击队员 #1",
       "kind": "ranged",
       "raw": 7,
       "crit": false,
@@ -682,14 +650,23 @@
     },
     {
       "type": "status",
-      "seq": 36,
+      "seq": 33,
       "t": 1,
-      "who": "西勒游击队员 #2",
+      "who": "西勒游击队员 #1",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 37,
+      "seq": 34,
+      "t": 1,
+      "who": "猎骑兵",
+      "down": 1,
+      "down_t": 0,
+      "note": "濒死（可挣扎，未死亡）"
+    },
+    {
+      "type": "unit_down",
+      "seq": 35,
       "t": 1,
       "who": "西勒游击队员 #1",
       "down": 3,
@@ -698,16 +675,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 38,
-      "t": 1,
-      "who": "西勒游击队员 #2",
-      "down": 3,
-      "down_t": 0,
-      "note": "死亡"
-    },
-    {
-      "type": "unit_down",
-      "seq": 39,
+      "seq": 36,
       "t": 1,
       "who": "西勒游击射手",
       "down": 3,
@@ -716,17 +684,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 40,
+      "seq": 37,
       "t": 1
     },
     {
       "type": "turn_start",
-      "seq": 41,
+      "seq": 38,
       "t": 2
     },
     {
       "type": "turn_snapshot",
-      "seq": 42,
+      "seq": 39,
       "t": 2,
       "units": [
         {
@@ -736,16 +704,20 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "猎骑兵",
           "side": "p",
           "pos": 0,
-          "hp": 6,
+          "hp": 0,
           "maxhp": 25,
-          "down": 0,
-          "status": []
+          "down": 1,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
         },
         {
           "label": "战斗工兵",
@@ -754,6 +726,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -763,6 +736,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -772,6 +746,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -780,12 +755,11 @@
           "label": "西勒游击队员 #2",
           "side": "e",
           "pos": 10,
-          "hp": 0,
+          "hp": 4,
           "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "down": 0,
+          "fate": null,
+          "status": []
         },
         {
           "label": "西勒游击队员 #3",
@@ -794,6 +768,7 @@
           "hp": 4,
           "maxhp": 16,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -803,6 +778,7 @@
           "hp": 0,
           "maxhp": 13,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -814,31 +790,32 @@
           "hp": 13,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         }
       ]
     },
     {
       "type": "initiative_order",
-      "seq": 43,
+      "seq": 40,
       "t": 2,
       "order": [
-        "西勒游击指挥官",
-        "猎骑兵",
-        "掷弹兵",
         "医疗兵",
+        "战斗工兵",
         "西勒游击队员 #3",
-        "战斗工兵"
+        "掷弹兵",
+        "西勒游击指挥官",
+        "西勒游击队员 #2"
       ]
     },
     {
       "type": "decision",
-      "seq": 44,
+      "seq": 41,
       "t": 2,
-      "who": "西勒游击指挥官",
+      "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "猎骑兵",
+      "vs": "西勒游击队员 #2",
       "reach": {
         "n": 8,
         "min": 0,
@@ -847,10 +824,10 @@
     },
     {
       "type": "roll",
-      "seq": 45,
+      "seq": 42,
       "t": 2,
-      "who": "西勒游击指挥官",
-      "vs": "猎骑兵",
+      "who": "战斗工兵",
+      "vs": "西勒游击队员 #2",
       "kind": "ranged",
       "reach": {
         "n": 8,
@@ -858,14 +835,15 @@
         "extend": true
       },
       "dice": 81,
-      "bonus": 40,
-      "total": 121,
-      "target": 90,
+      "bonus": 20,
+      "total": 101,
+      "target": 50,
       "mods": {
-        "range": 0,
-        "cover": 30,
+        "range": -10,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -873,76 +851,90 @@
     },
     {
       "type": "damage",
-      "seq": 46,
+      "seq": 43,
       "t": 2,
-      "who": "西勒游击指挥官",
-      "vs": "猎骑兵",
+      "who": "战斗工兵",
+      "vs": "西勒游击队员 #2",
       "kind": "ranged",
-      "raw": 9,
+      "raw": 7,
       "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 8
+      "flat": 1,
+      "armor": 0,
+      "final": 6
     },
     {
       "type": "status",
-      "seq": 47,
+      "seq": 44,
       "t": 2,
-      "who": "猎骑兵",
+      "who": "西勒游击队员 #2",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 48,
+      "seq": 45,
       "t": 2,
-      "who": "掷弹兵",
+      "who": "西勒游击队员 #3",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "西勒游击队员 #3",
+      "vs": "医疗兵",
       "reach": {
-        "n": 8,
+        "n": 10,
         "min": 0,
         "extend": true
       }
     },
     {
       "type": "roll",
-      "seq": 49,
+      "seq": 46,
       "t": 2,
-      "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
+      "who": "西勒游击队员 #3",
+      "vs": "医疗兵",
       "kind": "ranged",
       "reach": {
-        "n": 8,
+        "n": 10,
         "min": 0,
         "extend": true
       },
       "dice": 51,
-      "bonus": 20,
-      "total": 71,
-      "target": 75,
+      "bonus": 35,
+      "total": 86,
+      "target": 50,
       "mods": {
-        "range": -10,
-        "cover": 15,
+        "range": 0,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
-      "result": "miss"
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 47,
+      "t": 2,
+      "who": "西勒游击队员 #3",
+      "vs": "医疗兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
     },
     {
       "type": "status",
-      "seq": 50,
+      "seq": 48,
       "t": 2,
-      "who": "西勒游击队员 #3",
+      "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 51,
+      "seq": 49,
       "t": 2,
-      "who": "医疗兵",
+      "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
       "vs": "西勒游击队员 #3",
@@ -954,9 +946,9 @@
     },
     {
       "type": "roll",
-      "seq": 52,
+      "seq": 50,
       "t": 2,
-      "who": "医疗兵",
+      "who": "掷弹兵",
       "vs": "西勒游击队员 #3",
       "kind": "ranged",
       "reach": {
@@ -967,59 +959,74 @@
       "dice": 48,
       "bonus": 20,
       "total": 68,
-      "target": 75,
+      "target": 50,
       "mods": {
         "range": -10,
-        "cover": 15,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
-      "result": "miss"
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 51,
+      "t": 2,
+      "who": "掷弹兵",
+      "vs": "西勒游击队员 #3",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 1,
+      "armor": 0,
+      "final": 6
     },
     {
       "type": "status",
-      "seq": 53,
+      "seq": 52,
       "t": 2,
       "who": "西勒游击队员 #3",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 54,
+      "seq": 53,
       "t": 2,
-      "who": "西勒游击队员 #3",
+      "who": "西勒游击指挥官",
       "action": "ranged",
       "reason": "射程内",
       "vs": "医疗兵",
       "reach": {
-        "n": 10,
+        "n": 8,
         "min": 0,
         "extend": true
       }
     },
     {
       "type": "roll",
-      "seq": 55,
+      "seq": 54,
       "t": 2,
-      "who": "西勒游击队员 #3",
+      "who": "西勒游击指挥官",
       "vs": "医疗兵",
       "kind": "ranged",
       "reach": {
-        "n": 10,
+        "n": 8,
         "min": 0,
         "extend": true
       },
       "dice": 9,
-      "bonus": 35,
-      "total": 44,
-      "target": 90,
+      "bonus": 40,
+      "total": 49,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -1027,80 +1034,42 @@
     },
     {
       "type": "status",
-      "seq": 56,
+      "seq": 55,
       "t": 2,
       "who": "医疗兵",
       "kind": "suppressed"
     },
     {
-      "type": "decision",
-      "seq": 57,
+      "type": "unit_down",
+      "seq": 56,
       "t": 2,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 58,
-      "t": 2,
-      "who": "战斗工兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 8,
-      "bonus": 20,
-      "total": 28,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 59,
-      "t": 2,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
+      "who": "西勒游击队员 #2",
+      "down": 3,
+      "down_t": 0,
+      "note": "死亡"
     },
     {
       "type": "unit_down",
-      "seq": 60,
+      "seq": 57,
       "t": 2,
-      "who": "猎骑兵",
-      "down": 1,
+      "who": "西勒游击队员 #3",
+      "down": 3,
       "down_t": 0,
-      "note": "濒死（可挣扎，未死亡）"
+      "note": "死亡"
     },
     {
       "type": "turn_end",
-      "seq": 61,
+      "seq": 58,
       "t": 2
     },
     {
       "type": "turn_start",
-      "seq": 62,
+      "seq": 59,
       "t": 3
     },
     {
       "type": "turn_snapshot",
-      "seq": 63,
+      "seq": 60,
       "t": 3,
       "units": [
         {
@@ -1110,6 +1079,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1118,7 +1088,8 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 1,
+          "down": 2,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -1130,15 +1101,17 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "医疗兵",
           "side": "p",
           "pos": 0,
-          "hp": 25,
+          "hp": 19,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -1150,6 +1123,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1161,6 +1135,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1169,9 +1144,10 @@
           "label": "西勒游击队员 #3",
           "side": "e",
           "pos": 10,
-          "hp": 4,
+          "hp": 0,
           "maxhp": 16,
-          "down": 0,
+          "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1183,6 +1159,7 @@
           "hp": 0,
           "maxhp": 13,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1194,30 +1171,78 @@
           "hp": 13,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         }
       ]
     },
     {
       "type": "initiative_order",
-      "seq": 64,
+      "seq": 61,
       "t": 3,
       "order": [
         "西勒游击指挥官",
-        "掷弹兵",
-        "医疗兵",
         "战斗工兵",
-        "西勒游击队员 #3"
+        "医疗兵",
+        "掷弹兵"
       ]
     },
     {
       "type": "decision",
-      "seq": 65,
+      "seq": 62,
       "t": 3,
       "who": "西勒游击指挥官",
       "action": "ranged",
       "reason": "射程内",
       "vs": "医疗兵",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 63,
+      "t": 3,
+      "who": "西勒游击指挥官",
+      "vs": "医疗兵",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 17,
+      "bonus": 40,
+      "total": 57,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 64,
+      "t": 3,
+      "who": "医疗兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 65,
+      "t": 3,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "西勒游击指挥官",
       "reach": {
         "n": 8,
         "min": 0,
@@ -1228,43 +1253,57 @@
       "type": "roll",
       "seq": 66,
       "t": 3,
-      "who": "西勒游击指挥官",
-      "vs": "医疗兵",
+      "who": "战斗工兵",
+      "vs": "西勒游击指挥官",
       "kind": "ranged",
       "reach": {
         "n": 8,
         "min": 0,
         "extend": true
       },
-      "dice": 43,
-      "bonus": 40,
-      "total": 83,
-      "target": 90,
+      "dice": 92,
+      "bonus": 30,
+      "total": 122,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
-      "result": "miss"
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 67,
+      "t": 3,
+      "who": "战斗工兵",
+      "vs": "西勒游击指挥官",
+      "kind": "ranged",
+      "raw": 9,
+      "crit": false,
+      "flat": 1,
+      "armor": 0,
+      "final": 8
     },
     {
       "type": "status",
-      "seq": 67,
+      "seq": 68,
       "t": 3,
-      "who": "医疗兵",
+      "who": "西勒游击指挥官",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 68,
+      "seq": 69,
       "t": 3,
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "西勒游击队员 #3",
+      "vs": "西勒游击指挥官",
       "reach": {
         "n": 8,
         "min": 0,
@@ -1273,10 +1312,10 @@
     },
     {
       "type": "roll",
-      "seq": 69,
+      "seq": 70,
       "t": 3,
       "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
+      "vs": "西勒游击指挥官",
       "kind": "ranged",
       "reach": {
         "n": 8,
@@ -1284,146 +1323,40 @@
         "extend": true
       },
       "dice": 12,
-      "bonus": 20,
-      "total": 32,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 70,
-      "t": 3,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 71,
-      "t": 3,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 72,
-      "t": 3,
-      "who": "战斗工兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 9,
-      "bonus": 20,
-      "total": 29,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 73,
-      "t": 3,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 74,
-      "t": 3,
-      "who": "西勒游击队员 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 75,
-      "t": 3,
-      "who": "西勒游击队员 #3",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 58,
-      "bonus": 35,
-      "total": 93,
-      "target": 90,
+      "bonus": 30,
+      "total": 42,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 76,
-      "t": 3,
-      "who": "西勒游击队员 #3",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
+      "result": "miss"
     },
     {
       "type": "status",
-      "seq": 77,
+      "seq": 71,
       "t": 3,
-      "who": "医疗兵",
+      "who": "西勒游击指挥官",
       "kind": "suppressed"
     },
     {
       "type": "turn_end",
-      "seq": 78,
+      "seq": 72,
       "t": 3
     },
     {
       "type": "turn_start",
-      "seq": 79,
+      "seq": 73,
       "t": 4
     },
     {
       "type": "turn_snapshot",
-      "seq": 80,
+      "seq": 74,
       "t": 4,
       "units": [
         {
@@ -1433,624 +1366,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
-          "status": []
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 2,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 1,
-          "hp": 28,
-          "maxhp": 28,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 19,
-          "maxhp": 25,
-          "down": 0,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 4,
-          "maxhp": 16,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "西勒游击射手",
-          "side": "e",
-          "pos": 11,
-          "hp": 0,
-          "maxhp": 13,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击指挥官",
-          "side": "e",
-          "pos": 8,
-          "hp": 13,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 81,
-      "t": 4,
-      "order": [
-        "西勒游击指挥官",
-        "西勒游击队员 #3",
-        "掷弹兵",
-        "医疗兵",
-        "战斗工兵"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 82,
-      "t": 4,
-      "who": "西勒游击指挥官",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 83,
-      "t": 4,
-      "who": "西勒游击指挥官",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 20,
-      "bonus": 40,
-      "total": 60,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 84,
-      "t": 4,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 85,
-      "t": 4,
-      "who": "西勒游击队员 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 86,
-      "t": 4,
-      "who": "西勒游击队员 #3",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 8,
-      "bonus": 35,
-      "total": 43,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 87,
-      "t": 4,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 88,
-      "t": 4,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 89,
-      "t": 4,
-      "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 23,
-      "bonus": 20,
-      "total": 43,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 90,
-      "t": 4,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 91,
-      "t": 4,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 92,
-      "t": 4,
-      "who": "战斗工兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 23,
-      "bonus": 20,
-      "total": 43,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 93,
-      "t": 4,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "turn_end",
-      "seq": 94,
-      "t": 4
-    },
-    {
-      "type": "turn_start",
-      "seq": 95,
-      "t": 5
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 96,
-      "t": 5,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 31,
-          "maxhp": 31,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 2,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 1,
-          "hp": 28,
-          "maxhp": 28,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 19,
-          "maxhp": 25,
-          "down": 0,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 4,
-          "maxhp": 16,
-          "down": 0,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击射手",
-          "side": "e",
-          "pos": 11,
-          "hp": 0,
-          "maxhp": 13,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击指挥官",
-          "side": "e",
-          "pos": 8,
-          "hp": 13,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 97,
-      "t": 5,
-      "order": [
-        "医疗兵",
-        "西勒游击指挥官",
-        "掷弹兵",
-        "西勒游击队员 #3",
-        "战斗工兵"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 98,
-      "t": 5,
-      "who": "西勒游击指挥官",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "猎骑兵",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 99,
-      "t": 5,
-      "who": "西勒游击指挥官",
-      "vs": "猎骑兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 22,
-      "bonus": 40,
-      "total": 62,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 100,
-      "t": 5,
-      "who": "猎骑兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 101,
-      "t": 5,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 102,
-      "t": 5,
-      "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 4,
-      "bonus": 20,
-      "total": 24,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 103,
-      "t": 5,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 104,
-      "t": 5,
-      "who": "西勒游击队员 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "猎骑兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 105,
-      "t": 5,
-      "who": "西勒游击队员 #3",
-      "vs": "猎骑兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 53,
-      "bonus": 35,
-      "total": 88,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 106,
-      "t": 5,
-      "who": "猎骑兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 107,
-      "t": 5,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 108,
-      "t": 5,
-      "who": "战斗工兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 33,
-      "bonus": 20,
-      "total": 53,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 109,
-      "t": 5,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "turn_end",
-      "seq": 110,
-      "t": 5
-    },
-    {
-      "type": "turn_start",
-      "seq": 111,
-      "t": 6
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 112,
-      "t": 6,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 31,
-          "maxhp": 31,
-          "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -2060,6 +1376,7 @@
           "hp": 1,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -2071,6 +1388,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -2080,6 +1398,7 @@
           "hp": 19,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -2091,6 +1410,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2102,6 +1422,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2110,9 +1431,10 @@
           "label": "西勒游击队员 #3",
           "side": "e",
           "pos": 10,
-          "hp": 4,
+          "hp": 0,
           "maxhp": 16,
-          "down": 0,
+          "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2124,6 +1446,7 @@
           "hp": 0,
           "maxhp": 13,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2132,34 +1455,36 @@
           "label": "西勒游击指挥官",
           "side": "e",
           "pos": 8,
-          "hp": 13,
+          "hp": 5,
           "maxhp": 25,
           "down": 0,
-          "status": []
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
         }
       ]
     },
     {
       "type": "initiative_order",
-      "seq": 113,
-      "t": 6,
+      "seq": 75,
+      "t": 4,
       "order": [
         "医疗兵",
-        "西勒游击指挥官",
-        "西勒游击队员 #3",
-        "战斗工兵",
         "掷弹兵",
+        "西勒游击指挥官",
+        "战斗工兵",
         "猎骑兵"
       ]
     },
     {
       "type": "decision",
-      "seq": 114,
-      "t": 6,
+      "seq": 76,
+      "t": 4,
       "who": "医疗兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "西勒游击队员 #3",
+      "vs": "西勒游击指挥官",
       "reach": {
         "n": 8,
         "min": 0,
@@ -2168,119 +1493,26 @@
     },
     {
       "type": "roll",
-      "seq": 115,
-      "t": 6,
+      "seq": 77,
+      "t": 4,
       "who": "医疗兵",
-      "vs": "西勒游击队员 #3",
+      "vs": "西勒游击指挥官",
       "kind": "ranged",
       "reach": {
         "n": 8,
         "min": 0,
         "extend": true
       },
-      "dice": 42,
-      "bonus": 20,
-      "total": 62,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 116,
-      "t": 6,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 117,
-      "t": 6,
-      "who": "西勒游击指挥官",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "猎骑兵",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 118,
-      "t": 6,
-      "who": "西勒游击指挥官",
-      "vs": "猎骑兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 39,
-      "bonus": 40,
-      "total": 79,
-      "target": 90,
+      "dice": 76,
+      "bonus": 30,
+      "total": 106,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 119,
-      "t": 6,
-      "who": "猎骑兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 120,
-      "t": 6,
-      "who": "西勒游击队员 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "猎骑兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 121,
-      "t": 6,
-      "who": "西勒游击队员 #3",
-      "vs": "猎骑兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 63,
-      "bonus": 35,
-      "total": 98,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -2288,792 +1520,47 @@
     },
     {
       "type": "damage",
-      "seq": 122,
-      "t": 6,
-      "who": "西勒游击队员 #3",
-      "vs": "猎骑兵",
+      "seq": 78,
+      "t": 4,
+      "who": "医疗兵",
+      "vs": "西勒游击指挥官",
       "kind": "ranged",
       "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 123,
-      "t": 6,
-      "who": "猎骑兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 124,
-      "t": 6,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 125,
-      "t": 6,
-      "who": "战斗工兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 19,
-      "bonus": 20,
-      "total": 39,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 126,
-      "t": 6,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 127,
-      "t": 6,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 128,
-      "t": 6,
-      "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 49,
-      "bonus": 20,
-      "total": 69,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 129,
-      "t": 6,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "unit_down",
-      "seq": 130,
-      "t": 6,
-      "who": "猎骑兵",
-      "down": 1,
-      "down_t": 0,
-      "note": "濒死（可挣扎，未死亡）"
-    },
-    {
-      "type": "turn_end",
-      "seq": 131,
-      "t": 6
-    },
-    {
-      "type": "turn_start",
-      "seq": 132,
-      "t": 7
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 133,
-      "t": 7,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 31,
-          "maxhp": 31,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 1,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 1,
-          "hp": 28,
-          "maxhp": 28,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 19,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "西勒游击队员 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 4,
-          "maxhp": 16,
-          "down": 0,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击射手",
-          "side": "e",
-          "pos": 11,
-          "hp": 0,
-          "maxhp": 13,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击指挥官",
-          "side": "e",
-          "pos": 8,
-          "hp": 13,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 134,
-      "t": 7,
-      "order": [
-        "西勒游击指挥官",
-        "医疗兵",
-        "战斗工兵",
-        "掷弹兵",
-        "西勒游击队员 #3"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 135,
-      "t": 7,
-      "who": "西勒游击指挥官",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 136,
-      "t": 7,
-      "who": "西勒游击指挥官",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 3,
-      "bonus": 40,
-      "total": 43,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 137,
-      "t": 7,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 138,
-      "t": 7,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 139,
-      "t": 7,
-      "who": "战斗工兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 41,
-      "bonus": 20,
-      "total": 61,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 140,
-      "t": 7,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 141,
-      "t": 7,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 142,
-      "t": 7,
-      "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 33,
-      "bonus": 20,
-      "total": 53,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 143,
-      "t": 7,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 144,
-      "t": 7,
-      "who": "西勒游击队员 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 145,
-      "t": 7,
-      "who": "西勒游击队员 #3",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 27,
-      "bonus": 35,
-      "total": 62,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 146,
-      "t": 7,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "turn_end",
-      "seq": 147,
-      "t": 7
-    },
-    {
-      "type": "turn_start",
-      "seq": 148,
-      "t": 8
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 149,
-      "t": 8,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 31,
-          "maxhp": 31,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 0,
-          "maxhp": 25,
-          "down": 2,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 1,
-          "hp": 28,
-          "maxhp": 28,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 19,
-          "maxhp": 25,
-          "down": 0,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 4,
-          "maxhp": 16,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "西勒游击射手",
-          "side": "e",
-          "pos": 11,
-          "hp": 0,
-          "maxhp": 13,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击指挥官",
-          "side": "e",
-          "pos": 8,
-          "hp": 13,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 150,
-      "t": 8,
-      "order": [
-        "西勒游击队员 #3",
-        "战斗工兵",
-        "西勒游击指挥官",
-        "医疗兵",
-        "掷弹兵"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 151,
-      "t": 8,
-      "who": "西勒游击队员 #3",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 152,
-      "t": 8,
-      "who": "西勒游击队员 #3",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 35,
-      "bonus": 35,
-      "total": 70,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 153,
-      "t": 8,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 154,
-      "t": 8,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 155,
-      "t": 8,
-      "who": "战斗工兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 17,
-      "bonus": 20,
-      "total": 37,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 156,
-      "t": 8,
-      "who": "西勒游击队员 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 157,
-      "t": 8,
-      "who": "西勒游击指挥官",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "医疗兵",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 158,
-      "t": 8,
-      "who": "西勒游击指挥官",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 54,
-      "bonus": 40,
-      "total": 94,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 159,
-      "t": 8,
-      "who": "西勒游击指挥官",
-      "vs": "医疗兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 160,
-      "t": 8,
-      "who": "医疗兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 161,
-      "t": 8,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击队员 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 162,
-      "t": 8,
-      "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 95,
-      "bonus": 20,
-      "total": 115,
-      "target": 75,
-      "mods": {
-        "range": -10,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 163,
-      "t": 8,
-      "who": "掷弹兵",
-      "vs": "西勒游击队员 #3",
-      "kind": "ranged",
-      "raw": 8,
       "crit": false,
       "flat": 1,
       "armor": 0,
-      "final": 7
+      "final": 6
     },
     {
       "type": "status",
-      "seq": 164,
-      "t": 8,
-      "who": "西勒游击队员 #3",
+      "seq": 79,
+      "t": 4,
+      "who": "西勒游击指挥官",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 165,
-      "t": 8,
-      "who": "西勒游击队员 #3",
+      "seq": 80,
+      "t": 4,
+      "who": "西勒游击指挥官",
       "down": 3,
       "down_t": 0,
       "note": "死亡"
     },
     {
       "type": "turn_end",
-      "seq": 166,
-      "t": 8
+      "seq": 81,
+      "t": 4
     },
     {
       "type": "turn_start",
-      "seq": 167,
-      "t": 9
+      "seq": 82,
+      "t": 5
     },
     {
       "type": "turn_snapshot",
-      "seq": 168,
-      "t": 9,
+      "seq": 83,
+      "t": 5,
       "units": [
         {
           "label": "掷弹兵",
@@ -3082,6 +1569,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -3091,6 +1579,7 @@
           "hp": 1,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -3102,18 +1591,18 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "医疗兵",
           "side": "p",
           "pos": 0,
-          "hp": 13,
+          "hp": 19,
           "maxhp": 25,
           "down": 0,
-          "status": [
-            "suppressed"
-          ]
+          "fate": null,
+          "status": []
         },
         {
           "label": "西勒游击队员 #1",
@@ -3122,6 +1611,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -3133,6 +1623,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -3144,6 +1635,7 @@
           "hp": 0,
           "maxhp": 16,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -3155,360 +1647,7 @@
           "hp": 0,
           "maxhp": 13,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击指挥官",
-          "side": "e",
-          "pos": 8,
-          "hp": 13,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        }
-      ]
-    },
-    {
-      "type": "initiative_order",
-      "seq": 169,
-      "t": 9,
-      "order": [
-        "战斗工兵",
-        "西勒游击指挥官",
-        "医疗兵",
-        "猎骑兵",
-        "掷弹兵"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 170,
-      "t": 9,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击指挥官",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 171,
-      "t": 9,
-      "who": "战斗工兵",
-      "vs": "西勒游击指挥官",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 47,
-      "bonus": 30,
-      "total": 77,
-      "target": 75,
-      "mods": {
-        "range": 0,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 172,
-      "t": 9,
-      "who": "战斗工兵",
-      "vs": "西勒游击指挥官",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 1,
-      "armor": 0,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 173,
-      "t": 9,
-      "who": "西勒游击指挥官",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 174,
-      "t": 9,
-      "who": "西勒游击指挥官",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "猎骑兵",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 175,
-      "t": 9,
-      "who": "西勒游击指挥官",
-      "vs": "猎骑兵",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 19,
-      "bonus": 40,
-      "total": 59,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 176,
-      "t": 9,
-      "who": "猎骑兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 177,
-      "t": 9,
-      "who": "医疗兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击指挥官",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 178,
-      "t": 9,
-      "who": "医疗兵",
-      "vs": "西勒游击指挥官",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 53,
-      "bonus": 30,
-      "total": 83,
-      "target": 75,
-      "mods": {
-        "range": 0,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 179,
-      "t": 9,
-      "who": "医疗兵",
-      "vs": "西勒游击指挥官",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 1,
-      "armor": 0,
-      "final": 6
-    },
-    {
-      "type": "status",
-      "seq": 180,
-      "t": 9,
-      "who": "西勒游击指挥官",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 181,
-      "t": 9,
-      "who": "猎骑兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "西勒游击指挥官",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 182,
-      "t": 9,
-      "who": "猎骑兵",
-      "vs": "西勒游击指挥官",
-      "kind": "ranged",
-      "reach": {
-        "n": 10,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 59,
-      "bonus": 45,
-      "total": 104,
-      "target": 75,
-      "mods": {
-        "range": 0,
-        "cover": 15,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 183,
-      "t": 9,
-      "who": "猎骑兵",
-      "vs": "西勒游击指挥官",
-      "kind": "ranged",
-      "raw": 10,
-      "crit": false,
-      "flat": 1,
-      "armor": 0,
-      "final": 9
-    },
-    {
-      "type": "status",
-      "seq": 184,
-      "t": 9,
-      "who": "西勒游击指挥官",
-      "kind": "suppressed"
-    },
-    {
-      "type": "unit_down",
-      "seq": 185,
-      "t": 9,
-      "who": "西勒游击指挥官",
-      "down": 3,
-      "down_t": 0,
-      "note": "死亡"
-    },
-    {
-      "type": "turn_end",
-      "seq": 186,
-      "t": 9
-    },
-    {
-      "type": "turn_start",
-      "seq": 187,
-      "t": 10
-    },
-    {
-      "type": "turn_snapshot",
-      "seq": 188,
-      "t": 10,
-      "units": [
-        {
-          "label": "掷弹兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 31,
-          "maxhp": 31,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "猎骑兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 1,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "战斗工兵",
-          "side": "p",
-          "pos": 1,
-          "hp": 28,
-          "maxhp": 28,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "医疗兵",
-          "side": "p",
-          "pos": 0,
-          "hp": 13,
-          "maxhp": 25,
-          "down": 0,
-          "status": []
-        },
-        {
-          "label": "西勒游击队员 #1",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #2",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击队员 #3",
-          "side": "e",
-          "pos": 10,
-          "hp": 0,
-          "maxhp": 16,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
-        },
-        {
-          "label": "西勒游击射手",
-          "side": "e",
-          "pos": 11,
-          "hp": 0,
-          "maxhp": 13,
-          "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -3520,6 +1659,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -3528,9 +1668,9 @@
     },
     {
       "type": "battle_end",
-      "seq": 189,
+      "seq": 84,
       "outcome": "全歼",
-      "rounds": 10,
+      "rounds": 5,
       "win": 1
     }
   ]

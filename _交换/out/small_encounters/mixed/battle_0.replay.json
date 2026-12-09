@@ -203,7 +203,7 @@
       "from": 0,
       "to": 1,
       "step": 1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
@@ -240,6 +240,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -330,6 +331,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -390,6 +392,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -563,6 +566,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -623,6 +627,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -679,7 +684,8 @@
         "morale": 0,
         "parry": 15,
         "mass_atk": 0,
-        "mass_def": 0
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
@@ -704,7 +710,7 @@
       "from": 1,
       "to": 0,
       "step": -1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
@@ -741,6 +747,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },

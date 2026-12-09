@@ -138,6 +138,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -147,6 +148,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -156,6 +158,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -165,6 +168,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -174,6 +178,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -183,6 +188,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -192,6 +198,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -201,6 +208,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -210,6 +218,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         }
       ]
@@ -238,7 +247,7 @@
       "from": 0,
       "to": 1,
       "step": 1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
@@ -275,6 +284,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -359,12 +369,13 @@
       "dice": 30,
       "bonus": 15,
       "total": 45,
-      "target": 90,
+      "target": 50,
       "mods": {
         "range": -10,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -412,6 +423,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -482,6 +494,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -538,6 +551,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -547,6 +561,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -556,6 +571,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -565,6 +581,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -574,6 +591,7 @@
           "hp": 19,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -583,6 +601,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -592,6 +611,7 @@
           "hp": 19,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -601,6 +621,7 @@
           "hp": 9,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -612,6 +633,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -662,12 +684,13 @@
       "dice": 76,
       "bonus": 30,
       "total": 106,
-      "target": 75,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 15,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -722,12 +745,13 @@
       "dice": 81,
       "bonus": 45,
       "total": 126,
-      "target": 75,
+      "target": 50,
       "mods": {
         "range": 0,
-        "cover": 15,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -788,6 +812,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -848,6 +873,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -902,7 +928,10 @@
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 15
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "miss"
     },
@@ -935,7 +964,10 @@
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 15
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
@@ -981,7 +1013,10 @@
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 15
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
@@ -1029,6 +1064,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1038,6 +1074,7 @@
           "hp": 3,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1047,6 +1084,7 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1056,6 +1094,7 @@
           "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1065,6 +1104,7 @@
           "hp": 5,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1074,6 +1114,7 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1083,6 +1124,7 @@
           "hp": 19,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1092,6 +1134,7 @@
           "hp": 0,
           "maxhp": 28,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1103,6 +1146,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1129,23 +1173,18 @@
       "t": 3,
       "who": "医疗兵",
       "from": 0,
-      "to": -1,
+      "to": 0,
       "step": -1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
       "seq": 63,
       "t": 3,
       "who": "医疗兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "伊萨武士 #1",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #1"
     },
     {
       "type": "roll",
@@ -1153,23 +1192,14 @@
       "t": 3,
       "who": "医疗兵",
       "vs": "伊萨武士 #1",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 85,
-      "bonus": 30,
-      "total": 115,
-      "target": 50,
+      "kind": "melee",
+      "bonus": 15,
       "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
         "morale": 0,
-        "evade": 0,
-        "skill": 0
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
@@ -1179,80 +1209,52 @@
       "t": 3,
       "who": "医疗兵",
       "vs": "伊萨武士 #1",
-      "kind": "ranged",
-      "raw": 8,
+      "kind": "melee",
+      "raw": 6,
       "crit": false,
       "flat": 0,
-      "armor": 0,
-      "final": 8
-    },
-    {
-      "type": "status",
-      "seq": 66,
-      "t": 3,
-      "who": "伊萨武士 #1",
-      "kind": "suppressed"
+      "armor": 1,
+      "final": 5
     },
     {
       "type": "move",
-      "seq": 67,
+      "seq": 66,
       "t": 3,
       "who": "掷弹兵",
       "from": 0,
-      "to": -1,
+      "to": 0,
       "step": -1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
-      "seq": 68,
+      "seq": 67,
       "t": 3,
       "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "伊萨武士 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #3"
     },
     {
       "type": "roll",
-      "seq": 69,
+      "seq": 68,
       "t": 3,
       "who": "掷弹兵",
       "vs": "伊萨武士 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 20,
+      "kind": "melee",
       "bonus": 30,
-      "total": 50,
-      "target": 50,
       "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
         "morale": 0,
-        "evade": 0,
-        "skill": 0
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "miss"
     },
     {
-      "type": "status",
-      "seq": 70,
-      "t": 3,
-      "who": "伊萨武士 #3",
-      "kind": "suppressed"
-    },
-    {
       "type": "decision",
-      "seq": 71,
+      "seq": 69,
       "t": 3,
       "who": "伊萨武士 #3",
       "action": "melee",
@@ -1261,7 +1263,7 @@
     },
     {
       "type": "roll",
-      "seq": 72,
+      "seq": 70,
       "t": 3,
       "who": "伊萨武士 #3",
       "vs": "猎骑兵",
@@ -1269,7 +1271,36 @@
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 15
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "decision",
+      "seq": 71,
+      "t": 3,
+      "who": "伊萨武士 #2",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "猎骑兵"
+    },
+    {
+      "type": "roll",
+      "seq": 72,
+      "t": 3,
+      "who": "伊萨武士 #2",
+      "vs": "猎骑兵",
+      "kind": "melee",
+      "bonus": 40,
+      "mods": {
+        "morale": 0,
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
@@ -1277,44 +1308,8 @@
       "type": "damage",
       "seq": 73,
       "t": 3,
-      "who": "伊萨武士 #3",
+      "who": "伊萨武士 #2",
       "vs": "猎骑兵",
-      "kind": "melee",
-      "raw": 12,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 11
-    },
-    {
-      "type": "decision",
-      "seq": 74,
-      "t": 3,
-      "who": "伊萨武士 #2",
-      "action": "melee",
-      "reason": "接敌",
-      "vs": "医疗兵"
-    },
-    {
-      "type": "roll",
-      "seq": 75,
-      "t": 3,
-      "who": "伊萨武士 #2",
-      "vs": "医疗兵",
-      "kind": "melee",
-      "bonus": 40,
-      "mods": {
-        "morale": 0,
-        "parry": 15
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 76,
-      "t": 3,
-      "who": "伊萨武士 #2",
-      "vs": "医疗兵",
       "kind": "melee",
       "raw": 12,
       "crit": false,
@@ -1324,17 +1319,17 @@
     },
     {
       "type": "move",
-      "seq": 77,
+      "seq": 74,
       "t": 3,
       "who": "战斗工兵",
       "from": 1,
       "to": 2,
       "step": -1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
-      "seq": 78,
+      "seq": 75,
       "t": 3,
       "who": "战斗工兵",
       "action": "melee",
@@ -1343,7 +1338,7 @@
     },
     {
       "type": "roll",
-      "seq": 79,
+      "seq": 76,
       "t": 3,
       "who": "战斗工兵",
       "vs": "伊萨武士 #3",
@@ -1351,26 +1346,16 @@
       "bonus": 25,
       "mods": {
         "morale": 0,
-        "parry": 40
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 80,
-      "t": 3,
-      "who": "战斗工兵",
-      "vs": "伊萨武士 #3",
-      "kind": "melee",
-      "raw": 8,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 7
+      "result": "miss"
     },
     {
       "type": "unit_down",
-      "seq": 81,
+      "seq": 77,
       "t": 3,
       "who": "猎骑兵",
       "down": 1,
@@ -1379,7 +1364,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 82,
+      "seq": 78,
       "t": 3,
       "who": "伊萨武士 #1",
       "down": 3,
@@ -1388,26 +1373,27 @@
     },
     {
       "type": "turn_end",
-      "seq": 83,
+      "seq": 79,
       "t": 3
     },
     {
       "type": "turn_start",
-      "seq": 84,
+      "seq": 80,
       "t": 4
     },
     {
       "type": "turn_snapshot",
-      "seq": 85,
+      "seq": 81,
       "t": 4,
       "units": [
         {
           "label": "掷弹兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1417,6 +1403,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 1,
+          "fate": null,
           "status": []
         },
         {
@@ -1426,15 +1413,17 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "医疗兵",
           "side": "p",
-          "pos": -1,
-          "hp": 14,
+          "pos": 0,
+          "hp": 25,
           "maxhp": 25,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1444,9 +1433,8 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨武士 #2",
@@ -1455,15 +1443,17 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "伊萨武士 #3",
           "side": "e",
           "pos": 1,
-          "hp": 12,
+          "hp": 19,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1473,6 +1463,7 @@
           "hp": 0,
           "maxhp": 28,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1484,6 +1475,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1492,44 +1484,47 @@
     },
     {
       "type": "initiative_order",
-      "seq": 86,
+      "seq": 82,
       "t": 4,
       "order": [
-        "伊萨武士 #2",
-        "战斗工兵",
         "伊萨武士 #3",
         "掷弹兵",
+        "战斗工兵",
+        "伊萨武士 #2",
         "医疗兵"
       ]
     },
     {
       "type": "decision",
-      "seq": 87,
+      "seq": 83,
       "t": 4,
-      "who": "伊萨武士 #2",
+      "who": "伊萨武士 #3",
       "action": "melee",
       "reason": "接敌",
       "vs": "医疗兵"
     },
     {
       "type": "roll",
-      "seq": 88,
+      "seq": 84,
       "t": 4,
-      "who": "伊萨武士 #2",
+      "who": "伊萨武士 #3",
       "vs": "医疗兵",
       "kind": "melee",
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 15
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 89,
+      "seq": 85,
       "t": 4,
-      "who": "伊萨武士 #2",
+      "who": "伊萨武士 #3",
       "vs": "医疗兵",
       "kind": "melee",
       "raw": 12,
@@ -1540,13 +1535,62 @@
     },
     {
       "type": "move",
+      "seq": 86,
+      "t": 4,
+      "who": "掷弹兵",
+      "from": 0,
+      "to": 0,
+      "step": -1,
+      "left_cover": true
+    },
+    {
+      "type": "decision",
+      "seq": 87,
+      "t": 4,
+      "who": "掷弹兵",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #3"
+    },
+    {
+      "type": "roll",
+      "seq": 88,
+      "t": 4,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #3",
+      "kind": "melee",
+      "bonus": 30,
+      "mods": {
+        "morale": 0,
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 89,
+      "t": 4,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #3",
+      "kind": "melee",
+      "raw": 8,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 7
+    },
+    {
+      "type": "move",
       "seq": 90,
       "t": 4,
       "who": "战斗工兵",
       "from": 2,
       "to": 3,
       "step": -1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
@@ -1574,15 +1618,16 @@
         "min": 0,
         "extend": true
       },
-      "dice": 84,
+      "dice": 49,
       "bonus": 30,
-      "total": 114,
+      "total": 79,
       "target": 50,
       "mods": {
         "range": 0,
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -1595,11 +1640,11 @@
       "who": "战斗工兵",
       "vs": "伊萨武士 #3",
       "kind": "ranged",
-      "raw": 8,
+      "raw": 7,
       "crit": false,
       "flat": 0,
       "armor": 0,
-      "final": 8
+      "final": 7
     },
     {
       "type": "status",
@@ -1612,7 +1657,7 @@
       "type": "decision",
       "seq": 95,
       "t": 4,
-      "who": "伊萨武士 #3",
+      "who": "伊萨武士 #2",
       "action": "melee",
       "reason": "接敌",
       "vs": "医疗兵"
@@ -1621,13 +1666,16 @@
       "type": "roll",
       "seq": 96,
       "t": 4,
-      "who": "伊萨武士 #3",
+      "who": "伊萨武士 #2",
       "vs": "医疗兵",
       "kind": "melee",
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 15
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
@@ -1635,7 +1683,7 @@
       "type": "damage",
       "seq": 97,
       "t": 4,
-      "who": "伊萨武士 #3",
+      "who": "伊萨武士 #2",
       "vs": "医疗兵",
       "kind": "melee",
       "raw": 12,
@@ -1645,105 +1693,35 @@
       "final": 11
     },
     {
-      "type": "decision",
+      "type": "status",
       "seq": 98,
       "t": 4,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "伊萨武士 #3",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 99,
-      "t": 4,
-      "who": "掷弹兵",
-      "vs": "伊萨武士 #3",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 39,
-      "bonus": 30,
-      "total": 69,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 100,
-      "t": 4,
-      "who": "掷弹兵",
-      "vs": "伊萨武士 #3",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 7
-    },
-    {
-      "type": "status",
-      "seq": 101,
-      "t": 4,
-      "who": "伊萨武士 #3",
-      "kind": "suppressed"
-    },
-    {
-      "type": "unit_down",
-      "seq": 102,
-      "t": 4,
-      "who": "医疗兵",
-      "down": 1,
-      "down_t": 0,
-      "note": "濒死（可挣扎，未死亡）"
-    },
-    {
-      "type": "unit_down",
-      "seq": 103,
-      "t": 4,
-      "who": "伊萨武士 #3",
-      "down": 3,
-      "down_t": 0,
-      "note": "死亡"
+      "who": "猎骑兵",
+      "kind": "comatose"
     },
     {
       "type": "turn_end",
-      "seq": 104,
+      "seq": 99,
       "t": 4
     },
     {
       "type": "turn_start",
-      "seq": 105,
+      "seq": 100,
       "t": 5
     },
     {
       "type": "turn_snapshot",
-      "seq": 106,
+      "seq": 101,
       "t": 5,
       "units": [
         {
           "label": "掷弹兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1752,7 +1730,8 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 1,
+          "down": 2,
+          "fate": null,
           "status": []
         },
         {
@@ -1762,15 +1741,17 @@
           "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "医疗兵",
           "side": "p",
-          "pos": -1,
-          "hp": 0,
+          "pos": 0,
+          "hp": 3,
           "maxhp": 25,
-          "down": 1,
+          "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -1780,9 +1761,8 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨武士 #2",
@@ -1791,15 +1771,17 @@
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "伊萨武士 #3",
           "side": "e",
           "pos": 1,
-          "hp": 0,
+          "hp": 5,
           "maxhp": 31,
-          "down": 3,
+          "down": 0,
+          "fate": null,
           "status": [
             "suppressed"
           ]
@@ -1811,6 +1793,7 @@
           "hp": 0,
           "maxhp": 28,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1822,6 +1805,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -1830,22 +1814,24 @@
     },
     {
       "type": "initiative_order",
-      "seq": 107,
+      "seq": 102,
       "t": 5,
       "order": [
         "战斗工兵",
+        "医疗兵",
         "伊萨武士 #2",
+        "伊萨武士 #3",
         "掷弹兵"
       ]
     },
     {
       "type": "decision",
-      "seq": 108,
+      "seq": 103,
       "t": 5,
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "伊萨武士 #2",
+      "vs": "伊萨武士 #3",
       "reach": {
         "n": 8,
         "min": 0,
@@ -1854,79 +1840,70 @@
     },
     {
       "type": "roll",
-      "seq": 109,
+      "seq": 104,
       "t": 5,
       "who": "战斗工兵",
-      "vs": "伊萨武士 #2",
+      "vs": "伊萨武士 #3",
       "kind": "ranged",
       "reach": {
         "n": 8,
         "min": 0,
         "extend": true
       },
-      "dice": 96,
+      "dice": 10,
       "bonus": 30,
-      "total": 126,
+      "total": 40,
       "target": 50,
       "mods": {
         "range": 0,
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 110,
-      "t": 5,
-      "who": "战斗工兵",
-      "vs": "伊萨武士 #2",
-      "kind": "ranged",
-      "raw": 9,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 9
+      "result": "miss"
     },
     {
       "type": "status",
-      "seq": 111,
+      "seq": 105,
       "t": 5,
-      "who": "伊萨武士 #2",
+      "who": "伊萨武士 #3",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 112,
+      "seq": 106,
       "t": 5,
       "who": "伊萨武士 #2",
       "action": "melee",
       "reason": "接敌",
-      "vs": "战斗工兵"
+      "vs": "猎骑兵"
     },
     {
       "type": "roll",
-      "seq": 113,
+      "seq": 107,
       "t": 5,
       "who": "伊萨武士 #2",
-      "vs": "战斗工兵",
+      "vs": "猎骑兵",
       "kind": "melee",
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 25
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 114,
+      "seq": 108,
       "t": 5,
       "who": "伊萨武士 #2",
-      "vs": "战斗工兵",
+      "vs": "猎骑兵",
       "kind": "melee",
       "raw": 12,
       "crit": false,
@@ -1936,57 +1913,118 @@
     },
     {
       "type": "decision",
-      "seq": 115,
+      "seq": 109,
       "t": 5,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "伊萨武士 #2",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
+      "who": "伊萨武士 #3",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "医疗兵"
     },
     {
       "type": "roll",
-      "seq": 116,
+      "seq": 110,
+      "t": 5,
+      "who": "伊萨武士 #3",
+      "vs": "医疗兵",
+      "kind": "melee",
+      "bonus": 40,
+      "mods": {
+        "morale": 0,
+        "parry": 15,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 111,
+      "t": 5,
+      "who": "伊萨武士 #3",
+      "vs": "医疗兵",
+      "kind": "melee",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 11
+    },
+    {
+      "type": "move",
+      "seq": 112,
       "t": 5,
       "who": "掷弹兵",
-      "vs": "伊萨武士 #2",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 3,
-      "bonus": 30,
-      "total": 33,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
+      "from": 0,
+      "to": 0,
+      "step": -1,
+      "left_cover": true
     },
     {
-      "type": "status",
-      "seq": 117,
+      "type": "decision",
+      "seq": 113,
       "t": 5,
-      "who": "伊萨武士 #2",
-      "kind": "suppressed"
+      "who": "掷弹兵",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #3"
     },
     {
-      "type": "status",
-      "seq": 118,
+      "type": "roll",
+      "seq": 114,
+      "t": 5,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #3",
+      "kind": "melee",
+      "bonus": 30,
+      "mods": {
+        "morale": 0,
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 115,
+      "t": 5,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #3",
+      "kind": "melee",
+      "raw": 8,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 7
+    },
+    {
+      "type": "unit_down",
+      "seq": 116,
       "t": 5,
       "who": "猎骑兵",
-      "kind": "comatose"
+      "down": 1,
+      "down_t": 0,
+      "note": "濒死（可挣扎，未死亡）"
+    },
+    {
+      "type": "unit_down",
+      "seq": 117,
+      "t": 5,
+      "who": "医疗兵",
+      "down": 1,
+      "down_t": 0,
+      "note": "濒死（可挣扎，未死亡）"
+    },
+    {
+      "type": "unit_down",
+      "seq": 118,
+      "t": 5,
+      "who": "伊萨武士 #3",
+      "down": 3,
+      "down_t": 0,
+      "note": "死亡"
     },
     {
       "type": "turn_end",
@@ -2006,10 +2044,11 @@
         {
           "label": "掷弹兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -2018,25 +2057,28 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 2,
+          "down": 1,
+          "fate": null,
           "status": []
         },
         {
           "label": "战斗工兵",
           "side": "p",
           "pos": 3,
-          "hp": 17,
+          "hp": 28,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "医疗兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 0,
           "maxhp": 25,
           "down": 1,
+          "fate": null,
           "status": []
         },
         {
@@ -2046,20 +2088,18 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨武士 #2",
           "side": "e",
           "pos": 1,
-          "hp": 22,
+          "hp": 31,
           "maxhp": 31,
           "down": 0,
-          "status": [
-            "suppressed"
-          ]
+          "fate": null,
+          "status": []
         },
         {
           "label": "伊萨武士 #3",
@@ -2068,9 +2108,8 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨步弓手",
@@ -2079,6 +2118,7 @@
           "hp": 0,
           "maxhp": 28,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2090,6 +2130,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2101,16 +2142,16 @@
       "seq": 122,
       "t": 6,
       "order": [
-        "掷弹兵",
         "战斗工兵",
-        "伊萨武士 #2"
+        "伊萨武士 #2",
+        "掷弹兵"
       ]
     },
     {
       "type": "decision",
       "seq": 123,
       "t": 6,
-      "who": "掷弹兵",
+      "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
       "vs": "伊萨武士 #2",
@@ -2124,7 +2165,7 @@
       "type": "roll",
       "seq": 124,
       "t": 6,
-      "who": "掷弹兵",
+      "who": "战斗工兵",
       "vs": "伊萨武士 #2",
       "kind": "ranged",
       "reach": {
@@ -2132,15 +2173,16 @@
         "min": 0,
         "extend": true
       },
-      "dice": 93,
+      "dice": 45,
       "bonus": 30,
-      "total": 123,
+      "total": 75,
       "target": 50,
       "mods": {
         "range": 0,
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -2150,14 +2192,14 @@
       "type": "damage",
       "seq": 125,
       "t": 6,
-      "who": "掷弹兵",
+      "who": "战斗工兵",
       "vs": "伊萨武士 #2",
       "kind": "ranged",
-      "raw": 9,
+      "raw": 7,
       "crit": false,
       "flat": 0,
       "armor": 0,
-      "final": 9
+      "final": 7
     },
     {
       "type": "status",
@@ -2170,53 +2212,6 @@
       "type": "decision",
       "seq": 127,
       "t": 6,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "伊萨武士 #2",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
-    },
-    {
-      "type": "roll",
-      "seq": 128,
-      "t": 6,
-      "who": "战斗工兵",
-      "vs": "伊萨武士 #2",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 22,
-      "bonus": 30,
-      "total": 52,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 129,
-      "t": 6,
-      "who": "伊萨武士 #2",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 130,
-      "t": 6,
       "who": "伊萨武士 #2",
       "action": "melee",
       "reason": "接敌",
@@ -2224,7 +2219,7 @@
     },
     {
       "type": "roll",
-      "seq": 131,
+      "seq": 128,
       "t": 6,
       "who": "伊萨武士 #2",
       "vs": "战斗工兵",
@@ -2232,13 +2227,16 @@
       "bonus": 40,
       "mods": {
         "morale": 0,
-        "parry": 25
+        "parry": 25,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 132,
+      "seq": 129,
       "t": 6,
       "who": "伊萨武士 #2",
       "vs": "战斗工兵",
@@ -2250,27 +2248,84 @@
       "final": 11
     },
     {
-      "type": "turn_end",
+      "type": "move",
+      "seq": 130,
+      "t": 6,
+      "who": "掷弹兵",
+      "from": 0,
+      "to": 0,
+      "step": -1,
+      "left_cover": true
+    },
+    {
+      "type": "decision",
+      "seq": 131,
+      "t": 6,
+      "who": "掷弹兵",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #2"
+    },
+    {
+      "type": "roll",
+      "seq": 132,
+      "t": 6,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #2",
+      "kind": "melee",
+      "bonus": 30,
+      "mods": {
+        "morale": 0,
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
       "seq": 133,
+      "t": 6,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #2",
+      "kind": "melee",
+      "raw": 8,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 7
+    },
+    {
+      "type": "status",
+      "seq": 134,
+      "t": 6,
+      "who": "医疗兵",
+      "kind": "comatose"
+    },
+    {
+      "type": "turn_end",
+      "seq": 135,
       "t": 6
     },
     {
       "type": "turn_start",
-      "seq": 134,
+      "seq": 136,
       "t": 7
     },
     {
       "type": "turn_snapshot",
-      "seq": 135,
+      "seq": 137,
       "t": 7,
       "units": [
         {
           "label": "掷弹兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -2279,25 +2334,28 @@
           "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 2,
+          "down": 1,
+          "fate": null,
           "status": []
         },
         {
           "label": "战斗工兵",
           "side": "p",
           "pos": 3,
-          "hp": 6,
+          "hp": 17,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "医疗兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 1,
+          "down": 2,
+          "fate": null,
           "status": []
         },
         {
@@ -2307,17 +2365,17 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨武士 #2",
           "side": "e",
           "pos": 1,
-          "hp": 13,
+          "hp": 17,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -2327,9 +2385,8 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨步弓手",
@@ -2338,6 +2395,7 @@
           "hp": 0,
           "maxhp": 28,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2349,6 +2407,7 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2357,36 +2416,13 @@
     },
     {
       "type": "initiative_order",
-      "seq": 136,
-      "t": 7,
-      "order": [
-        "伊萨武士 #2",
-        "战斗工兵",
-        "掷弹兵"
-      ]
-    },
-    {
-      "type": "decision",
-      "seq": 137,
-      "t": 7,
-      "who": "伊萨武士 #2",
-      "action": "melee",
-      "reason": "接敌",
-      "vs": "战斗工兵"
-    },
-    {
-      "type": "roll",
       "seq": 138,
       "t": 7,
-      "who": "伊萨武士 #2",
-      "vs": "战斗工兵",
-      "kind": "melee",
-      "bonus": 40,
-      "mods": {
-        "morale": 0,
-        "parry": 25
-      },
-      "result": "miss"
+      "order": [
+        "战斗工兵",
+        "掷弹兵",
+        "伊萨武士 #2"
+      ]
     },
     {
       "type": "decision",
@@ -2414,15 +2450,16 @@
         "min": 0,
         "extend": true
       },
-      "dice": 62,
+      "dice": 76,
       "bonus": 30,
-      "total": 92,
+      "total": 106,
       "target": 50,
       "mods": {
         "range": 0,
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -2449,82 +2486,73 @@
       "kind": "suppressed"
     },
     {
-      "type": "decision",
+      "type": "move",
       "seq": 143,
       "t": 7,
       "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "伊萨武士 #2",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      }
+      "from": 0,
+      "to": 0,
+      "step": -1,
+      "left_cover": true
     },
     {
-      "type": "roll",
+      "type": "decision",
       "seq": 144,
       "t": 7,
       "who": "掷弹兵",
-      "vs": "伊萨武士 #2",
-      "kind": "ranged",
-      "reach": {
-        "n": 8,
-        "min": 0,
-        "extend": true
-      },
-      "dice": 45,
-      "bonus": 30,
-      "total": 75,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #2"
     },
     {
-      "type": "damage",
+      "type": "roll",
       "seq": 145,
       "t": 7,
       "who": "掷弹兵",
       "vs": "伊萨武士 #2",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 7
+      "kind": "melee",
+      "bonus": 30,
+      "mods": {
+        "morale": 0,
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "miss"
     },
     {
-      "type": "status",
+      "type": "decision",
       "seq": 146,
       "t": 7,
       "who": "伊萨武士 #2",
-      "kind": "suppressed"
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "战斗工兵"
     },
     {
-      "type": "unit_down",
+      "type": "roll",
       "seq": 147,
       "t": 7,
-      "who": "医疗兵",
-      "down": 3,
-      "down_t": 3,
-      "note": "死亡"
+      "who": "伊萨武士 #2",
+      "vs": "战斗工兵",
+      "kind": "melee",
+      "bonus": 40,
+      "mods": {
+        "morale": 0,
+        "parry": 25,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "miss"
     },
     {
-      "type": "unit_down",
+      "type": "status",
       "seq": 148,
       "t": 7,
-      "who": "伊萨武士 #2",
-      "down": 3,
-      "down_t": 0,
-      "note": "死亡"
+      "who": "猎骑兵",
+      "kind": "comatose"
     },
     {
       "type": "turn_end",
@@ -2544,10 +2572,11 @@
         {
           "label": "掷弹兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 31,
           "maxhp": 31,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
@@ -2557,24 +2586,27 @@
           "hp": 0,
           "maxhp": 25,
           "down": 2,
+          "fate": null,
           "status": []
         },
         {
           "label": "战斗工兵",
           "side": "p",
           "pos": 3,
-          "hp": 6,
+          "hp": 17,
           "maxhp": 28,
           "down": 0,
+          "fate": null,
           "status": []
         },
         {
           "label": "医疗兵",
           "side": "p",
-          "pos": -1,
+          "pos": 0,
           "hp": 0,
           "maxhp": 25,
-          "down": 3,
+          "down": 2,
+          "fate": null,
           "status": []
         },
         {
@@ -2584,20 +2616,18 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨武士 #2",
           "side": "e",
           "pos": 1,
-          "hp": 0,
+          "hp": 10,
           "maxhp": 31,
-          "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "down": 0,
+          "fate": null,
+          "status": []
         },
         {
           "label": "伊萨武士 #3",
@@ -2606,9 +2636,8 @@
           "hp": 0,
           "maxhp": 31,
           "down": 3,
-          "status": [
-            "suppressed"
-          ]
+          "fate": "死亡",
+          "status": []
         },
         {
           "label": "伊萨步弓手",
@@ -2617,6 +2646,7 @@
           "hp": 0,
           "maxhp": 28,
           "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2628,6 +2658,495 @@
           "hp": 0,
           "maxhp": 25,
           "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 152,
+      "t": 8,
+      "order": [
+        "掷弹兵",
+        "伊萨武士 #2",
+        "战斗工兵"
+      ]
+    },
+    {
+      "type": "move",
+      "seq": 153,
+      "t": 8,
+      "who": "掷弹兵",
+      "from": 0,
+      "to": 0,
+      "step": -1,
+      "left_cover": true
+    },
+    {
+      "type": "decision",
+      "seq": 154,
+      "t": 8,
+      "who": "掷弹兵",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #2"
+    },
+    {
+      "type": "roll",
+      "seq": 155,
+      "t": 8,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #2",
+      "kind": "melee",
+      "bonus": 30,
+      "mods": {
+        "morale": 0,
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "decision",
+      "seq": 156,
+      "t": 8,
+      "who": "伊萨武士 #2",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "战斗工兵"
+    },
+    {
+      "type": "roll",
+      "seq": 157,
+      "t": 8,
+      "who": "伊萨武士 #2",
+      "vs": "战斗工兵",
+      "kind": "melee",
+      "bonus": 40,
+      "mods": {
+        "morale": 0,
+        "parry": 25,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 158,
+      "t": 8,
+      "who": "伊萨武士 #2",
+      "vs": "战斗工兵",
+      "kind": "melee",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 11
+    },
+    {
+      "type": "decision",
+      "seq": 159,
+      "t": 8,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "伊萨武士 #2",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 160,
+      "t": 8,
+      "who": "战斗工兵",
+      "vs": "伊萨武士 #2",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 16,
+      "bonus": 30,
+      "total": 46,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 161,
+      "t": 8,
+      "who": "伊萨武士 #2",
+      "kind": "suppressed"
+    },
+    {
+      "type": "turn_end",
+      "seq": 162,
+      "t": 8
+    },
+    {
+      "type": "turn_start",
+      "seq": 163,
+      "t": 9
+    },
+    {
+      "type": "turn_snapshot",
+      "seq": 164,
+      "t": 9,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 3,
+          "hp": 6,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "伊萨武士 #1",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": []
+        },
+        {
+          "label": "伊萨武士 #2",
+          "side": "e",
+          "pos": 1,
+          "hp": 10,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨武士 #3",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": []
+        },
+        {
+          "label": "伊萨步弓手",
+          "side": "e",
+          "pos": 6,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨红巫师",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 165,
+      "t": 9,
+      "order": [
+        "掷弹兵",
+        "战斗工兵",
+        "伊萨武士 #2"
+      ]
+    },
+    {
+      "type": "move",
+      "seq": 166,
+      "t": 9,
+      "who": "掷弹兵",
+      "from": 0,
+      "to": 0,
+      "step": -1,
+      "left_cover": true
+    },
+    {
+      "type": "decision",
+      "seq": 167,
+      "t": 9,
+      "who": "掷弹兵",
+      "action": "melee",
+      "reason": "接敌",
+      "vs": "伊萨武士 #2"
+    },
+    {
+      "type": "roll",
+      "seq": 168,
+      "t": 9,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #2",
+      "kind": "melee",
+      "bonus": 30,
+      "mods": {
+        "morale": 0,
+        "parry": 40,
+        "mass_atk": 0,
+        "mass_def": 0,
+        "fatigue": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 169,
+      "t": 9,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #2",
+      "kind": "melee",
+      "raw": 8,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 7
+    },
+    {
+      "type": "decision",
+      "seq": 170,
+      "t": 9,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "伊萨武士 #2",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
+    },
+    {
+      "type": "roll",
+      "seq": 171,
+      "t": 9,
+      "who": "战斗工兵",
+      "vs": "伊萨武士 #2",
+      "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
+      "dice": 30,
+      "bonus": 30,
+      "total": 60,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "fatigue": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 172,
+      "t": 9,
+      "who": "战斗工兵",
+      "vs": "伊萨武士 #2",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 7
+    },
+    {
+      "type": "status",
+      "seq": 173,
+      "t": 9,
+      "who": "伊萨武士 #2",
+      "kind": "suppressed"
+    },
+    {
+      "type": "unit_down",
+      "seq": 174,
+      "t": 9,
+      "who": "伊萨武士 #2",
+      "down": 3,
+      "down_t": 0,
+      "note": "死亡"
+    },
+    {
+      "type": "turn_end",
+      "seq": 175,
+      "t": 9
+    },
+    {
+      "type": "turn_start",
+      "seq": 176,
+      "t": 10
+    },
+    {
+      "type": "turn_snapshot",
+      "seq": 177,
+      "t": 10,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 3,
+          "hp": 6,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "伊萨武士 #1",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": []
+        },
+        {
+          "label": "伊萨武士 #2",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨武士 #3",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": []
+        },
+        {
+          "label": "伊萨步弓手",
+          "side": "e",
+          "pos": 6,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨红巫师",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 3,
+          "fate": "死亡",
           "status": [
             "suppressed"
           ]
@@ -2636,9 +3155,9 @@
     },
     {
       "type": "battle_end",
-      "seq": 152,
+      "seq": 178,
       "outcome": "全歼",
-      "rounds": 8,
+      "rounds": 10,
       "win": 1
     }
   ]

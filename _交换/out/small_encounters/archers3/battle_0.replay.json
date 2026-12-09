@@ -203,7 +203,7 @@
       "from": 0,
       "to": 1,
       "step": 1,
-      "left_cover": false
+      "left_cover": true
     },
     {
       "type": "decision",
@@ -240,6 +240,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -304,12 +305,13 @@
       "dice": 16,
       "bonus": 10,
       "total": 26,
-      "target": 90,
+      "target": 50,
       "mods": {
         "range": -10,
-        "cover": 30,
+        "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
@@ -367,6 +369,7 @@
         "cover": 0,
         "close": 0,
         "morale": 0,
+        "fatigue": 0,
         "evade": 0,
         "skill": 0
       },
