@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>战术步进演示器 · 行动价值 / 动作经济</title>
+<style>
+  :root { --bg:#10151b; --panel:#1a222c; --line:#2c3745; --fg:#e2eaf2; --dim:#8fa1b5;
+          --p:#4da3ff; --e:#ff6b6b; --ok:#4caf50; --warn:#ffc107; --good:#22c55e;
+          --bad:#ef4444; --mid:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.55 "Microsoft YaHei",sans-serif; }
+  header { padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:17px; }
+  header .meta { color:var(--dim); font-size:12px; margin-top:3px; }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+  button,label.btn { background:#263342; color:var(--fg); border:1px solid var(--line);
+    border-radius:5px; padding:5px 10px; cursor:pointer; font-size:13px; }
+  button:hover,label.btn:hover { background:#324354; }
+  input[type=file]{ display:none; }
+  .wrap { display:grid; grid-template-columns:minmax(360px,1fr) 420px; gap:10px; padding:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .card h2 { margin:0 0 8px; font-size:13px; color:var(--dim); font-weight:normal; }
+  .controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  input[type=range] { flex:1; min-width:140px; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:9px; background:#2b3848; margin-right:4px; font-size:11px; }
+  #board { min-height:320px; }
+  .hex { fill:#1e2732; stroke:#3b4958; stroke-width:1; }
+  .hex.c1{fill:#22303c}.hex.c2{fill:#26404b}.hex.c3{fill:#2c5257}
+  .cell0 { fill:#1e2732; }
+  .range0 { fill:rgba(77,163,255,.30); } .range1 { fill:rgba(255,193,7,.20); }
+  .unreach { fill:rgba(255,107,107,.12); }
+  .unit { stroke:#0c1015; stroke-width:1.5; }
+  .unit.p { fill:var(--p); } .unit.e { fill:var(--e); }
+  .unit.down { opacity:.4; }
+  .unit text { fill:#0a0d11; font-size:9px; font-weight:bold; pointer-events:none; }
+  .legend span { margin-right:9px; font-size:12px; }
+  .grid3 { display:grid; grid-template-columns:1fr; gap:10px; }
+  .explain { font-size:13px; }
+  .explain .lead { font-size:14px; font-weight:bold; margin-bottom:5px; }
+  .explain .row { margin:2px 0; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:11px; color:#0a0d11; font-weight:bold; }
+  .tag.good{background:var(--good)} .tag.mid{background:var(--mid)} .tag.bad{background:var(--bad)}
+  table.ledger { border-collapse:collapse; width:100%; font-size:12px; }
+  table.ledger th,table.ledger td { border-bottom:1px solid var(--line); padding:3px 5px; text-align:right; }
+  table.ledger th:first-child,table.ledger td:first-child { text-align:left; }
+  table.ledger thead th { color:var(--dim); font-weight:normal; }
+  #evlist { height:240px; overflow:auto; font:12px/1.6 Consolas,monospace; }
+  .ev { padding:2px 6px; border-left:3px solid transparent; cursor:pointer; }
+  .ev:hover { background:#243140; }
+  .ev.hi { background:#2a3644; border-left-color:var(--warn); }
+  .ev.v-good { border-left-color:var(--good); } .ev.v-mid { border-left-color:var(--mid); }
+  .ev.v-bad { border-left-color:var(--bad); }
+  .ev .seq { color:var(--dim); } .ev .t { color:var(--ok); }
+  .note { color:var(--dim); font-size:11px; margin-top:6px; }
+  .pbar { height:5px; background:#263342; border-radius:3px; overflow:hidden; display:inline-block; width:70px; vertical-align:middle; }
+  .pbar > i { display:block; height:100%; background:var(--ok); }
+  .tip { background:#22303c; border:1px solid #34506a; border-radius:6px; padding:7px 9px; font-size:12px; margin-bottom:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>战术步进演示器 · 行动价值 / 动作经济</h1>
+  <div class="meta">按 seq 重放事件，不重算骰子 ｜ 双击即开、无外部依赖 ｜ 评级为演示性启发式（非规则判定）</div>
+  <div class="bar">
+    <button id="loadSample">载入内置样例</button>
+    <label class="btn">载入任意 replay.json<input type="file" id="file" accept=".json,application/json"></label>
+    <span id="fileinfo" class="pill"></span>
+  </div>
+</header>
+<div class="wrap">
+  <div>
+    <div class="card">
+      <h2>战场（当前步位置 / HP / 射程）</h2>
+      <div class="controls">
+        <button id="prev">◀ 上一步</button>
+        <button id="next">下一步 ▶</button>
+        <button id="play">自动播放</button>
+        <span id="stepinfo" class="pill"></span>
+      </div>
+      <div class="controls">
+        <span class="legend">
+          <span style="color:var(--p)">● 玩家</span><span style="color:var(--e)">● 敌方</span>
+          <span style="color:var(--warn)">◐ 超出射界 N+1/N+2</span>
+        </span>
+      </div>
+      <input type="range" id="tl" min="0" max="1" value="0">
+      <svg id="board" viewBox="0 0 720 300"></svg>
+    </div>
+    <div class="card">
+      <h2>事件流（点击跳转；左边色条 = 该行动净收益评级）</h2>
+      <div id="evlist"></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h2>① 当前步解读</h2>
+      <div id="explain" class="explain"></div>
+    </div>
+    <div class="card">
+      <h2>② 行动账本（累计到当前步）</h2>
+      <div id="ledger"></div>
+    </div>
+    <div class="card">
+      <h2>③ 动作经济说明</h2>
+      <div id="verdict"></div>
+    </div>
+  </div>
+</div>
+<script id="sample-data" type="application/json">{"scenario":"one_d_聪明_vs_安可尔","seed":20261208,"initial_units":[{"label":"掷弹兵","name":"掷弹兵","side":"p","pos":0,"hp":31,"maxhp":31,"down":0,"status":[]},{"label":"猎骑兵","name":"猎骑兵","side":"p","pos":0,"hp":25,"maxhp":25,"down":0,"status":[]},{"label":"战斗工兵","name":"战斗工兵","side":"p","pos":0,"hp":28,"maxhp":28,"down":0,"status":[]},{"label":"医疗兵","name":"医疗兵","side":"p","pos":0,"hp":25,"maxhp":25,"down":0,"status":[]},{"label":"安可尔叛军突击兵 #1","name":"安可尔叛军突击兵","side":"e","pos":11,"hp":34,"maxhp":34,"down":0,"status":[]},{"label":"安可尔叛军突击兵 #2","name":"安可尔叛军突击兵","side":"e","pos":11,"hp":34,"maxhp":34,"down":0,"status":[]},{"label":"安可尔叛军突击兵 #3","name":"安可尔叛军突击兵","side":"e","pos":11,"hp":34,"maxhp":34,"down":0,"status":[]},{"label":"安可尔叛军射手","name":"安可尔叛军射手","side":"e","pos":11,"hp":19,"maxhp":19,"down":0,"status":[]},{"label":"安可尔叛军医疗兵","name":"安可尔叛军医疗兵","side":"e","pos":11,"hp":16,"maxhp":16,"down":0,"status":[]}],"meta":{"grid":"one_d","ai":"聪明","faction":"安可尔","n":1,"note":"单场典型战斗，非矩阵"},"events":[{"type":"battle_start","seq":1,"seed":20261208,"players":["掷弹兵","猎骑兵","战斗工兵","医疗兵"],"enemies":["安可尔叛军突击兵 #1","安可尔叛军突击兵 #2","安可尔叛军突击兵 #3","安可尔叛军射手","安可尔叛军医疗兵"],"grid_mode":"one_d","max_rounds":20},{"type":"turn_start","seq":2,"t":1},{"type":"turn_snapshot","seq":3,"t":1,"units":[{"label":"掷弹兵","side":"p","pos":0,"hp":31,"maxhp":31,"down":0,"fate":null,"status":[]},{"label":"猎骑兵","side":"p","pos":0,"hp":25,"maxhp":25,"down":0,"fate":null,"status":[]},{"label":"战斗工兵","side":"p","pos":0,"hp":28,"maxhp":28,"down":0,"fate":null,"status":[]},{"label":"医疗兵","side":"p","pos":0,"hp":25,"maxhp":25,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #1","side":"e","pos":11,"hp":34,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #2","side":"e","pos":11,"hp":34,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #3","side":"e","pos":11,"hp":34,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军射手","side":"e","pos":11,"hp":19,"maxhp":19,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军医疗兵","side":"e","pos":11,"hp":16,"maxhp":16,"down":0,"fate":null,"status":[]}]},{"type":"initiative_order","seq":4,"t":1,"order":["战斗工兵","安可尔叛军突击兵 #2","掷弹兵","安可尔叛军突击兵 #1","安可尔叛军射手","安可尔叛军突击兵 #3","猎骑兵","医疗兵","安可尔叛军医疗兵"]},{"type":"move","seq":5,"t":1,"who":"战斗工兵","from":0,"to":1,"step":1,"left_cover":true},{"type":"decision","seq":6,"t":1,"who":"战斗工兵","action":"ranged","reason":"射程内","vs":"安可尔叛军医疗兵","reach":{"n":8,"min":0,"extend":true}},{"type":"roll","seq":7,"t":1,"who":"战斗工兵","vs":"安可尔叛军医疗兵","kind":"ranged","reach":{"n":8,"min":0,"extend":true},"dice":79,"bonus":20,"total":99,"target":50,"mods":{"range":-10,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":8,"t":1,"who":"战斗工兵","vs":"安可尔叛军医疗兵","kind":"ranged","raw":7,"crit":false,"flat":0,"armor":0,"final":7},{"type":"status","seq":9,"t":1,"who":"安可尔叛军医疗兵","kind":"suppressed"},{"type":"move","seq":10,"t":1,"who":"安可尔叛军突击兵 #2","from":11,"to":6,"step":5,"left_cover":true},{"type":"decision","seq":11,"t":1,"who":"安可尔叛军突击兵 #2","action":"ranged","reason":"射程内","vs":"猎骑兵","reach":{"n":6,"min":0,"extend":true}},{"type":"roll","seq":12,"t":1,"who":"安可尔叛军突击兵 #2","vs":"猎骑兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":58,"bonus":20,"total":78,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":13,"t":1,"who":"安可尔叛军突击兵 #2","vs":"猎骑兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"roll","seq":14,"t":1,"who":"安可尔叛军突击兵 #2","vs":"猎骑兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":30,"bonus":20,"total":50,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"miss"},{"type":"roll","seq":15,"t":1,"who":"安可尔叛军突击兵 #2","vs":"猎骑兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":77,"bonus":20,"total":97,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":16,"t":1,"who":"安可尔叛军突击兵 #2","vs":"猎骑兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"status","seq":17,"t":1,"who":"猎骑兵","kind":"suppressed"},{"type":"move","seq":18,"t":1,"who":"安可尔叛军突击兵 #1","from":11,"to":6,"step":5,"left_cover":true},{"type":"decision","seq":19,"t":1,"who":"安可尔叛军突击兵 #1","action":"ranged","reason":"射程内","vs":"猎骑兵","reach":{"n":6,"min":0,"extend":true}},{"type":"roll","seq":20,"t":1,"who":"安可尔叛军突击兵 #1","vs":"猎骑兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":68,"bonus":20,"total":88,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":21,"t":1,"who":"安可尔叛军突击兵 #1","vs":"猎骑兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"roll","seq":22,"t":1,"who":"安可尔叛军突击兵 #1","vs":"猎骑兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":77,"bonus":20,"total":97,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":23,"t":1,"who":"安可尔叛军突击兵 #1","vs":"猎骑兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"roll","seq":24,"t":1,"who":"安可尔叛军突击兵 #1","vs":"猎骑兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":83,"bonus":20,"total":103,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":25,"t":1,"who":"安可尔叛军突击兵 #1","vs":"猎骑兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"status","seq":26,"t":1,"who":"猎骑兵","kind":"suppressed"},{"type":"move","seq":27,"t":1,"who":"安可尔叛军射手","from":11,"to":8,"step":3,"left_cover":true},{"type":"decision","seq":28,"t":1,"who":"安可尔叛军射手","action":"ranged","reason":"射程内","vs":"医疗兵","reach":{"n":8,"min":0,"extend":true}},{"type":"roll","seq":29,"t":1,"who":"安可尔叛军射手","vs":"医疗兵","kind":"ranged","reach":{"n":8,"min":0,"extend":true},"dice":84,"bonus":30,"total":114,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":30,"t":1,"who":"安可尔叛军射手","vs":"医疗兵","kind":"ranged","raw":8,"crit":false,"flat":0,"armor":1,"final":7},{"type":"status","seq":31,"t":1,"who":"医疗兵","kind":"suppressed"},{"type":"move","seq":32,"t":1,"who":"安可尔叛军突击兵 #3","from":11,"to":6,"step":5,"left_cover":true},{"type":"decision","seq":33,"t":1,"who":"安可尔叛军突击兵 #3","action":"ranged","reason":"射程内","vs":"医疗兵","reach":{"n":6,"min":0,"extend":true}},{"type":"roll","seq":34,"t":1,"who":"安可尔叛军突击兵 #3","vs":"医疗兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":80,"bonus":20,"total":100,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":35,"t":1,"who":"安可尔叛军突击兵 #3","vs":"医疗兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"roll","seq":36,"t":1,"who":"安可尔叛军突击兵 #3","vs":"医疗兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":34,"bonus":20,"total":54,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"miss"},{"type":"roll","seq":37,"t":1,"who":"安可尔叛军突击兵 #3","vs":"医疗兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":74,"bonus":20,"total":94,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":38,"t":1,"who":"安可尔叛军突击兵 #3","vs":"医疗兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"status","seq":39,"t":1,"who":"医疗兵","kind":"suppressed"},{"type":"decision","seq":40,"t":1,"who":"医疗兵","action":"ranged","reason":"射程内","vs":"安可尔叛军射手","reach":{"n":8,"min":0,"extend":true}},{"type":"roll","seq":41,"t":1,"who":"医疗兵","vs":"安可尔叛军射手","kind":"ranged","reach":{"n":8,"min":0,"extend":true},"dice":57,"bonus":30,"total":87,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":42,"t":1,"who":"医疗兵","vs":"安可尔叛军射手","kind":"ranged","raw":7,"crit":false,"flat":0,"armor":0,"final":7},{"type":"status","seq":43,"t":1,"who":"安可尔叛军射手","kind":"suppressed"},{"type":"unit_down","seq":44,"t":1,"who":"猎骑兵","down":1,"down_t":0,"note":"濒死（可挣扎，未死亡）"},{"type":"unit_down","seq":45,"t":1,"who":"安可尔叛军射手","down":3,"down_t":0,"note":"死亡"},{"type":"unit_down","seq":46,"t":1,"who":"安可尔叛军医疗兵","down":3,"down_t":0,"note":"死亡"},{"type":"turn_end","seq":47,"t":1},{"type":"turn_start","seq":48,"t":2},{"type":"turn_snapshot","seq":49,"t":2,"units":[{"label":"掷弹兵","side":"p","pos":0,"hp":31,"maxhp":31,"down":0,"fate":null,"status":[]},{"label":"猎骑兵","side":"p","pos":0,"hp":0,"maxhp":25,"down":1,"fate":null,"status":["suppressed"]},{"label":"战斗工兵","side":"p","pos":1,"hp":28,"maxhp":28,"down":0,"fate":null,"status":[]},{"label":"医疗兵","side":"p","pos":0,"hp":8,"maxhp":25,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #1","side":"e","pos":6,"hp":22,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #2","side":"e","pos":6,"hp":34,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #3","side":"e","pos":6,"hp":22,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军射手","side":"e","pos":8,"hp":0,"maxhp":19,"down":3,"fate":"死亡","status":["suppressed"]},{"label":"安可尔叛军医疗兵","side":"e","pos":11,"hp":0,"maxhp":16,"down":3,"fate":"死亡","status":["suppressed"]}]},{"type":"initiative_order","seq":50,"t":2,"order":["战斗工兵","掷弹兵","医疗兵","安可尔叛军突击兵 #1","安可尔叛军突击兵 #2","安可尔叛军突击兵 #3"]},{"type":"decision","seq":51,"t":2,"who":"战斗工兵","action":"ranged","reason":"射程内","vs":"安可尔叛军突击兵 #1","reach":{"n":8,"min":0,"extend":true}},{"type":"roll","seq":52,"t":2,"who":"战斗工兵","vs":"安可尔叛军突击兵 #1","kind":"ranged","reach":{"n":8,"min":0,"extend":true},"dice":67,"bonus":30,"total":97,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":53,"t":2,"who":"战斗工兵","vs":"安可尔叛军突击兵 #1","kind":"ranged","raw":7,"crit":false,"flat":0,"armor":0,"final":7},{"type":"status","seq":54,"t":2,"who":"安可尔叛军突击兵 #1","kind":"suppressed"},{"type":"decision","seq":55,"t":2,"who":"掷弹兵","action":"ranged","reason":"射程内","vs":"安可尔叛军突击兵 #1","reach":{"n":8,"min":0,"extend":true}},{"type":"roll","seq":56,"t":2,"who":"掷弹兵","vs":"安可尔叛军突击兵 #1","kind":"ranged","reach":{"n":8,"min":0,"extend":true},"dice":27,"bonus":30,"total":57,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"miss"},{"type":"status","seq":57,"t":2,"who":"安可尔叛军突击兵 #1","kind":"suppressed"},{"type":"decision","seq":58,"t":2,"who":"安可尔叛军突击兵 #1","action":"ranged","reason":"射程内","vs":"医疗兵","reach":{"n":6,"min":0,"extend":true}},{"type":"roll","seq":59,"t":2,"who":"安可尔叛军突击兵 #1","vs":"医疗兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":17,"bonus":20,"total":37,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"miss"},{"type":"roll","seq":60,"t":2,"who":"安可尔叛军突击兵 #1","vs":"医疗兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":92,"bonus":20,"total":112,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":61,"t":2,"who":"安可尔叛军突击兵 #1","vs":"医疗兵","kind":"ranged","raw":7,"crit":false,"flat":0,"armor":1,"final":6},{"type":"roll","seq":62,"t":2,"who":"安可尔叛军突击兵 #1","vs":"医疗兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":43,"bonus":20,"total":63,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":63,"t":2,"who":"安可尔叛军突击兵 #1","vs":"医疗兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"status","seq":64,"t":2,"who":"医疗兵","kind":"suppressed"},{"type":"decision","seq":65,"t":2,"who":"安可尔叛军突击兵 #2","action":"ranged","reason":"射程内","vs":"战斗工兵","reach":{"n":6,"min":0,"extend":true}},{"type":"roll","seq":66,"t":2,"who":"安可尔叛军突击兵 #2","vs":"战斗工兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":12,"bonus":20,"total":32,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"miss"},{"type":"roll","seq":67,"t":2,"who":"安可尔叛军突击兵 #2","vs":"战斗工兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":89,"bonus":20,"total":109,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":68,"t":2,"who":"安可尔叛军突击兵 #2","vs":"战斗工兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"roll","seq":69,"t":2,"who":"安可尔叛军突击兵 #2","vs":"战斗工兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":9,"bonus":20,"total":29,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"miss"},{"type":"status","seq":70,"t":2,"who":"战斗工兵","kind":"suppressed"},{"type":"decision","seq":71,"t":2,"who":"安可尔叛军突击兵 #3","action":"ranged","reason":"射程内","vs":"战斗工兵","reach":{"n":6,"min":0,"extend":true}},{"type":"roll","seq":72,"t":2,"who":"安可尔叛军突击兵 #3","vs":"战斗工兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":58,"bonus":20,"total":78,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":73,"t":2,"who":"安可尔叛军突击兵 #3","vs":"战斗工兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"roll","seq":74,"t":2,"who":"安可尔叛军突击兵 #3","vs":"战斗工兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":100,"bonus":20,"total":100,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":75,"t":2,"who":"安可尔叛军突击兵 #3","vs":"战斗工兵","kind":"ranged","raw":8,"crit":true,"flat":0,"armor":1,"final":15},{"type":"roll","seq":76,"t":2,"who":"安可尔叛军突击兵 #3","vs":"战斗工兵","kind":"ranged","reach":{"n":6,"min":0,"extend":true},"dice":41,"bonus":20,"total":61,"target":50,"mods":{"range":0,"cover":0,"close":0,"morale":0,"fatigue":0,"evade":0,"skill":0},"result":"hit"},{"type":"damage","seq":77,"t":2,"who":"安可尔叛军突击兵 #3","vs":"战斗工兵","kind":"ranged","raw":6,"crit":false,"flat":0,"armor":1,"final":5},{"type":"status","seq":78,"t":2,"who":"战斗工兵","kind":"suppressed"},{"type":"unit_down","seq":79,"t":2,"who":"战斗工兵","down":1,"down_t":0,"note":"濒死（可挣扎，未死亡）"},{"type":"unit_down","seq":80,"t":2,"who":"医疗兵","down":1,"down_t":0,"note":"濒死（可挣扎，未死亡）"},{"type":"turn_end","seq":81,"t":2},{"type":"turn_start","seq":82,"t":3},{"type":"turn_snapshot","seq":83,"t":3,"units":[{"label":"掷弹兵","side":"p","pos":0,"hp":31,"maxhp":31,"down":0,"fate":null,"status":[]},{"label":"猎骑兵","side":"p","pos":0,"hp":0,"maxhp":25,"down":2,"fate":null,"status":["suppressed"]},{"label":"战斗工兵","side":"p","pos":1,"hp":0,"maxhp":28,"down":1,"fate":null,"status":["suppressed"]},{"label":"医疗兵","side":"p","pos":0,"hp":0,"maxhp":25,"down":1,"fate":null,"status":["suppressed"]},{"label":"安可尔叛军突击兵 #1","side":"e","pos":6,"hp":15,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #2","side":"e","pos":6,"hp":34,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军突击兵 #3","side":"e","pos":6,"hp":22,"maxhp":34,"down":0,"fate":null,"status":[]},{"label":"安可尔叛军射手","side":"e","pos":8,"hp":0,"maxhp":19,"down":3,"fate":"死亡","status":["suppressed"]},{"label":"安可尔叛军医疗兵","side":"e","pos":11,"hp":0,"maxhp":16,"down":3,"fate":"死亡","status":["suppressed"]}]},{"type":"battle_end","seq":84,"outcome":"撤退","rounds":3,"win":0}]}</script>
+<script>
+const SAMPLE = JSON.parse(document.getElementById('sample-data').textContent);
+let DATA = SAMPLE, EV = [], idx = 0, timer = null, verdicts = [];
+const board=document.getElementById('board'), tl=document.getElementById('tl'),
+      evlist=document.getElementById('evlist'), explain=document.getElementById('explain'),
+      ledger=document.getElementById('ledger'), verdictBox=document.getElementById('verdict');
+const HEX_R=20;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function parseCoord(x){
+  if(x==null) return null;
+  if(typeof x==='number') return {mode:'one_d',pos:x};
+  const m=String(x).match(/\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?/);
+  if(m) return {mode:'hex',q:+m[1],r:+m[2]};
+  return {mode:'hex',q:0,r:0};
+}
+function hexXY(q,r){return [HEX_R*Math.sqrt(3)*(q+r/2)+360, HEX_R*1.5*r+140];}
+function oneXY(pos){return [50+pos*44,140];}
+
+function rebuild(upto){
+  const st={};
+  (DATA.initial_units||[]).forEach(u=>{
+    const k=u.label||u.name;
+    st[k]={label:k,side:u.side,pos:u.pos,hp:(u.hp==null?null:u.hp),maxhp:u.maxhp,
+           down:u.down||0,status:(u.status||[]).slice(),coord:u.coord};
+  });
+  for(let i=0;i<=upto&&i<EV.length;i++){
+    const e=EV[i];
+    if(e.type==='turn_snapshot'){
+      (e.units||[]).forEach(u=>{st[u.label]={label:u.label,side:u.side,pos:u.pos,hp:u.hp,maxhp:u.maxhp,
+        down:u.down,status:(u.status||[]).slice(),coord:u.coord};});
+    } else if(e.type==='move'&&st[e.who]){
+      const to=parseCoord(e.to);
+      if(to.mode==='one_d') st[e.who].pos=to.pos; else st[e.who].coord=e.to;
+    } else if(e.type==='status'&&e.who&&st[e.who]){
+      if(!st[e.who].status.includes(e.kind)) st[e.who].status.push(e.kind);
+    } else if(e.type==='unit_down'&&st[e.who]){
+      st[e.who].down=e.down; if(e.down===3) st[e.who].hp=0;
+    } else if(e.type==='unit_back'&&st[e.who]){
+      st[e.who].down=0; st[e.who].hp=1;
+    } else if(e.type==='damage'&&st[e.vs]){
+      if(st[e.vs].hp!=null&&e.final!=null) st[e.vs].hp=Math.max(0,st[e.vs].hp-e.final);
+    }
+  }
+  return st;
+}
+
+// ── 把事件流打包成「行动单元」：一次决策 + 其后的 move/roll/damage/status，直到下一个 decision/turn ──
+function buildActions(){
+  const acts=[]; let cur=null;
+  EV.forEach((e,i)=>{
+    if(e.type==='decision'){
+      cur={who:e.who,side:(findSide(e.who)),action:e.action,reason:e.reason,
+           reach:e.reach,seq0:e.seq,idx0:i,moves:0,rolls:0,hits:0,dmg:0,
+           taken:0,downs:0,supp:0,leftCover:false,index:i};
+      acts.push(cur);
+    } else if(cur && i>cur.idx0){
+      if(e.type==='turn_start'||e.type==='decision'&&i!==cur.idx0){ cur=null; }
+      else if(e.type==='move'&&e.who===cur.who){ cur.moves+=Math.abs(e.step||0); cur.leftCover=cur.leftCover||!!e.left_cover; }
+      else if(e.type==='roll'&&e.who===cur.who){ cur.rolls++; if(e.result==='hit') cur.hits++; }
+      else if(e.type==='damage'&&e.who===cur.who){ cur.dmg+=e.final||0; }
+      else if(e.type==='damage'&&e.vs===cur.who){ cur.taken+=e.final||0; }
+      else if(e.type==='unit_down'&&e.vs===cur.who){ cur.downs++; }
+    }
+  });
+  // 给每个事件标它所属 action 的评级
+  verdicts=new Array(EV.length).fill(null);
+  acts.forEach(a=>{
+    a.score=a.hits*3 + a.dmg*0.5 + a.downs*8 + a.supp*2 - a.moves*0.4 - a.rolls*0.5 - a.taken*0.3;
+    a.rating = a.score>=6?'good' : a.score>=1?'mid' : 'bad';
+    for(let i=a.idx0;i<EV.length;i++){
+      if(i>a.idx0 && (EV[i].type==='decision'||EV[i].type==='turn_start')) break;
+      verdicts[i]=a;
+    }
+  });
+  return acts;
+}
+function findSide(who){
+  const u=(DATA.initial_units||[]).find(x=>(x.label||x.name)===who);
+  return u?u.side:'p';
+}
+
+// ── 账本 ──
+function ledgerAt(upto){
+  const L={p:{moves:0,shots:0,hits:0,dmg:0,taken:0,downs:0},e:{moves:0,shots:0,hits:0,dmg:0,taken:0,downs:0}};
+  for(let i=0;i<=upto&&i<EV.length;i++){
+    const e=EV[i], s=findSide(e.who), t=findSide(e.vs);
+    if(e.type==='move'&&L[s]) L[s].moves+=Math.abs(e.step||0);
+    else if(e.type==='roll'&&L[s]){ L[s].shots++; if(e.result==='hit') L[s].hits++; }
+    else if(e.type==='damage'){
+      if(L[s]) L[s].dmg+=e.final||0;
+      if(L[t]) L[t].taken+=e.final||0;
+    } else if(e.type==='unit_down'&&e.down===3&&L[t]) L[t].downs++;
+  }
+  return L;
+}
+
+function render(){
+  const st=rebuild(idx), gm=(DATA.meta||{}).grid||'one_d';
+  // 棋盘
+  let reach=null,atkPos=null,atkCoord=null;
+  for(let i=idx;i>=0;i--){
+    const e=EV[i];
+    if(e.reach&&st[e.who]){reach=e.reach;atkPos=st[e.who].pos;atkCoord=st[e.who].coord;break;}
+    if(e.type==='turn_start') break;
+  }
+  function rc(dist){
+    if(!reach||dist==null) return '';
+    const n=reach.n,lo=reach.min||0,hi=n+(reach.extend?2:0);
+    if(dist>=lo&&dist<=n) return 'range0';
+    if(dist>n&&dist<=hi) return 'range1';
+    return 'unreach';
+  }
+  let g='';
+  if(gm==='hex'){
+    const cs=new Set();
+    Object.values(st).forEach(u=>{const c=parseCoord(u.coord);if(c&&c.mode==='hex')cs.add(c.q+','+c.r);});
+    if(!cs.size) for(let q=-3;q<=3;q++) for(let r=-3;r<=3;r++) cs.add(q+','+r);
+    const ac=parseCoord(atkCoord);
+    cs.forEach(k=>{const [q,r]=k.split(',').map(Number),[x,y]=hexXY(q,r);
+      const dist=(reach&&ac&&ac.mode==='hex')?((o)=>{const dq=ac.q-o.q,dr=ac.r-o.r;return (Math.abs(dq)+Math.abs(dq+dr)+Math.abs(dr))/2;})({q,r}):null;
+      g+=`<polygon class="hex ${rc(dist)}" points="${[[0,-HEX_R],[HEX_R*.86,-HEX_R*.5],[HEX_R*.86,HEX_R*.5],[0,HEX_R],[-HEX_R*.86,HEX_R*.5],[-HEX_R*.86,-HEX_R*.5]].map(p=>(x+p[0])+','+(y+p[1])).join(' ')}"/>`;});
+  } else {
+    for(let p=0;p<=14;p++){const [x,y]=oneXY(p);
+      g+=`<rect class="cell0 ${rc(reach&&atkPos!=null?Math.abs(p-atkPos):null)}" x="${x-17}" y="${y-12}" width="34" height="24" rx="4"/>`;}
+  }
+  Object.values(st).forEach(u=>{
+    const c=parseCoord(gm==='hex'?u.coord:u.pos); if(!c)return;
+    const [x,y]=c.mode==='hex'?hexXY(c.q,c.r):oneXY(c.pos);
+    const cls='unit '+(u.side==='p'?'p':'e')+(u.down?' down':'');
+    const hp=(u.hp!=null&&u.maxhp)?(u.hp+'/'+u.maxhp):'';
+    const stt=(u.status||[]).map(s=>({suppressed:'压',comatose:'昏'})[s]||'?').join('');
+    g+=`<g class="${cls}" transform="translate(${x-14},${y-8})"><rect width="28" height="16" rx="8"/>`+
+       `<text x="14" y="12" text-anchor="middle">${esc(u.label.slice(0,5))}</text></g>`+
+       `<text x="${x}" y="${y+20}" text-anchor="middle" font-size="9" fill="#9fb">${esc(hp)}${stt?' '+stt:''}</text>`;
+  });
+  board.innerHTML=g;
+
+  // 当前步解读
+  const e=EV[idx]||{}, v=verdicts[idx];
+  let lines=[];
+  if(e.type==='decision'){
+    lines.push(`<div class="lead">${esc(e.who)} 决定：${esc(e.action==='grapple'?'擒抱':e.action==='melee'?'近战':e.action==='ranged'?'射击':e.action)}</div>`);
+    lines.push(`<div class="row">原因：${esc(e.reason||'-')}${e.reach?` ｜ 射程 ${e.reach.min||0}–${e.reach.n}${e.reach.extend?'（顺延+2）':''}`:''}</div>`);
+  } else if(e.type==='move'){
+    lines.push(`<div class="lead">${esc(e.who)} 移动 ${Math.abs(e.step||0)} 格</div>`);
+    lines.push(`<div class="row">${e.step>0?'向目标推进':'后撤'}；${e.left_cover?'<span style="color:var(--warn)">离开掩体 → 下一步可能被压制 −20</span>':'仍在掩体/未改变掩体状态'}</div>`);
+  } else if(e.type==='roll'){
+    lines.push(`<div class="lead">${esc(e.who)} → ${esc(e.vs)}：${e.kind==='ranged'?'射击':'检定'} ${e.result==='hit'?'命中':'未中'}</div>`);
+    lines.push(`<div class="row">骰 ${esc(e.dice)} + 修正 ${esc(e.bonus)} = ${esc(e.total)}；目标 ${esc(e.target)}</div>`);
+    if(e.mods) lines.push(`<div class="row">修正明细：${Object.entries(e.mods).map(([k,x])=>esc(k)+' '+x).join(' ／ ')}</div>`);
+  } else if(e.type==='damage'){
+    lines.push(`<div class="lead">${esc(e.who)} 命中 ${esc(e.vs)}，造成 ${esc(e.final)} 点伤害</div>`);
+    lines.push(`<div class="row">原始 ${esc(e.raw)} ${e.crit?'· 暴击':''} → 护甲 −${esc(e.armor)} → 最终 ${esc(e.final)}</div>`);
+  } else if(e.type==='status'){
+    lines.push(`<div class="lead">${esc(e.who)} 获得状态：${esc(e.kind==='suppressed'?'被压制':e.kind==='comatose'?'昏迷':e.kind)}</div>`);
+  } else if(e.type==='unit_down'){
+    lines.push(`<div class="lead">${esc(e.who)} ${e.down===3?(esc(e.note||'退场')):'倒地'}（down=${esc(e.down)}）</div>`);
+    if(e.note) lines.push(`<div class="row">${esc(e.note)}</div>`);
+  } else if(e.type==='turn_start'){
+    lines.push(`<div class="lead">第 ${esc(e.t)} 回合开始</div>`);
+  } else if(e.type==='turn_snapshot'){
+    lines.push(`<div class="lead">第 ${esc(e.t)} 回合开局状态快照</div>`);
+  } else {
+    lines.push(`<div class="lead">${esc(e.type)}</div>`);
+  }
+  if(v){
+    const m={good:'高效',mid:'划算',bad:'低效/亏损'};
+    lines.push(`<div class="row" style="margin-top:6px">本行动评级：<span class="tag ${v.rating}">${m[v.rating]}</span> <span class="pill">分 ${v.score.toFixed(1)}</span></div>`);
+  }
+  explain.innerHTML=lines.join('');
+  verdictBox.innerHTML = v
+    ? `<div class="tip"><b>${esc(v.who)} 的「${esc(v.action)}」账本</b><br>
+       投入：移动 ${v.moves} 格 ／ 消耗 ${v.rolls} 次射击<br>
+       产出：命中 ${v.hits} ／ 伤害 ${v.dmg} ／ 击倒 ${v.downs}<br>
+       净收益分：<b>${v.score.toFixed(1)}</b>（命中×3 + 伤害×0.5 + 击倒×8 − 移动×0.4 − 射击×0.5）
+       <div class="note">通用平衡权重；仅供观察行动价值，非规则判定。</div></div>`
+    : `<div class="note">当前事件（${esc(e.type||'-')}）不属于一次决策行动，无独立账本。</div>`;
+
+  // 账本
+  const L=ledgerAt(idx);
+  let h='<table class="ledger"><thead><tr><th>方</th><th>移动</th><th>射击</th><th>命中</th><th>造成伤害</th><th>承受伤害</th><th>击倒</th></tr></thead><tbody>';
+  ['p','e'].forEach(s=>{const x=L[s];h+=`<tr><td>${s==='p'?'玩家':'敌方'}</td><td>${x.moves}</td><td>${x.shots}</td><td>${x.hits}</td><td>${x.dmg}</td><td>${x.taken}</td><td>${x.downs}</td></tr>`;});
+  h+='</tbody></table>';
+  ledger.innerHTML=h;
+
+  [...evlist.children].forEach((n,i)=>n.classList.toggle('hi',i===idx));
+  if(idx>=0&&evlist.children[idx]) evlist.children[idx].scrollIntoView({block:'nearest'});
+  document.getElementById('stepinfo').textContent=`${idx+1} / ${EV.length}`;
+  tl.value=idx;
+}
+
+function buildList(){
+  evlist.innerHTML=EV.map((e,i)=>{
+    const v=verdicts[i], vc=v?(' v-'+v.rating):'';
+    return `<div class="ev${vc}" data-i="${i}"><span class="seq">${e.seq}</span> <span class="t">T${e.t==null?'-':e.t}</span> `+
+      `${esc(e.type)}${e.who?' '+esc(e.who):''}${e.vs?' → '+esc(e.vs):''}${e.result?' ['+esc(e.result)+']':''}`+
+      `${v?' <span class="pill">'+v.rating+'</span>':''}</div>`;
+  }).join('');
+  [...evlist.children].forEach(n=>n.onclick=()=>{idx=+n.dataset.i;render();});
+  tl.max=Math.max(0,EV.length-1);
+}
+
+function load(d,name){
+  DATA=d; EV=d.events||[]; idx=0;
+  buildActions(); buildList(); render();
+  document.getElementById('fileinfo').textContent=(name||'内置样例')+' ｜ '+EV.length+' 事件';
+}
+document.getElementById('loadSample').onclick=()=>load(SAMPLE,'内置样例（聪明 vs 安可尔）');
+document.getElementById('file').onchange=function(){
+  const f=this.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.events)throw Error('缺 events 字段');load(d,f.name);}
+                 catch(err){alert('载入失败：'+err.message);}};
+  r.readAsText(f,'utf-8');
+};
+document.getElementById('prev').onclick=()=>{if(idx>0){idx--;render();}};
+document.getElementById('next').onclick=()=>{if(idx<EV.length-1){idx++;render();}};
+document.getElementById('play').onclick=function(){
+  if(timer){clearInterval(timer);timer=null;this.textContent='自动播放';}
+  else{timer=setInterval(()=>{if(idx<EV.length-1){idx++;render();}else{clearInterval(timer);timer=null;}},420);this.textContent='暂停';}
+};
+tl.oninput=()=>{idx=+tl.value;render();};
+load(SAMPLE,'内置样例（聪明 vs 安可尔）');
+</script>
+</body>
+</html>
