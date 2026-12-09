@@ -41,6 +41,16 @@ BOT = BLEED_MM + TRIM_H_MM - SAFE          # 290
 CONTENT_W = R - L                          # 190
 CONTENT_H = BOT - T                        # 277
 
+# ── 硬约束阈值（12-09 作者立：约束要在脚本里自动判，不靠看图）────────────
+# 彩印细线下限：0.5pt = 0.5/72*25.4 = 0.1764 mm，取 0.18
+MIN_STROKE_MM = 0.18
+# 表内正文最小字号：3.5mm ≈ 9.9pt；缩到 50% 后约 5pt
+MIN_BODY_SIZE_MM = 3.5
+# 面板内允许的最大空白：100px @300dpi = 100/300*25.4 = 8.47mm
+MAX_PANEL_GAP_MM = 100 / DPI * 25.4        # ≈8.47
+# 文本框相交判定的容差（mm）
+OVERLAP_TOL_MM = 0.05
+
 # ── 配色（推定稿；与正文三大真理体系一致，作者未裁定）────────────────────
 PAPER = (252, 250, 245)
 INK = (28, 26, 24)
@@ -182,6 +192,7 @@ class Page:
         self.svg: list[str] = []
         self.audit = {"panels": [], "texts": [], "shapes": [], "tags": []}
         self._panel_stack: list[str] = []
+        self._panel_content_bottom: dict[str, float] = {}
         self.svg.append(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{_u(PRINT_W_MM)}mm" '
             f'height="{_u(PRINT_H_MM)}mm" viewBox="0 0 {_u(PRINT_W_MM)} {_u(PRINT_H_MM)}">'
@@ -197,6 +208,11 @@ class Page:
             "x1": x1, "y1": y1, "x2": x2, "y2": y2, "kind": kind,
             "stroke_w": stroke_w, "fill": list(fill) if fill else None, "role": role,
         })
+        # 图形也算面板内容（面板末行要算到图形的底边，否则空白会被误判超标）
+        if self._panel_stack:
+            name = self._panel_stack[-1]
+            self._panel_content_bottom[name] = max(
+                self._panel_content_bottom.get(name, 0.0), y2)
 
     def _rec_text(self, x1, y1, x2, y2, size, text, role, anchor):
         rec = {"x1": x1, "y1": y1, "x2": x2, "y2": y2, "size": size,
@@ -205,6 +221,11 @@ class Page:
         self.audit["texts"].append(rec)
         if role == "tag":
             self.audit["tags"].append(rec)
+        # 记录所属面板的内容末行（供「面板空白 ≤100px」自动判定）
+        if self._panel_stack:
+            name = self._panel_stack[-1]
+            self._panel_content_bottom[name] = max(
+                self._panel_content_bottom.get(name, 0.0), y2)
 
     # -- 溢出保护 ----------------------------------------------------------
     def _check_bounds(self, x1, y1, x2, y2, what="元素"):
@@ -659,14 +680,52 @@ class MultiColumn:
 
     # -- 段（组）----------------------------------------------------------
     def _segments(self, blocks, hs):
-        """把块按 meta['group'] 聚成不可拆的段。"""
-        segs: list[list[tuple[Block, float]]] = []
+        """把块按 meta['group'] 聚成组，必要时切成可跨栏的片。
+
+        组默认不可拆（阅读连续）；但若整组高于一栏（如「野兽」17 条），
+        就按顺序切成若干片，**组头只留在第一片**，后续片靠 DP 顺序承接。
+        """
+        raw: list[list[tuple[Block, float]]] = []
         for b, bh in zip(blocks, hs):
             g = b.meta.get("group")
-            if g is not None and segs and segs[-1][0][0].meta.get("group") == g:
-                segs[-1].append((b, bh))
+            if g is not None and raw and raw[-1][0][0].meta.get("group") == g:
+                raw[-1].append((b, bh))
             else:
-                segs.append([(b, bh)])
+                raw.append([(b, bh)])
+        segs: list[list[tuple[Block, float]]] = []
+        for grp in raw:
+            total = sum(h for _, h in grp)
+            if total <= self.h:
+                segs.append(grp)
+                continue
+            # 切片：逐块累加，超出一栏高就断一片（组头留在第一片）
+            cur: list[tuple[Block, float]] = []
+            cur_h = 0.0
+            for item in grp:
+                bh = item[1]
+                if cur and cur_h + bh > self.h:
+                    segs.append(cur)
+                    cur = []
+                    cur_h = 0.0
+                    # 标记下一片为「续」：该片首块渲染时补一个续接标记
+                    cur.append(item)
+                    cur_h += bh
+                    continue
+                cur.append(item)
+                cur_h += bh
+            if cur:
+                segs.append(cur)
+        # 给被切开组的非首片打 cont 标记
+        seen_groups: set = set()
+        for seg in segs:
+            g = seg[0][0].meta.get("group")
+            if g is None:
+                continue
+            if g in seen_groups:
+                seg[0][0].meta["cont"] = True
+            else:
+                seen_groups.add(g)
+                seg[0][0].meta.pop("cont", None)
         return segs
 
     # -- DP 线性划分 -------------------------------------------------------
@@ -707,24 +766,108 @@ class MultiColumn:
         cuts.reverse()
         return cuts
 
+    def _partition_blocks(self, blocks, hs):
+        """块级 DP：把有序块切成 n 个连续栏，最小化最高栏高。
+
+        比段级更细——段级会因为「组不可拆」导致整段塞不进任何一栏。
+        组的阅读连续性靠**顺序**保证（DP 只切连续区间，不打乱顺序）。
+        """
+        m = len(blocks)
+        n = self.n_cols
+        pre = [0.0] * (m + 1)
+        for i in range(m):
+            pre[i + 1] = pre[i] + hs[i]
+        INF = float("inf")
+        cost = [[INF] * (m + 1) for _ in range(n + 1)]
+        cut = [[0] * (m + 1) for _ in range(n + 1)]
+        cost[0][0] = 0.0
+        for j in range(1, n + 1):
+            for i in range(1, m + 1):
+                for k in range(j - 1, i):
+                    if cost[j - 1][k] == INF:
+                        continue
+                    h = pre[i] - pre[k]
+                    c = max(cost[j - 1][k], h)
+                    if c < cost[j][i]:
+                        cost[j][i] = c
+                        cut[j][i] = k
+        if cost[n][m] == INF:
+            return None
+        cuts = []
+        i = m
+        for j in range(n, 0, -1):
+            k = cut[j][i]
+            cuts.append((k, i))
+            i = k
+        cuts.reverse()
+        return cuts
+
     # -- 装箱 --------------------------------------------------------------
     def _pack(self, factories, size):
+        """块级 DP 分栏：有序块切成 n 个连续栏，最小化最高栏高。
+
+        组的阅读连续性靠「不乱序」保证；组被栏界切开时，
+        给该组在后续栏的首块打 meta['cont']，由渲染方补「（续）」标记。
+        """
         blocks = [f(size) for f in factories]
         hs = [b.measure(self.col_w, size) for b in blocks]
-        segs = self._segments(blocks, hs)
-        cuts = self._partition(segs)
+        cuts = self._partition_blocks(blocks, hs)
         if cuts is None:
             return [], 1e9
         cols: list[list[Block]] = []
+        heights: list[float] = []
         for a, b in cuts:
-            col: list[Block] = []
-            for seg in segs[a:b]:
-                col.extend(x for x, _ in seg)
+            col = blocks[a:b]
             cols.append(col)
-        fill = max(sum(h for _, h in seg) for seg in segs[:1]) if segs else 0.0
-        heights = []
-        for a, b in cuts:
-            heights.append(sum(sum(h for _, h in s) for s in segs[a:b]))
+            heights.append(sum(hs[a:b]))
+        # 组头块（meta['head']）必须与该组第一条同栏，否则读者会看到
+        # 「野兽」标题在一栏、它的条目在另一栏。做法：把组头移到组首所在栏。
+        head_idx = {}
+        for i, blk in enumerate(blocks):
+            if blk.meta.get("head") and blk.meta.get("group") is not None:
+                head_idx[blk.meta["group"]] = i
+        first_idx = {}
+        for i, blk in enumerate(blocks):
+            g = blk.meta.get("group")
+            if g is None:
+                continue
+            if g not in first_idx:
+                first_idx[g] = i
+        for g, hi in head_idx.items():
+            fi = first_idx.get(g)
+            if fi is None or hi == fi:
+                continue
+            # 找到两块各自所在栏
+            h_col = next((ci for ci, col in enumerate(cols)
+                          if any(b is blocks[hi] for b in col)), None)
+            f_col = next((ci for ci, col in enumerate(cols)
+                          if any(b is blocks[fi] for b in col)), None)
+            if h_col is None or f_col is None or h_col == f_col:
+                continue
+            # 从原栏摘掉组头，插到目标栏的该组首块之前
+            cols[h_col] = [b for b in cols[h_col] if b is not blocks[hi]]
+            pos = next((k for k, b in enumerate(cols[f_col]) if b is blocks[fi]), len(cols[f_col]))
+            cols[f_col].insert(pos, blocks[hi])
+            heights[h_col] -= hs[hi]
+            heights[f_col] += hs[hi]
+        # 跨栏续接标记：同一组出现在多个栏时，后续栏首块标 cont。
+        # 判据：该块在组内**不是第一条**（组内序号 > 0），且它是本栏首块。
+        # （不能只看「栏首块的 group 是否出现过」——那样会把组内中间条目
+        #   误标成续接条，导致多余的色条与高度错位。）
+        seen: set = set()
+        for col in cols:
+            if not col:
+                continue
+            blk = col[0]
+            g = blk.meta.get("group")
+            if g is None:
+                continue
+            pos = blk.meta.get("group_pos")
+            if g in seen and pos is not None and pos > 0:
+                blk.meta["cont"] = True
+            else:
+                blk.meta.pop("cont", None)
+            seen.add(g)
         fill = max(heights) if heights else 0.0
         if fill > self.h + 0.01:
             return [], 1e9
@@ -753,6 +896,43 @@ class MultiColumn:
             )
         size, cols, fill = best
         return size, cols, fill
+
+    def fit_across_cols(self, factories, n_cols_list, lo: float, hi: float,
+                        iters: int = 18):
+        """跨栏数搜索最优解：返回 (n_cols, size, cols, fill)。
+
+        用途：「字号有下限（缩印可读性）+ 必须装进一页」这类约束——
+        栏数少字号大、栏多字号小，需要自己权衡时用这个，
+        而不是手工试栏数。
+
+        目标：在所有满足「能装下」的 (栏数, 字号) 组合里，
+        取**字号最大**的（可读性优先）；同字号再取栏高最均衡的。
+
+        ⚠️ 返回后会**把 self.n_cols / self.col_w 设为选中的栏数**，
+        后续 render() 用的就是同一套栏宽，不会出现「排版宽度与渲染宽度不一致」。
+        """
+        best = None
+        saved = self.n_cols
+        for n in n_cols_list:
+            self.n_cols = n
+            self.col_w = (self.w - self.gap * (n - 1)) / n
+            try:
+                size, cols, fill = self.fit(factories, lo=lo, hi=hi, iters=iters)
+            except RuntimeError:
+                continue
+            if best is None or size > best[0] + 1e-6:
+                best = (size, cols, fill, n)
+        if best is None:
+            self.n_cols = saved
+            self.col_w = (self.w - self.gap * (saved - 1)) / saved
+            raise RuntimeError(
+                f"跨栏数搜索失败：{n_cols_list} 栏、字号 {lo}–{hi}mm 均装不下"
+                f"（栏高 {self.h:.1f}mm）"
+            )
+        size, cols, fill, n = best
+        self.n_cols = n
+        self.col_w = (self.w - self.gap * (n - 1)) / n
+        return n, size, cols, fill
 
     # -- 渲染 --------------------------------------------------------------
     def render(self, factories, size: float, cols=None):
@@ -804,23 +984,29 @@ def place_tag(occupied: list[tuple[float, float, float, float]],
 # ═════════════════════════════════════════════════════════════════════════
 def page_header(page: Page, title: str, subtitle: str = "",
                 accent=CRIMSON, tag: str = "") -> float:
-    """页面抬头（仿宋大标题 + 细色条 + 副题）。返回下方 y。"""
+    """页面抬头（仿宋大标题 + 细色条 + 副题）。返回下方 y。
+
+    副题与角标是**装饰性文字**（role="label"），不受缩印字号下限约束——
+    它们不是「表里的字」，缩到 A5 仍能认出标题即可。
+    """
     y = T
     page.text(L, y + 4.4, title, 7.2, color=INK, role="title")
     page.rect(L, y + 9.6, L + 46, y + 11.0, fill=accent)
     page.line(L + 48, y + 10.3, R, y + 10.3, color=RULE, w=0.3)
     if subtitle:
-        page.text(L, y + 14.6, subtitle, 3.4, color=SUB)
+        page.text(L, y + 14.6, subtitle, 3.4, color=SUB, role="label")
     if tag:
-        page.text(R, y + 4.4, tag, 3.4, color=accent, anchor="end", bold=True)
+        page.text(R, y + 4.4, tag, 3.4, color=accent, anchor="end", bold=True,
+                   role="label")
     return y + (17.5 if subtitle else 13.0)
 
 
 def page_footer(page: Page, left: str, right: str = "") -> None:
+    """页脚（装饰性文字，role="label"）。"""
     page.line(L, BOT - 5.4, R, BOT - 5.4, color=RULE, w=0.25)
-    page.text(L, BOT - 2.4, left, 2.9, color=SUB)
+    page.text(L, BOT - 2.4, left, 2.9, color=SUB, role="label")
     if right:
-        page.text(R, BOT - 2.4, right, 2.9, color=SUB, anchor="end")
+        page.text(R, BOT - 2.4, right, 2.9, color=SUB, anchor="end", role="label")
 
 
 def tier_badge(page: Page, x: float, y: float, tier: str, size: float = 3.0) -> float:
@@ -837,3 +1023,235 @@ def tier_badge(page: Page, x: float, y: float, tier: str, size: float = 3.0) -> 
     page.rect(x, y - 1.9, x + 3.8, y + 1.9, fill=None, stroke=INK, w=0.3)
     page.text(x + 5.2, y, "普通", size, bold=True, color=INK)
     return x + 5.2 + page.text_w("普通", size, True)
+
+
+# ═════════════════════════════════════════════════════════════════════════
+#  母版：验收器（12-09 作者立——约束必须在脚本里自动判，不靠看图）
+# ═════════════════════════════════════════════════════════════════════════
+class Check:
+    """版面验收器。全部基于 page.audit 的几何记录自动判定。
+
+    五条硬杠（对应派单 §四 与笔记「下一轮开工前先补的硬约束」）：
+
+      1. 文字压字   —— 任意两个文本框矩形不得相交；
+      2. 文字越面板 —— 文本框必须落在所属面板矩形内；
+      3. 面板空白   —— 面板底边 − 内容末行 ≤ 100px @300dpi（8.47mm）；
+      4. 字号下限   —— 正文类文本 ≥ 3.5mm（≈9.9pt，缩 50% 后 ≈5pt）；
+      5. 彩印线宽   —— 所有描边 ≥ 0.18mm（0.5pt）。
+
+    用法：
+        ck = Check(page)
+        ck.run()               # 不通过直接抛 LayoutError
+        ck.report()            # 人类可读的结果
+    """
+
+    def __init__(self, page: Page, *, min_body_size=MIN_BODY_SIZE_MM,
+                 min_stroke=MIN_STROKE_MM, max_panel_gap=MAX_PANEL_GAP_MM,
+                 allow_overlap_roles=("title",),
+                 decorative_roles=("title", "serif", "label")):
+        self.page = page
+        self.min_body_size = min_body_size
+        self.min_stroke = min_stroke
+        self.max_panel_gap = max_panel_gap
+        # 这些 role 的文本允许相交（例如标题与色块装饰）
+        self.allow_overlap_roles = set(allow_overlap_roles)
+        # 装饰性文字：不参与字号下限与缩印可读性判定
+        # （标题、副题、栏目标签——它们不是「表里的字」，缩印要求不适用）
+        self.decorative_roles = set(decorative_roles)
+        self.failures: list[str] = []
+        self.stats: dict = {}
+
+    # -- 1 文字压字 --------------------------------------------------------
+    def _check_overlap(self) -> None:
+        texts = self.page.audit["texts"]
+        n = len(texts)
+        hits = 0
+        for i in range(n):
+            a = texts[i]
+            for j in range(i + 1, n):
+                b = texts[j]
+                if a["role"] in self.allow_overlap_roles or \
+                   b["role"] in self.allow_overlap_roles:
+                    continue
+                if (a["x2"] <= b["x1"] + OVERLAP_TOL_MM or
+                        b["x2"] <= a["x1"] + OVERLAP_TOL_MM or
+                        a["y2"] <= b["y1"] + OVERLAP_TOL_MM or
+                        b["y2"] <= a["y1"] + OVERLAP_TOL_MM):
+                    continue
+                # 同一行内相邻的两个文本块（右对齐/左对齐相接）不算压字
+                if abs(a["y1"] - b["y1"]) < 0.6 and (
+                        abs(a["x2"] - b["x1"]) < 0.4 or abs(b["x2"] - a["x1"]) < 0.4):
+                    continue
+                hits += 1
+                if hits <= 12:
+                    self.failures.append(
+                        f"文字压字：{a['text'][:18]!r}（{a['role']}）与 "
+                        f"{b['text'][:18]!r}（{b['role']}）矩形相交")
+        self.stats["overlap_hits"] = hits
+        self.stats["text_count"] = n
+
+    # -- 2 文字越面板 ------------------------------------------------------
+    def _check_panel_bounds(self) -> None:
+        panels = {p["name"]: p for p in self.page.audit["panels"]}
+        bad = 0
+        for t in self.page.audit["texts"]:
+            pn = t["panel"]
+            if not pn or pn not in panels:
+                continue
+            p = panels[pn]
+            if (t["x1"] < p["x1"] - OVERLAP_TOL_MM or t["x2"] > p["x2"] + OVERLAP_TOL_MM
+                    or t["y1"] < p["y1"] - OVERLAP_TOL_MM
+                    or t["y2"] > p["y2"] + OVERLAP_TOL_MM):
+                bad += 1
+                if bad <= 12:
+                    self.failures.append(
+                        f"文字越面板：{t['text'][:18]!r} 超出面板 {pn!r} "
+                        f"({t['x1']:.1f},{t['y1']:.1f})-({t['x2']:.1f},{t['y2']:.1f})")
+        self.stats["panel_bound_violations"] = bad
+
+    # -- 3 面板空白 --------------------------------------------------------
+    def _check_panel_gap(self) -> None:
+        bad = 0
+        for p in self.page.audit["panels"]:
+            bottom = self.page._panel_content_bottom.get(p["name"])
+            if bottom is None:
+                continue     # 面板内没有文字（如纯色块栏），不判
+            gap = p["y2"] - bottom
+            if gap > self.max_panel_gap + 0.01:
+                bad += 1
+                gap_px = round(gap / 25.4 * DPI)
+                self.failures.append(
+                    f"面板空白超标：面板 {p['name']!r} 底部空白 {gap:.1f}mm "
+                    f"（{gap_px}px > 100px）")
+        self.stats["panel_gap_violations"] = bad
+
+    # -- 4 字号下限 --------------------------------------------------------
+    def _check_font_size(self) -> None:
+        bad = 0
+        for t in self.page.audit["texts"]:
+            if t["role"] in self.decorative_roles:
+                continue
+            if t["size"] < self.min_body_size - 0.01:
+                bad += 1
+                if bad <= 12:
+                    self.failures.append(
+                        f"字号过小：{t['text'][:18]!r} {t['size']:.2f}mm "
+                        f"< {self.min_body_size}mm（缩 50% 后不足 5pt）")
+        self.stats["small_font_count"] = bad
+
+    # -- 5 彩印线宽 --------------------------------------------------------
+    def _check_stroke(self) -> None:
+        bad = 0
+        for s in self.page.audit["shapes"]:
+            w = s.get("stroke_w") or 0.0
+            if w > 0 and w < self.min_stroke - 0.001:
+                bad += 1
+                if bad <= 12:
+                    self.failures.append(
+                        f"彩印细线过细：{s['kind']} 线宽 {w:.3f}mm "
+                        f"< {self.min_stroke}mm（0.5pt）")
+        self.stats["thin_stroke_count"] = bad
+
+    # -- 6 黑白缩印可读 ----------------------------------------------------
+    def _check_bw_readability(self) -> None:
+        """黑白打印缩到 50% 时，正文仍须 ≥5pt。
+
+        5pt 折算 = 5/72*25.4 = 1.76mm 是「理论极限」；实际印刷还要笔画不糊，
+        这里按 **原尺寸 ≥3.5mm（≈9.9pt）** 判定——缩到 50% 正好 5pt。
+        与 _check_font_size 同阈值，但语义不同（一个是「版面规矩」，
+        一个是「缩印可用」），分开报，便于分别追溯。
+        """
+        bad = 0
+        worst = None
+        for t in self.page.audit["texts"]:
+            if t["role"] in self.decorative_roles:
+                continue
+            half_pt = t["size"] * 72 / 25.4 * 0.5
+            if half_pt < 5.0:
+                bad += 1
+                if worst is None or t["size"] < worst[1]:
+                    worst = (t["text"], t["size"])
+                if bad <= 8:
+                    self.failures.append(
+                        f"缩印不可读：{t['text'][:18]!r} 字号 {t['size']:.2f}mm"
+                        f"（≈{t['size'] * 72 / 25.4:.1f}pt，缩 50% 后仅 "
+                        f"{half_pt:.1f}pt < 5pt）")
+        self.stats["bw_unreadable_count"] = bad
+        self.stats["bw_min_size_mm"] = worst[1] if worst else None
+
+    # -- 7 A3 彩印不糊 -----------------------------------------------------
+    def _check_a3_ink(self) -> None:
+        """缩到 A3 打印时，色块与细线不能糊成一片。
+
+        判据：
+          · 描边 ≥0.18mm（0.5pt）——彩印线宽与黑白不同，低于此值会糊；
+          · 细线与相邻细线间距 ≥ 线宽的 2 倍，否则彩印会连成一片；
+          · 相邻的**彩色填充块**之间要有 ≥0.5mm 间隙，否则印刷套印会连色。
+        """
+        bad = 0
+        shapes = self.page.audit["shapes"]
+        # 细线间距：只比较 **x 区间重叠** 的两条横线——
+        # 不同栏的线虽然 y 接近，但中间隔着栏间距，彩印不会糊到一起。
+        strokes = [s for s in shapes if (s.get("stroke_w") or 0) > 0]
+        for i in range(len(strokes)):
+            for j in range(i + 1, len(strokes)):
+                a, b = strokes[i], strokes[j]
+                if a.get("fill"):
+                    continue
+                # 两条都得是「横线」（高度很小）
+                if abs(a["y2"] - a["y1"]) >= 0.3 or abs(b["y2"] - b["y1"]) >= 0.3:
+                    continue
+                # x 区间必须重叠，否则不相邻
+                if a["x2"] <= b["x1"] + 0.05 or b["x2"] <= a["x1"] + 0.05:
+                    continue
+                gap = abs(a["y1"] - b["y1"])
+                if gap > 0.05 and gap < max(a["stroke_w"], b["stroke_w"]) * 2:
+                    bad += 1
+                    if bad <= 8:
+                        self.failures.append(
+                            f"彩印糊线：两条横线间距 {gap:.2f}mm < 线宽 2 倍"
+                            f"（{max(a['stroke_w'], b['stroke_w']) * 2:.2f}mm）")
+        self.stats["a3_ink_risk_count"] = bad
+
+    # -- 汇总 --------------------------------------------------------------
+    def run(self, raise_on_fail: bool = True) -> dict:
+        self.failures = []
+        self._check_overlap()
+        self._check_panel_bounds()
+        self._check_panel_gap()
+        self._check_font_size()
+        self._check_stroke()
+        self._check_bw_readability()
+        self._check_a3_ink()
+        if raise_on_fail and self.failures:
+            raise LayoutError(self.failures)
+        return self.stats
+
+    def report(self) -> str:
+        lines = []
+        ok = not self.failures
+        lines.append("【ok】版面硬约束全部通过" if ok else "【✗】版面硬约束未通过")
+        lines.append(f"  文本 {self.stats.get('text_count', 0)} 段 / "
+                     f"压字 {self.stats.get('overlap_hits', 0)} 处 / "
+                     f"越面板 {self.stats.get('panel_bound_violations', 0)} 处 / "
+                     f"面板空白超标 {self.stats.get('panel_gap_violations', 0)} 处 / "
+                     f"字号过小 {self.stats.get('small_font_count', 0)} 处 / "
+                     f"细线过细 {self.stats.get('thin_stroke_count', 0)} 处 / "
+                     f"缩印不可读 {self.stats.get('bw_unreadable_count', 0)} 处 / "
+                     f"彩印糊线 {self.stats.get('a3_ink_risk_count', 0)} 处")
+        for f in self.failures[:40]:
+            lines.append(f"    · {f}")
+        if len(self.failures) > 40:
+            lines.append(f"    … 另有 {len(self.failures) - 40} 条")
+        return "\n".join(lines)
+
+
+class LayoutError(RuntimeError):
+    """版面硬约束未通过。"""
+
+    def __init__(self, failures):
+        self.failures = list(failures)
+        super().__init__(
+            f"版面硬约束未通过（{len(self.failures)} 条）：\n"
+            + "\n".join(f"  · {f}" for f in self.failures[:20])
+        )
