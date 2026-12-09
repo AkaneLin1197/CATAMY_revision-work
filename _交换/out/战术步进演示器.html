@@ -292,6 +292,15 @@ function render(){
     if(e.note) lines.push(`<div class="row">${esc(e.note)}</div>`);
   } else if(e.type==='turn_start'){
     lines.push(`<div class="lead">第 ${esc(e.t)} 回合开始</div>`);
+  } else if(e.type==='turn_end'){
+    lines.push(`<div class="lead">第 ${esc(e.t)} 回合结束</div>`);
+    // 本回合无任何自身行动(decision/move/roll)的单位 → 空过提示
+    const acted=new Set(EV.filter(x=>x.t===e.t&&['decision','move','roll'].includes(x.type)).map(x=>x.who));
+    const snap=EV.slice(0,idx).reverse().find(x=>x.type==='turn_snapshot'&&x.t===e.t);
+    if(snap){
+      const idle=(snap.units||[]).filter(u=>!acted.has(u.label)).map(u=>u.label);
+      if(idle.length) lines.push(`<div class="row" style="color:var(--warn)">本回合无自身行动：${idle.map(esc).join('、')}（先攻靠前被打倒/被跳过，或该单位无动作；引擎行为，非规则判定）</div>`);
+    }
   } else if(e.type==='turn_snapshot'){
     lines.push(`<div class="lead">第 ${esc(e.t)} 回合开局状态快照</div>`);
   } else {
