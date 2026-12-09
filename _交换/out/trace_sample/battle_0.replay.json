@@ -247,7 +247,12 @@
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军医疗兵"
+      "vs": "安可尔叛军医疗兵",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -256,6 +261,11 @@
       "who": "战斗工兵",
       "vs": "安可尔叛军医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 79,
       "bonus": 20,
       "total": 99,
@@ -307,7 +317,12 @@
       "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "猎骑兵"
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -316,6 +331,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 58,
       "bonus": 20,
       "total": 78,
@@ -337,6 +357,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 30,
       "bonus": 20,
       "total": 50,
@@ -358,6 +383,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 77,
       "bonus": 20,
       "total": 97,
@@ -409,7 +439,12 @@
       "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "猎骑兵"
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -418,6 +453,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 68,
       "bonus": 20,
       "total": 88,
@@ -439,6 +479,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 77,
       "bonus": 20,
       "total": 97,
@@ -473,6 +518,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 83,
       "bonus": 20,
       "total": 103,
@@ -524,7 +574,12 @@
       "who": "安可尔叛军射手",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "猎骑兵"
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -533,6 +588,11 @@
       "who": "安可尔叛军射手",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 84,
       "bonus": 30,
       "total": 114,
@@ -584,7 +644,12 @@
       "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "猎骑兵"
+      "vs": "猎骑兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -593,6 +658,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 80,
       "bonus": 20,
       "total": 100,
@@ -627,6 +697,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 34,
       "bonus": 20,
       "total": 54,
@@ -648,6 +723,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 74,
       "bonus": 20,
       "total": 94,
@@ -689,7 +769,12 @@
       "who": "医疗兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军射手"
+      "vs": "安可尔叛军射手",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -698,6 +783,11 @@
       "who": "医疗兵",
       "vs": "安可尔叛军射手",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 57,
       "bonus": 30,
       "total": 87,
@@ -883,7 +973,12 @@
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -892,6 +987,11 @@
       "who": "战斗工兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 67,
       "bonus": 30,
       "total": 97,
@@ -933,7 +1033,12 @@
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -942,6 +1047,11 @@
       "who": "掷弹兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 27,
       "bonus": 30,
       "total": 57,
@@ -970,7 +1080,12 @@
       "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "医疗兵"
+      "vs": "医疗兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -979,6 +1094,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 17,
       "bonus": 20,
       "total": 37,
@@ -1000,6 +1120,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 92,
       "bonus": 20,
       "total": 112,
@@ -1034,6 +1159,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 43,
       "bonus": 20,
       "total": 63,
@@ -1062,7 +1192,12 @@
       "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "医疗兵"
+      "vs": "医疗兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1071,6 +1206,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 12,
       "bonus": 20,
       "total": 32,
@@ -1092,6 +1232,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 89,
       "bonus": 20,
       "total": 109,
@@ -1126,6 +1271,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 9,
       "bonus": 20,
       "total": 29,
@@ -1154,7 +1304,12 @@
       "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "医疗兵"
+      "vs": "医疗兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1163,6 +1318,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 58,
       "bonus": 20,
       "total": 78,
@@ -1184,6 +1344,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 100,
       "bonus": 20,
       "total": 100,
@@ -1218,6 +1383,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "医疗兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 41,
       "bonus": 20,
       "total": 61,
@@ -1373,7 +1543,12 @@
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1382,6 +1557,11 @@
       "who": "战斗工兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 23,
       "bonus": 30,
       "total": 53,
@@ -1410,7 +1590,12 @@
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1419,6 +1604,11 @@
       "who": "掷弹兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 4,
       "bonus": 30,
       "total": 34,
@@ -1447,7 +1637,12 @@
       "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵"
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1456,6 +1651,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 23,
       "bonus": 20,
       "total": 43,
@@ -1477,6 +1677,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 44,
       "bonus": 20,
       "total": 64,
@@ -1498,6 +1703,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 28,
       "bonus": 20,
       "total": 48,
@@ -1526,7 +1736,12 @@
       "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵"
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1535,6 +1750,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 94,
       "bonus": 20,
       "total": 114,
@@ -1569,6 +1789,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 20,
       "bonus": 20,
       "total": 40,
@@ -1590,6 +1815,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 25,
       "bonus": 20,
       "total": 45,
@@ -1618,7 +1848,12 @@
       "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵"
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1627,6 +1862,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 12,
       "bonus": 20,
       "total": 32,
@@ -1648,6 +1888,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 22,
       "bonus": 20,
       "total": 42,
@@ -1669,6 +1914,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 4,
       "bonus": 20,
       "total": 24,
@@ -1817,7 +2067,12 @@
       "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵"
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1826,6 +2081,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 42,
       "bonus": 20,
       "total": 62,
@@ -1847,6 +2107,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 53,
       "bonus": 20,
       "total": 73,
@@ -1868,6 +2133,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 42,
       "bonus": 20,
       "total": 62,
@@ -1896,7 +2166,12 @@
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1905,6 +2180,11 @@
       "who": "掷弹兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 39,
       "bonus": 30,
       "total": 69,
@@ -1946,7 +2226,12 @@
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -1955,6 +2240,11 @@
       "who": "战斗工兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 63,
       "bonus": 30,
       "total": 93,
@@ -1996,7 +2286,12 @@
       "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵"
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -2005,6 +2300,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 19,
       "bonus": 20,
       "total": 39,
@@ -2026,6 +2326,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 49,
       "bonus": 20,
       "total": 69,
@@ -2047,6 +2352,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 36,
       "bonus": 20,
       "total": 56,
@@ -2075,7 +2385,12 @@
       "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵"
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -2084,6 +2399,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 96,
       "bonus": 20,
       "total": 116,
@@ -2118,6 +2438,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 94,
       "bonus": 20,
       "total": 114,
@@ -2152,6 +2477,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 8,
       "bonus": 20,
       "total": 28,
@@ -2307,7 +2637,12 @@
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -2316,6 +2651,11 @@
       "who": "战斗工兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 10,
       "bonus": 30,
       "total": 40,
@@ -2344,7 +2684,12 @@
       "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "战斗工兵"
+      "vs": "战斗工兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -2353,6 +2698,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 93,
       "bonus": 20,
       "total": 113,
@@ -2387,6 +2737,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 22,
       "bonus": 20,
       "total": 42,
@@ -2408,6 +2763,11 @@
       "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 97,
       "bonus": 20,
       "total": 117,
@@ -2449,7 +2809,12 @@
       "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "掷弹兵"
+      "vs": "掷弹兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -2458,6 +2823,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "掷弹兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 53,
       "bonus": 20,
       "total": 73,
@@ -2479,6 +2849,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "掷弹兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 35,
       "bonus": 20,
       "total": 55,
@@ -2500,6 +2875,11 @@
       "who": "安可尔叛军突击兵 #2",
       "vs": "掷弹兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 17,
       "bonus": 20,
       "total": 37,
@@ -2528,7 +2908,12 @@
       "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "掷弹兵"
+      "vs": "掷弹兵",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -2537,6 +2922,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 54,
       "bonus": 20,
       "total": 74,
@@ -2558,6 +2948,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 74,
       "bonus": 20,
       "total": 94,
@@ -2592,6 +2987,11 @@
       "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
+      "reach": {
+        "n": 6,
+        "min": 0,
+        "extend": true
+      },
       "dice": 95,
       "bonus": 20,
       "total": 115,
@@ -2633,7 +3033,12 @@
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵 #1"
+      "vs": "安可尔叛军突击兵 #1",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      }
     },
     {
       "type": "roll",
@@ -2642,6 +3047,11 @@
       "who": "掷弹兵",
       "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
+      "reach": {
+        "n": 8,
+        "min": 0,
+        "extend": true
+      },
       "dice": 29,
       "bonus": 30,
       "total": 59,
