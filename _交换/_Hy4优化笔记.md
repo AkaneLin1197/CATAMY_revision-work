@@ -56,3 +56,59 @@
 - [x] 开场必读五份是否仍然只含「当前状态 + 口径」，没重新堆回历史？（C 段核查：§1 只留 1.11 一轮，维护流水已入档案）
 
 > 四条 checklist 已于 2026-12-07 全部核完勾选；下次维护从空白 checklist 重新开始，逐条重核。
+
+---
+
+## 2026-12-10 模拟器侧产物 / 工具 / 断点（本轮收工自记）
+
+> 这是 Hy4 本轮（12-08～12-10）在 `rev_tmp/wsim/` 做的模拟器工作的**自用索引**，供压缩后接手。
+> 与现行资料冲突时以 `AGENTS.md`、`修订版/工单/` 活文件为准。所有报告已登记在 `_交换/out/`，wsim 代码/CSV 不入 git（`.gitignore` 第 1 行 `rev_tmp/`）。
+
+### A. 产物清单（已入库部分）
+
+| 类别 | 路径 | 内容 |
+|---|---|---|
+| 架构报告 | `_交换/out/20261209_hy4_M1-M3.md` | 快照/拆 battle/事件化 trace 落地 |
+| 留痕样例 | `_交换/out/trace_sample/`（md+jsonl+replay+README） | one_d 聪明 vs 安可尔，164 事件，含编号/先攻/快照表/reach |
+| HTML 回放 | `_交换/out/replay_demo/battle_0.html` + README | 单文件、双击即开、逐格射程高亮 |
+| 场景判据 | `_交换/out/20261209_hy4_场景距离与判据重标.md` | hex 六图布阵复核 + 判据 C+A |
+| 数据/回放报告 | `_交换/out/20261209_hy4_M4数据脱离硬编码.md`、`M5_HTML回放器.md`、`M4-M6_回归与一致性.md` | M4–M6 各步 |
+| 战斗示例 | `_交换/out/battle_samples/`（四族裔各一场） | isa/ankoer/xile/duole，md+replay+jsonl+html+index |
+| 小规模遭遇 | `_交换/out/small_encounters/`（三场） | 征召兵×5/混编/弓手×3，第二版已修两 bug |
+| 实验矩阵 | `_交换/out/20261210_hy4_实验矩阵设计.md`、`20261210_hy4_实验矩阵与结果.md` | 五组设计 + 六结论，CSV 在 wsim/results |
+| 新模块 | `_交换/out/20261210_hy4_擒抱与疲劳模块.md` | 显式参数默认关闭，疲劳层2 −12pp、擒抱锁死近战 |
+| 数据镜像 | `修订版/数据/敌人.csv` | 26 行含征召兵/征召弓手，drift.py 检测正文漂移 0 报警 |
+
+**本轮提交串**（当前 HEAD 附近）：`4939f93` M1-M3 → `6684714` 留痕 → `7cc7a9f` 留痕二版 → `f7a9706` M4 → `29642da` M5 → `8be4193` M6 → `8e99a03` reach → `8cbdd3d` 四场示例 → `475cabf` 小规模遭遇 → `4cd7703` 两 bug 修复 → `c664300` 矩阵设计 → `cec0b67` 矩阵结果 → `9e3cb1a` 擒抱疲劳。
+
+### B. 工具清单（`rev_tmp/wsim/`，不入库）
+
+- **引擎核心**：`core.py`（R1–R10 纯判定）、`engine/battle.py`（流程编排+emit；含人海/溃散/疲劳/擒抱/结局按最后去向）、`units.py`（Unit 含 fatigue/grappled/grapple_acc/label）、`status.py`、`skills.py`、`dice.py`、`grid.py`、`ai.py`。
+- **数据**：`data/enemies.py`（结构化敌人+征召档+brawl）、`data/drift.py`（正文↔CSV 漂移检测，0 报警）、`data/build_enemy_csv.py`、`enemy_data.py`（薄重导出）、`weapons_data.py`、`variants.py`（GEAR_SETS 未被实验污染）。
+- **CLI/观察**：`run.py`（`--trace`）、`obs/events.py`（EventBus/NullBus）、`obs/trace.py`（三视图）、`obs/render_html.py` + `replay_template.html`（单文件回放器）。
+- **可复用验证脚本**（不要删）：
+  - `exp_migrate_regress.py`：八格 ×500×同种子3次，对照 `baseline.BASE`，**任何引擎改动后必跑**。
+  - `exp_m3_trace.py` / `exp_m6_consistency.py`：事件化与三视图一致性校验。
+  - `matrix_runner.py`（g1b/g2/g4）、`matrix_g3.py`、`matrix_g6_new.py`：实验矩阵生成 CSV。
+  - `export_trace_sample.py`、`export_battle_samples.py`、`export_small_encounters.py`：样例导出。
+- **回退点**：`rev_tmp/wsim_snapshot_M0/M1/M2/M3/`（四级，逐级可退）。
+- **数据 CSV**：`results/matrix_g{1b,2,3,4,6}.csv`（矩阵实验原始数，不入库）。
+
+### C. 断点（压缩后接手必读）
+
+**已冻结/不再动**：
+- M1–M6 架构迁移、射程/A5/压制/溃散/人海/结局/疲劳/擒抱的实现均已收口；八格基线默认参数下逐项零偏差。
+- 四族 v2 基准（`baseline.BASE`）：聪明 伊萨19.4/安可尔72.0/西勒88.6/铎勒61.8；笨 0.0/0.2/36.2/9.2。**只作同口径相对读数，不是绝对强度**。
+- 伊萨甲方案生命31已接受，不再调。
+
+**未决/待作者裁定（不要擅自改数值）**：
+- 擒抱开启后近战敌人被锁死（伊萨19.4→100%）：机制真实但**过强**，是否降擒拿胜率/限次数待作者定。
+- 疲劳层3对近战族裔 +80pp（敌疲劳19.4→100）：近战族裔对疲劳更敏感，是否收敛待定。
+- 疲劳累积规则（战斗+1/通宵）属战役层，本模块只做初始注入，连战序列未做。
+- hex 六图里只有 symmetric_test 四档布阵全可用；其余图掩体格不足会抛错，补图属数据工作、另授权。
+- 矩阵实验发现"载具不支持"（无 vehicle 层），若要做载具战需结构性新增。
+
+**下一轮起点**：
+- 若继续模拟器：先跑 `exp_migrate_regress.py` 确认基线，再按派活方新任务书动；任何引擎改动后必跑回归 + 更新 `baseline.BASE` 注释。
+- 若谈平衡：以 `20261210_hy4_实验矩阵与结果.md` 六结论为唯一依据（士气/人数/布阵三旋钮；A5/压制 one_d 无差别；掩体/射程/伤害封顶；民兵→正规断崖85pp；四族极差69pp）。
+- `text/` 归 lead，从不由 Hy4 改；`_tools/` 及 `_交换/给协作者/` 是 GEMINI 的，不碰。
