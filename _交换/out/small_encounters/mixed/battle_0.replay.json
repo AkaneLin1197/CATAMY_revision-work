@@ -203,7 +203,7 @@
       "from": 0,
       "to": 1,
       "step": 1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
@@ -274,7 +274,7 @@
       "from": 11,
       "to": 5,
       "step": 6,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "move",
@@ -284,7 +284,7 @@
       "from": 11,
       "to": 5,
       "step": 6,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "move",
@@ -294,7 +294,7 @@
       "from": 11,
       "to": 9,
       "step": 2,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
@@ -661,7 +661,7 @@
       "from": 5,
       "to": 2,
       "step": 3,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
@@ -685,7 +685,8 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
@@ -710,7 +711,7 @@
       "from": 1,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",

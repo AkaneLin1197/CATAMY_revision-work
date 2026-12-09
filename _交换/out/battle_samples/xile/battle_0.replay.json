@@ -247,7 +247,7 @@
       "from": 11,
       "to": 10,
       "step": 1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
@@ -318,7 +318,7 @@
       "from": 0,
       "to": 1,
       "step": 1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
@@ -389,7 +389,7 @@
       "from": 11,
       "to": 10,
       "step": 1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
@@ -453,18 +453,92 @@
       "kind": "suppressed"
     },
     {
-      "type": "move",
+      "type": "decision",
       "seq": 20,
+      "t": 1,
+      "who": "掷弹兵",
+      "action": "grenade",
+      "reason": "手雷命中 5 目标",
+      "vs": "西勒游击射手"
+    },
+    {
+      "type": "damage",
+      "seq": 21,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "西勒游击队员 #1",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "damage",
+      "seq": 22,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "西勒游击队员 #2",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "damage",
+      "seq": 23,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "西勒游击队员 #3",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "damage",
+      "seq": 24,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "西勒游击射手",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "damage",
+      "seq": 25,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "西勒游击指挥官",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "move",
+      "seq": 26,
       "t": 1,
       "who": "西勒游击队员 #3",
       "from": 11,
       "to": 10,
       "step": 1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 21,
+      "seq": 27,
       "t": 1,
       "who": "西勒游击队员 #3",
       "action": "ranged",
@@ -478,7 +552,7 @@
     },
     {
       "type": "roll",
-      "seq": 22,
+      "seq": 28,
       "t": 1,
       "who": "西勒游击队员 #3",
       "vs": "猎骑兵",
@@ -505,7 +579,7 @@
     },
     {
       "type": "damage",
-      "seq": 23,
+      "seq": 29,
       "t": 1,
       "who": "西勒游击队员 #3",
       "vs": "猎骑兵",
@@ -518,24 +592,24 @@
     },
     {
       "type": "status",
-      "seq": 24,
+      "seq": 30,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 25,
+      "seq": 31,
       "t": 1,
       "who": "西勒游击指挥官",
       "from": 11,
       "to": 8,
       "step": 3,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 26,
+      "seq": 32,
       "t": 1,
       "who": "西勒游击指挥官",
       "action": "ranged",
@@ -549,7 +623,7 @@
     },
     {
       "type": "roll",
-      "seq": 27,
+      "seq": 33,
       "t": 1,
       "who": "西勒游击指挥官",
       "vs": "猎骑兵",
@@ -576,7 +650,7 @@
     },
     {
       "type": "damage",
-      "seq": 28,
+      "seq": 34,
       "t": 1,
       "who": "西勒游击指挥官",
       "vs": "猎骑兵",
@@ -589,14 +663,14 @@
     },
     {
       "type": "status",
-      "seq": 29,
+      "seq": 35,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 30,
+      "seq": 36,
       "t": 1,
       "who": "医疗兵",
       "action": "ranged",
@@ -610,7 +684,7 @@
     },
     {
       "type": "roll",
-      "seq": 31,
+      "seq": 37,
       "t": 1,
       "who": "医疗兵",
       "vs": "西勒游击队员 #1",
@@ -637,7 +711,7 @@
     },
     {
       "type": "damage",
-      "seq": 32,
+      "seq": 38,
       "t": 1,
       "who": "医疗兵",
       "vs": "西勒游击队员 #1",
@@ -650,14 +724,14 @@
     },
     {
       "type": "status",
-      "seq": 33,
+      "seq": 39,
       "t": 1,
       "who": "西勒游击队员 #1",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 34,
+      "seq": 40,
       "t": 1,
       "who": "猎骑兵",
       "down": 1,
@@ -666,7 +740,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 35,
+      "seq": 41,
       "t": 1,
       "who": "西勒游击队员 #1",
       "down": 3,
@@ -675,7 +749,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 36,
+      "seq": 42,
       "t": 1,
       "who": "西勒游击射手",
       "down": 3,
@@ -684,17 +758,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 37,
+      "seq": 43,
       "t": 1
     },
     {
       "type": "turn_start",
-      "seq": 38,
+      "seq": 44,
       "t": 2
     },
     {
       "type": "turn_snapshot",
-      "seq": 39,
+      "seq": 45,
       "t": 2,
       "units": [
         {
@@ -797,7 +871,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 40,
+      "seq": 46,
       "t": 2,
       "order": [
         "医疗兵",
@@ -810,7 +884,25 @@
     },
     {
       "type": "decision",
-      "seq": 41,
+      "seq": 47,
+      "t": 2,
+      "who": "医疗兵",
+      "action": "revive",
+      "reason": "队友急救成功",
+      "vs": "猎骑兵"
+    },
+    {
+      "type": "unit_down",
+      "seq": 48,
+      "t": 2,
+      "who": "猎骑兵",
+      "down": 2,
+      "down_t": 0,
+      "note": "急救成功→昏迷"
+    },
+    {
+      "type": "decision",
+      "seq": 49,
       "t": 2,
       "who": "战斗工兵",
       "action": "ranged",
@@ -824,7 +916,7 @@
     },
     {
       "type": "roll",
-      "seq": 42,
+      "seq": 50,
       "t": 2,
       "who": "战斗工兵",
       "vs": "西勒游击队员 #2",
@@ -851,7 +943,7 @@
     },
     {
       "type": "damage",
-      "seq": 43,
+      "seq": 51,
       "t": 2,
       "who": "战斗工兵",
       "vs": "西勒游击队员 #2",
@@ -864,14 +956,14 @@
     },
     {
       "type": "status",
-      "seq": 44,
+      "seq": 52,
       "t": 2,
       "who": "西勒游击队员 #2",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 45,
+      "seq": 53,
       "t": 2,
       "who": "西勒游击队员 #3",
       "action": "ranged",
@@ -885,7 +977,7 @@
     },
     {
       "type": "roll",
-      "seq": 46,
+      "seq": 54,
       "t": 2,
       "who": "西勒游击队员 #3",
       "vs": "医疗兵",
@@ -912,7 +1004,7 @@
     },
     {
       "type": "damage",
-      "seq": 47,
+      "seq": 55,
       "t": 2,
       "who": "西勒游击队员 #3",
       "vs": "医疗兵",
@@ -925,14 +1017,14 @@
     },
     {
       "type": "status",
-      "seq": 48,
+      "seq": 56,
       "t": 2,
       "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 49,
+      "seq": 57,
       "t": 2,
       "who": "掷弹兵",
       "action": "ranged",
@@ -946,7 +1038,7 @@
     },
     {
       "type": "roll",
-      "seq": 50,
+      "seq": 58,
       "t": 2,
       "who": "掷弹兵",
       "vs": "西勒游击队员 #3",
@@ -973,7 +1065,7 @@
     },
     {
       "type": "damage",
-      "seq": 51,
+      "seq": 59,
       "t": 2,
       "who": "掷弹兵",
       "vs": "西勒游击队员 #3",
@@ -986,14 +1078,14 @@
     },
     {
       "type": "status",
-      "seq": 52,
+      "seq": 60,
       "t": 2,
       "who": "西勒游击队员 #3",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 53,
+      "seq": 61,
       "t": 2,
       "who": "西勒游击指挥官",
       "action": "ranged",
@@ -1007,7 +1099,7 @@
     },
     {
       "type": "roll",
-      "seq": 54,
+      "seq": 62,
       "t": 2,
       "who": "西勒游击指挥官",
       "vs": "医疗兵",
@@ -1034,14 +1126,14 @@
     },
     {
       "type": "status",
-      "seq": 55,
+      "seq": 63,
       "t": 2,
       "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 56,
+      "seq": 64,
       "t": 2,
       "who": "西勒游击队员 #2",
       "down": 3,
@@ -1050,7 +1142,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 57,
+      "seq": 65,
       "t": 2,
       "who": "西勒游击队员 #3",
       "down": 3,
@@ -1059,17 +1151,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 58,
+      "seq": 66,
       "t": 2
     },
     {
       "type": "turn_start",
-      "seq": 59,
+      "seq": 67,
       "t": 3
     },
     {
       "type": "turn_snapshot",
-      "seq": 60,
+      "seq": 68,
       "t": 3,
       "units": [
         {
@@ -1178,7 +1270,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 61,
+      "seq": 69,
       "t": 3,
       "order": [
         "西勒游击指挥官",
@@ -1189,7 +1281,7 @@
     },
     {
       "type": "decision",
-      "seq": 62,
+      "seq": 70,
       "t": 3,
       "who": "西勒游击指挥官",
       "action": "ranged",
@@ -1203,7 +1295,7 @@
     },
     {
       "type": "roll",
-      "seq": 63,
+      "seq": 71,
       "t": 3,
       "who": "西勒游击指挥官",
       "vs": "医疗兵",
@@ -1230,14 +1322,14 @@
     },
     {
       "type": "status",
-      "seq": 64,
+      "seq": 72,
       "t": 3,
       "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 65,
+      "seq": 73,
       "t": 3,
       "who": "战斗工兵",
       "action": "ranged",
@@ -1251,7 +1343,7 @@
     },
     {
       "type": "roll",
-      "seq": 66,
+      "seq": 74,
       "t": 3,
       "who": "战斗工兵",
       "vs": "西勒游击指挥官",
@@ -1278,7 +1370,7 @@
     },
     {
       "type": "damage",
-      "seq": 67,
+      "seq": 75,
       "t": 3,
       "who": "战斗工兵",
       "vs": "西勒游击指挥官",
@@ -1291,14 +1383,23 @@
     },
     {
       "type": "status",
-      "seq": 68,
+      "seq": 76,
       "t": 3,
       "who": "西勒游击指挥官",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 69,
+      "seq": 77,
+      "t": 3,
+      "who": "医疗兵",
+      "action": "revive_comatose",
+      "reason": "昏迷治疗成功",
+      "vs": "猎骑兵"
+    },
+    {
+      "type": "decision",
+      "seq": 78,
       "t": 3,
       "who": "掷弹兵",
       "action": "ranged",
@@ -1312,7 +1413,7 @@
     },
     {
       "type": "roll",
-      "seq": 70,
+      "seq": 79,
       "t": 3,
       "who": "掷弹兵",
       "vs": "西勒游击指挥官",
@@ -1339,24 +1440,24 @@
     },
     {
       "type": "status",
-      "seq": 71,
+      "seq": 80,
       "t": 3,
       "who": "西勒游击指挥官",
       "kind": "suppressed"
     },
     {
       "type": "turn_end",
-      "seq": 72,
+      "seq": 81,
       "t": 3
     },
     {
       "type": "turn_start",
-      "seq": 73,
+      "seq": 82,
       "t": 4
     },
     {
       "type": "turn_snapshot",
-      "seq": 74,
+      "seq": 83,
       "t": 4,
       "units": [
         {
@@ -1467,7 +1568,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 75,
+      "seq": 84,
       "t": 4,
       "order": [
         "医疗兵",
@@ -1479,7 +1580,7 @@
     },
     {
       "type": "decision",
-      "seq": 76,
+      "seq": 85,
       "t": 4,
       "who": "医疗兵",
       "action": "ranged",
@@ -1493,7 +1594,7 @@
     },
     {
       "type": "roll",
-      "seq": 77,
+      "seq": 86,
       "t": 4,
       "who": "医疗兵",
       "vs": "西勒游击指挥官",
@@ -1520,7 +1621,7 @@
     },
     {
       "type": "damage",
-      "seq": 78,
+      "seq": 87,
       "t": 4,
       "who": "医疗兵",
       "vs": "西勒游击指挥官",
@@ -1533,14 +1634,14 @@
     },
     {
       "type": "status",
-      "seq": 79,
+      "seq": 88,
       "t": 4,
       "who": "西勒游击指挥官",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 80,
+      "seq": 89,
       "t": 4,
       "who": "西勒游击指挥官",
       "down": 3,
@@ -1549,17 +1650,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 81,
+      "seq": 90,
       "t": 4
     },
     {
       "type": "turn_start",
-      "seq": 82,
+      "seq": 91,
       "t": 5
     },
     {
       "type": "turn_snapshot",
-      "seq": 83,
+      "seq": 92,
       "t": 5,
       "units": [
         {
@@ -1668,7 +1769,7 @@
     },
     {
       "type": "battle_end",
-      "seq": 84,
+      "seq": 93,
       "outcome": "全歼",
       "rounds": 5,
       "win": 1

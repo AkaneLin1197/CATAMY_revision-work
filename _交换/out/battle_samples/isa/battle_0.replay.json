@@ -247,7 +247,7 @@
       "from": 0,
       "to": 1,
       "step": 1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
@@ -318,31 +318,92 @@
       "from": 11,
       "to": 4,
       "step": 7,
-      "left_cover": true
+      "left_cover": false
+    },
+    {
+      "type": "decision",
+      "seq": 11,
+      "t": 1,
+      "who": "掷弹兵",
+      "action": "grenade",
+      "reason": "手雷命中 4 目标",
+      "vs": "伊萨红巫师"
+    },
+    {
+      "type": "damage",
+      "seq": 12,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #1",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "damage",
+      "seq": 13,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "伊萨武士 #3",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "damage",
+      "seq": 14,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "伊萨步弓手",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
+    },
+    {
+      "type": "damage",
+      "seq": 15,
+      "t": 1,
+      "who": "掷弹兵",
+      "vs": "伊萨红巫师",
+      "kind": "grenade",
+      "raw": 12,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 12
     },
     {
       "type": "move",
-      "seq": 11,
+      "seq": 16,
       "t": 1,
       "who": "伊萨武士 #1",
       "from": 11,
       "to": 4,
       "step": 7,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "move",
-      "seq": 12,
+      "seq": 17,
       "t": 1,
       "who": "伊萨步弓手",
       "from": 11,
       "to": 6,
       "step": 5,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 13,
+      "seq": 18,
       "t": 1,
       "who": "伊萨步弓手",
       "action": "ranged",
@@ -356,7 +417,7 @@
     },
     {
       "type": "roll",
-      "seq": 14,
+      "seq": 19,
       "t": 1,
       "who": "伊萨步弓手",
       "vs": "猎骑兵",
@@ -383,14 +444,14 @@
     },
     {
       "type": "status",
-      "seq": 15,
+      "seq": 20,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 16,
+      "seq": 21,
       "t": 1,
       "who": "猎骑兵",
       "action": "ranged",
@@ -404,7 +465,7 @@
     },
     {
       "type": "roll",
-      "seq": 17,
+      "seq": 22,
       "t": 1,
       "who": "猎骑兵",
       "vs": "伊萨红巫师",
@@ -431,7 +492,7 @@
     },
     {
       "type": "damage",
-      "seq": 18,
+      "seq": 23,
       "t": 1,
       "who": "猎骑兵",
       "vs": "伊萨红巫师",
@@ -444,24 +505,24 @@
     },
     {
       "type": "status",
-      "seq": 19,
+      "seq": 24,
       "t": 1,
       "who": "伊萨红巫师",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 20,
+      "seq": 25,
       "t": 1,
       "who": "伊萨武士 #3",
       "from": 11,
       "to": 4,
       "step": 7,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 21,
+      "seq": 26,
       "t": 1,
       "who": "医疗兵",
       "action": "ranged",
@@ -475,7 +536,7 @@
     },
     {
       "type": "roll",
-      "seq": 22,
+      "seq": 27,
       "t": 1,
       "who": "医疗兵",
       "vs": "伊萨步弓手",
@@ -502,7 +563,7 @@
     },
     {
       "type": "damage",
-      "seq": 23,
+      "seq": 28,
       "t": 1,
       "who": "医疗兵",
       "vs": "伊萨步弓手",
@@ -515,14 +576,14 @@
     },
     {
       "type": "status",
-      "seq": 24,
+      "seq": 29,
       "t": 1,
       "who": "伊萨步弓手",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 25,
+      "seq": 30,
       "t": 1,
       "who": "伊萨红巫师",
       "down": 3,
@@ -531,17 +592,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 26,
+      "seq": 31,
       "t": 1
     },
     {
       "type": "turn_start",
-      "seq": 27,
+      "seq": 32,
       "t": 2
     },
     {
       "type": "turn_snapshot",
-      "seq": 28,
+      "seq": 33,
       "t": 2,
       "units": [
         {
@@ -642,7 +703,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 29,
+      "seq": 34,
       "t": 2,
       "order": [
         "医疗兵",
@@ -657,7 +718,7 @@
     },
     {
       "type": "decision",
-      "seq": 30,
+      "seq": 35,
       "t": 2,
       "who": "医疗兵",
       "action": "ranged",
@@ -671,7 +732,7 @@
     },
     {
       "type": "roll",
-      "seq": 31,
+      "seq": 36,
       "t": 2,
       "who": "医疗兵",
       "vs": "伊萨步弓手",
@@ -698,7 +759,7 @@
     },
     {
       "type": "damage",
-      "seq": 32,
+      "seq": 37,
       "t": 2,
       "who": "医疗兵",
       "vs": "伊萨步弓手",
@@ -711,14 +772,14 @@
     },
     {
       "type": "status",
-      "seq": 33,
+      "seq": 38,
       "t": 2,
       "who": "伊萨步弓手",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 34,
+      "seq": 39,
       "t": 2,
       "who": "猎骑兵",
       "action": "ranged",
@@ -732,7 +793,7 @@
     },
     {
       "type": "roll",
-      "seq": 35,
+      "seq": 40,
       "t": 2,
       "who": "猎骑兵",
       "vs": "伊萨步弓手",
@@ -759,7 +820,7 @@
     },
     {
       "type": "damage",
-      "seq": 36,
+      "seq": 41,
       "t": 2,
       "who": "猎骑兵",
       "vs": "伊萨步弓手",
@@ -772,14 +833,14 @@
     },
     {
       "type": "status",
-      "seq": 37,
+      "seq": 42,
       "t": 2,
       "who": "伊萨步弓手",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 38,
+      "seq": 43,
       "t": 2,
       "who": "战斗工兵",
       "action": "ranged",
@@ -793,7 +854,7 @@
     },
     {
       "type": "roll",
-      "seq": 39,
+      "seq": 44,
       "t": 2,
       "who": "战斗工兵",
       "vs": "伊萨武士 #1",
@@ -820,7 +881,7 @@
     },
     {
       "type": "damage",
-      "seq": 40,
+      "seq": 45,
       "t": 2,
       "who": "战斗工兵",
       "vs": "伊萨武士 #1",
@@ -833,14 +894,14 @@
     },
     {
       "type": "status",
-      "seq": 41,
+      "seq": 46,
       "t": 2,
       "who": "伊萨武士 #1",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 42,
+      "seq": 47,
       "t": 2,
       "who": "掷弹兵",
       "action": "ranged",
@@ -854,7 +915,7 @@
     },
     {
       "type": "roll",
-      "seq": 43,
+      "seq": 48,
       "t": 2,
       "who": "掷弹兵",
       "vs": "伊萨武士 #1",
@@ -881,7 +942,7 @@
     },
     {
       "type": "damage",
-      "seq": 44,
+      "seq": 49,
       "t": 2,
       "who": "掷弹兵",
       "vs": "伊萨武士 #1",
@@ -894,24 +955,24 @@
     },
     {
       "type": "status",
-      "seq": 45,
+      "seq": 50,
       "t": 2,
       "who": "伊萨武士 #1",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 46,
+      "seq": 51,
       "t": 2,
       "who": "伊萨武士 #1",
       "from": 4,
       "to": 1,
       "step": 3,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 47,
+      "seq": 52,
       "t": 2,
       "who": "伊萨武士 #1",
       "action": "melee",
@@ -920,7 +981,7 @@
     },
     {
       "type": "roll",
-      "seq": 48,
+      "seq": 53,
       "t": 2,
       "who": "伊萨武士 #1",
       "vs": "猎骑兵",
@@ -931,23 +992,24 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "miss"
     },
     {
       "type": "move",
-      "seq": 49,
+      "seq": 54,
       "t": 2,
       "who": "伊萨武士 #3",
       "from": 4,
       "to": 1,
       "step": 3,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 50,
+      "seq": 55,
       "t": 2,
       "who": "伊萨武士 #3",
       "action": "melee",
@@ -956,7 +1018,7 @@
     },
     {
       "type": "roll",
-      "seq": 51,
+      "seq": 56,
       "t": 2,
       "who": "伊萨武士 #3",
       "vs": "猎骑兵",
@@ -967,13 +1029,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 52,
+      "seq": 57,
       "t": 2,
       "who": "伊萨武士 #3",
       "vs": "猎骑兵",
@@ -986,17 +1049,17 @@
     },
     {
       "type": "move",
-      "seq": 53,
+      "seq": 58,
       "t": 2,
       "who": "伊萨武士 #2",
       "from": 4,
       "to": 1,
       "step": 3,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 54,
+      "seq": 59,
       "t": 2,
       "who": "伊萨武士 #2",
       "action": "melee",
@@ -1005,7 +1068,7 @@
     },
     {
       "type": "roll",
-      "seq": 55,
+      "seq": 60,
       "t": 2,
       "who": "伊萨武士 #2",
       "vs": "猎骑兵",
@@ -1016,13 +1079,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 56,
+      "seq": 61,
       "t": 2,
       "who": "伊萨武士 #2",
       "vs": "猎骑兵",
@@ -1035,7 +1099,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 57,
+      "seq": 62,
       "t": 2,
       "who": "伊萨步弓手",
       "down": 3,
@@ -1044,17 +1108,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 58,
+      "seq": 63,
       "t": 2
     },
     {
       "type": "turn_start",
-      "seq": 59,
+      "seq": 64,
       "t": 3
     },
     {
       "type": "turn_snapshot",
-      "seq": 60,
+      "seq": 65,
       "t": 3,
       "units": [
         {
@@ -1155,7 +1219,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 61,
+      "seq": 66,
       "t": 3,
       "order": [
         "医疗兵",
@@ -1169,17 +1233,17 @@
     },
     {
       "type": "move",
-      "seq": 62,
+      "seq": 67,
       "t": 3,
       "who": "医疗兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 63,
+      "seq": 68,
       "t": 3,
       "who": "医疗兵",
       "action": "melee",
@@ -1188,7 +1252,7 @@
     },
     {
       "type": "roll",
-      "seq": 64,
+      "seq": 69,
       "t": 3,
       "who": "医疗兵",
       "vs": "伊萨武士 #1",
@@ -1199,13 +1263,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 65,
+      "seq": 70,
       "t": 3,
       "who": "医疗兵",
       "vs": "伊萨武士 #1",
@@ -1218,17 +1283,17 @@
     },
     {
       "type": "move",
-      "seq": 66,
+      "seq": 71,
       "t": 3,
       "who": "掷弹兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 67,
+      "seq": 72,
       "t": 3,
       "who": "掷弹兵",
       "action": "melee",
@@ -1237,7 +1302,7 @@
     },
     {
       "type": "roll",
-      "seq": 68,
+      "seq": 73,
       "t": 3,
       "who": "掷弹兵",
       "vs": "伊萨武士 #3",
@@ -1248,13 +1313,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "miss"
     },
     {
       "type": "decision",
-      "seq": 69,
+      "seq": 74,
       "t": 3,
       "who": "伊萨武士 #3",
       "action": "melee",
@@ -1263,7 +1329,7 @@
     },
     {
       "type": "roll",
-      "seq": 70,
+      "seq": 75,
       "t": 3,
       "who": "伊萨武士 #3",
       "vs": "猎骑兵",
@@ -1274,13 +1340,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "miss"
     },
     {
       "type": "decision",
-      "seq": 71,
+      "seq": 76,
       "t": 3,
       "who": "伊萨武士 #2",
       "action": "melee",
@@ -1289,7 +1356,7 @@
     },
     {
       "type": "roll",
-      "seq": 72,
+      "seq": 77,
       "t": 3,
       "who": "伊萨武士 #2",
       "vs": "猎骑兵",
@@ -1300,13 +1367,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 73,
+      "seq": 78,
       "t": 3,
       "who": "伊萨武士 #2",
       "vs": "猎骑兵",
@@ -1319,17 +1387,17 @@
     },
     {
       "type": "move",
-      "seq": 74,
+      "seq": 79,
       "t": 3,
       "who": "战斗工兵",
       "from": 1,
       "to": 2,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 75,
+      "seq": 80,
       "t": 3,
       "who": "战斗工兵",
       "action": "melee",
@@ -1338,7 +1406,7 @@
     },
     {
       "type": "roll",
-      "seq": 76,
+      "seq": 81,
       "t": 3,
       "who": "战斗工兵",
       "vs": "伊萨武士 #3",
@@ -1349,13 +1417,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "miss"
     },
     {
       "type": "unit_down",
-      "seq": 77,
+      "seq": 82,
       "t": 3,
       "who": "猎骑兵",
       "down": 1,
@@ -1364,7 +1433,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 78,
+      "seq": 83,
       "t": 3,
       "who": "伊萨武士 #1",
       "down": 3,
@@ -1373,17 +1442,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 79,
+      "seq": 84,
       "t": 3
     },
     {
       "type": "turn_start",
-      "seq": 80,
+      "seq": 85,
       "t": 4
     },
     {
       "type": "turn_snapshot",
-      "seq": 81,
+      "seq": 86,
       "t": 4,
       "units": [
         {
@@ -1484,7 +1553,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 82,
+      "seq": 87,
       "t": 4,
       "order": [
         "伊萨武士 #3",
@@ -1496,7 +1565,7 @@
     },
     {
       "type": "decision",
-      "seq": 83,
+      "seq": 88,
       "t": 4,
       "who": "伊萨武士 #3",
       "action": "melee",
@@ -1505,7 +1574,7 @@
     },
     {
       "type": "roll",
-      "seq": 84,
+      "seq": 89,
       "t": 4,
       "who": "伊萨武士 #3",
       "vs": "医疗兵",
@@ -1516,13 +1585,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 85,
+      "seq": 90,
       "t": 4,
       "who": "伊萨武士 #3",
       "vs": "医疗兵",
@@ -1535,17 +1605,17 @@
     },
     {
       "type": "move",
-      "seq": 86,
+      "seq": 91,
       "t": 4,
       "who": "掷弹兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 87,
+      "seq": 92,
       "t": 4,
       "who": "掷弹兵",
       "action": "melee",
@@ -1554,7 +1624,7 @@
     },
     {
       "type": "roll",
-      "seq": 88,
+      "seq": 93,
       "t": 4,
       "who": "掷弹兵",
       "vs": "伊萨武士 #3",
@@ -1565,13 +1635,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 89,
+      "seq": 94,
       "t": 4,
       "who": "掷弹兵",
       "vs": "伊萨武士 #3",
@@ -1584,17 +1655,17 @@
     },
     {
       "type": "move",
-      "seq": 90,
+      "seq": 95,
       "t": 4,
       "who": "战斗工兵",
       "from": 2,
       "to": 3,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 91,
+      "seq": 96,
       "t": 4,
       "who": "战斗工兵",
       "action": "ranged",
@@ -1608,7 +1679,7 @@
     },
     {
       "type": "roll",
-      "seq": 92,
+      "seq": 97,
       "t": 4,
       "who": "战斗工兵",
       "vs": "伊萨武士 #3",
@@ -1635,7 +1706,7 @@
     },
     {
       "type": "damage",
-      "seq": 93,
+      "seq": 98,
       "t": 4,
       "who": "战斗工兵",
       "vs": "伊萨武士 #3",
@@ -1648,14 +1719,14 @@
     },
     {
       "type": "status",
-      "seq": 94,
+      "seq": 99,
       "t": 4,
       "who": "伊萨武士 #3",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 95,
+      "seq": 100,
       "t": 4,
       "who": "伊萨武士 #2",
       "action": "melee",
@@ -1664,7 +1735,7 @@
     },
     {
       "type": "roll",
-      "seq": 96,
+      "seq": 101,
       "t": 4,
       "who": "伊萨武士 #2",
       "vs": "医疗兵",
@@ -1675,13 +1746,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 97,
+      "seq": 102,
       "t": 4,
       "who": "伊萨武士 #2",
       "vs": "医疗兵",
@@ -1693,25 +1765,43 @@
       "final": 11
     },
     {
+      "type": "decision",
+      "seq": 103,
+      "t": 4,
+      "who": "医疗兵",
+      "action": "revive",
+      "reason": "队友急救失败",
+      "vs": "猎骑兵"
+    },
+    {
+      "type": "unit_down",
+      "seq": 104,
+      "t": 4,
+      "who": "猎骑兵",
+      "down": 2,
+      "down_t": 1,
+      "note": "濒死挣脱失败→昏迷"
+    },
+    {
       "type": "status",
-      "seq": 98,
+      "seq": 105,
       "t": 4,
       "who": "猎骑兵",
       "kind": "comatose"
     },
     {
       "type": "turn_end",
-      "seq": 99,
+      "seq": 106,
       "t": 4
     },
     {
       "type": "turn_start",
-      "seq": 100,
+      "seq": 107,
       "t": 5
     },
     {
       "type": "turn_snapshot",
-      "seq": 101,
+      "seq": 108,
       "t": 5,
       "units": [
         {
@@ -1814,7 +1904,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 102,
+      "seq": 109,
       "t": 5,
       "order": [
         "战斗工兵",
@@ -1826,7 +1916,7 @@
     },
     {
       "type": "decision",
-      "seq": 103,
+      "seq": 110,
       "t": 5,
       "who": "战斗工兵",
       "action": "ranged",
@@ -1840,7 +1930,7 @@
     },
     {
       "type": "roll",
-      "seq": 104,
+      "seq": 111,
       "t": 5,
       "who": "战斗工兵",
       "vs": "伊萨武士 #3",
@@ -1867,14 +1957,23 @@
     },
     {
       "type": "status",
-      "seq": 105,
+      "seq": 112,
       "t": 5,
       "who": "伊萨武士 #3",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 106,
+      "seq": 113,
+      "t": 5,
+      "who": "医疗兵",
+      "action": "revive_comatose",
+      "reason": "昏迷治疗成功",
+      "vs": "猎骑兵"
+    },
+    {
+      "type": "decision",
+      "seq": 114,
       "t": 5,
       "who": "伊萨武士 #2",
       "action": "melee",
@@ -1883,7 +1982,7 @@
     },
     {
       "type": "roll",
-      "seq": 107,
+      "seq": 115,
       "t": 5,
       "who": "伊萨武士 #2",
       "vs": "猎骑兵",
@@ -1894,13 +1993,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 108,
+      "seq": 116,
       "t": 5,
       "who": "伊萨武士 #2",
       "vs": "猎骑兵",
@@ -1913,7 +2013,7 @@
     },
     {
       "type": "decision",
-      "seq": 109,
+      "seq": 117,
       "t": 5,
       "who": "伊萨武士 #3",
       "action": "melee",
@@ -1922,7 +2022,7 @@
     },
     {
       "type": "roll",
-      "seq": 110,
+      "seq": 118,
       "t": 5,
       "who": "伊萨武士 #3",
       "vs": "医疗兵",
@@ -1933,13 +2033,14 @@
         "parry": 15,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 111,
+      "seq": 119,
       "t": 5,
       "who": "伊萨武士 #3",
       "vs": "医疗兵",
@@ -1952,17 +2053,17 @@
     },
     {
       "type": "move",
-      "seq": 112,
+      "seq": 120,
       "t": 5,
       "who": "掷弹兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 113,
+      "seq": 121,
       "t": 5,
       "who": "掷弹兵",
       "action": "melee",
@@ -1971,7 +2072,7 @@
     },
     {
       "type": "roll",
-      "seq": 114,
+      "seq": 122,
       "t": 5,
       "who": "掷弹兵",
       "vs": "伊萨武士 #3",
@@ -1982,13 +2083,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 115,
+      "seq": 123,
       "t": 5,
       "who": "掷弹兵",
       "vs": "伊萨武士 #3",
@@ -2001,7 +2103,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 116,
+      "seq": 124,
       "t": 5,
       "who": "猎骑兵",
       "down": 1,
@@ -2010,7 +2112,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 117,
+      "seq": 125,
       "t": 5,
       "who": "医疗兵",
       "down": 1,
@@ -2019,7 +2121,7 @@
     },
     {
       "type": "unit_down",
-      "seq": 118,
+      "seq": 126,
       "t": 5,
       "who": "伊萨武士 #3",
       "down": 3,
@@ -2028,17 +2130,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 119,
+      "seq": 127,
       "t": 5
     },
     {
       "type": "turn_start",
-      "seq": 120,
+      "seq": 128,
       "t": 6
     },
     {
       "type": "turn_snapshot",
-      "seq": 121,
+      "seq": 129,
       "t": 6,
       "units": [
         {
@@ -2139,7 +2241,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 122,
+      "seq": 130,
       "t": 6,
       "order": [
         "战斗工兵",
@@ -2149,7 +2251,7 @@
     },
     {
       "type": "decision",
-      "seq": 123,
+      "seq": 131,
       "t": 6,
       "who": "战斗工兵",
       "action": "ranged",
@@ -2163,7 +2265,7 @@
     },
     {
       "type": "roll",
-      "seq": 124,
+      "seq": 132,
       "t": 6,
       "who": "战斗工兵",
       "vs": "伊萨武士 #2",
@@ -2190,7 +2292,7 @@
     },
     {
       "type": "damage",
-      "seq": 125,
+      "seq": 133,
       "t": 6,
       "who": "战斗工兵",
       "vs": "伊萨武士 #2",
@@ -2203,14 +2305,14 @@
     },
     {
       "type": "status",
-      "seq": 126,
+      "seq": 134,
       "t": 6,
       "who": "伊萨武士 #2",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 127,
+      "seq": 135,
       "t": 6,
       "who": "伊萨武士 #2",
       "action": "melee",
@@ -2219,7 +2321,7 @@
     },
     {
       "type": "roll",
-      "seq": 128,
+      "seq": 136,
       "t": 6,
       "who": "伊萨武士 #2",
       "vs": "战斗工兵",
@@ -2230,13 +2332,14 @@
         "parry": 25,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 129,
+      "seq": 137,
       "t": 6,
       "who": "伊萨武士 #2",
       "vs": "战斗工兵",
@@ -2249,17 +2352,17 @@
     },
     {
       "type": "move",
-      "seq": 130,
+      "seq": 138,
       "t": 6,
       "who": "掷弹兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 131,
+      "seq": 139,
       "t": 6,
       "who": "掷弹兵",
       "action": "melee",
@@ -2268,7 +2371,7 @@
     },
     {
       "type": "roll",
-      "seq": 132,
+      "seq": 140,
       "t": 6,
       "who": "掷弹兵",
       "vs": "伊萨武士 #2",
@@ -2279,13 +2382,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 133,
+      "seq": 141,
       "t": 6,
       "who": "掷弹兵",
       "vs": "伊萨武士 #2",
@@ -2297,25 +2401,34 @@
       "final": 7
     },
     {
+      "type": "unit_down",
+      "seq": 142,
+      "t": 6,
+      "who": "医疗兵",
+      "down": 2,
+      "down_t": 1,
+      "note": "濒死挣脱失败→昏迷"
+    },
+    {
       "type": "status",
-      "seq": 134,
+      "seq": 143,
       "t": 6,
       "who": "医疗兵",
       "kind": "comatose"
     },
     {
       "type": "turn_end",
-      "seq": 135,
+      "seq": 144,
       "t": 6
     },
     {
       "type": "turn_start",
-      "seq": 136,
+      "seq": 145,
       "t": 7
     },
     {
       "type": "turn_snapshot",
-      "seq": 137,
+      "seq": 146,
       "t": 7,
       "units": [
         {
@@ -2416,7 +2529,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 138,
+      "seq": 147,
       "t": 7,
       "order": [
         "战斗工兵",
@@ -2426,7 +2539,7 @@
     },
     {
       "type": "decision",
-      "seq": 139,
+      "seq": 148,
       "t": 7,
       "who": "战斗工兵",
       "action": "ranged",
@@ -2440,7 +2553,7 @@
     },
     {
       "type": "roll",
-      "seq": 140,
+      "seq": 149,
       "t": 7,
       "who": "战斗工兵",
       "vs": "伊萨武士 #2",
@@ -2467,7 +2580,7 @@
     },
     {
       "type": "damage",
-      "seq": 141,
+      "seq": 150,
       "t": 7,
       "who": "战斗工兵",
       "vs": "伊萨武士 #2",
@@ -2480,24 +2593,24 @@
     },
     {
       "type": "status",
-      "seq": 142,
+      "seq": 151,
       "t": 7,
       "who": "伊萨武士 #2",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 143,
+      "seq": 152,
       "t": 7,
       "who": "掷弹兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 144,
+      "seq": 153,
       "t": 7,
       "who": "掷弹兵",
       "action": "melee",
@@ -2506,7 +2619,7 @@
     },
     {
       "type": "roll",
-      "seq": 145,
+      "seq": 154,
       "t": 7,
       "who": "掷弹兵",
       "vs": "伊萨武士 #2",
@@ -2517,13 +2630,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "miss"
     },
     {
       "type": "decision",
-      "seq": 146,
+      "seq": 155,
       "t": 7,
       "who": "伊萨武士 #2",
       "action": "melee",
@@ -2532,7 +2646,7 @@
     },
     {
       "type": "roll",
-      "seq": 147,
+      "seq": 156,
       "t": 7,
       "who": "伊萨武士 #2",
       "vs": "战斗工兵",
@@ -2543,30 +2657,40 @@
         "parry": 25,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "miss"
     },
     {
+      "type": "unit_down",
+      "seq": 157,
+      "t": 7,
+      "who": "猎骑兵",
+      "down": 2,
+      "down_t": 2,
+      "note": "濒死挣脱失败→昏迷"
+    },
+    {
       "type": "status",
-      "seq": 148,
+      "seq": 158,
       "t": 7,
       "who": "猎骑兵",
       "kind": "comatose"
     },
     {
       "type": "turn_end",
-      "seq": 149,
+      "seq": 159,
       "t": 7
     },
     {
       "type": "turn_start",
-      "seq": 150,
+      "seq": 160,
       "t": 8
     },
     {
       "type": "turn_snapshot",
-      "seq": 151,
+      "seq": 161,
       "t": 8,
       "units": [
         {
@@ -2667,7 +2791,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 152,
+      "seq": 162,
       "t": 8,
       "order": [
         "掷弹兵",
@@ -2677,17 +2801,17 @@
     },
     {
       "type": "move",
-      "seq": 153,
+      "seq": 163,
       "t": 8,
       "who": "掷弹兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 154,
+      "seq": 164,
       "t": 8,
       "who": "掷弹兵",
       "action": "melee",
@@ -2696,7 +2820,7 @@
     },
     {
       "type": "roll",
-      "seq": 155,
+      "seq": 165,
       "t": 8,
       "who": "掷弹兵",
       "vs": "伊萨武士 #2",
@@ -2707,13 +2831,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "miss"
     },
     {
       "type": "decision",
-      "seq": 156,
+      "seq": 166,
       "t": 8,
       "who": "伊萨武士 #2",
       "action": "melee",
@@ -2722,7 +2847,7 @@
     },
     {
       "type": "roll",
-      "seq": 157,
+      "seq": 167,
       "t": 8,
       "who": "伊萨武士 #2",
       "vs": "战斗工兵",
@@ -2733,13 +2858,14 @@
         "parry": 25,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 158,
+      "seq": 168,
       "t": 8,
       "who": "伊萨武士 #2",
       "vs": "战斗工兵",
@@ -2752,7 +2878,7 @@
     },
     {
       "type": "decision",
-      "seq": 159,
+      "seq": 169,
       "t": 8,
       "who": "战斗工兵",
       "action": "ranged",
@@ -2766,7 +2892,7 @@
     },
     {
       "type": "roll",
-      "seq": 160,
+      "seq": 170,
       "t": 8,
       "who": "战斗工兵",
       "vs": "伊萨武士 #2",
@@ -2793,24 +2919,24 @@
     },
     {
       "type": "status",
-      "seq": 161,
+      "seq": 171,
       "t": 8,
       "who": "伊萨武士 #2",
       "kind": "suppressed"
     },
     {
       "type": "turn_end",
-      "seq": 162,
+      "seq": 172,
       "t": 8
     },
     {
       "type": "turn_start",
-      "seq": 163,
+      "seq": 173,
       "t": 9
     },
     {
       "type": "turn_snapshot",
-      "seq": 164,
+      "seq": 174,
       "t": 9,
       "units": [
         {
@@ -2913,7 +3039,7 @@
     },
     {
       "type": "initiative_order",
-      "seq": 165,
+      "seq": 175,
       "t": 9,
       "order": [
         "掷弹兵",
@@ -2923,17 +3049,17 @@
     },
     {
       "type": "move",
-      "seq": 166,
+      "seq": 176,
       "t": 9,
       "who": "掷弹兵",
       "from": 0,
       "to": 0,
       "step": -1,
-      "left_cover": true
+      "left_cover": false
     },
     {
       "type": "decision",
-      "seq": 167,
+      "seq": 177,
       "t": 9,
       "who": "掷弹兵",
       "action": "melee",
@@ -2942,7 +3068,7 @@
     },
     {
       "type": "roll",
-      "seq": 168,
+      "seq": 178,
       "t": 9,
       "who": "掷弹兵",
       "vs": "伊萨武士 #2",
@@ -2953,13 +3079,14 @@
         "parry": 40,
         "mass_atk": 0,
         "mass_def": 0,
-        "fatigue": 0
+        "fatigue": 0,
+        "grapple_adv": 0
       },
       "result": "hit"
     },
     {
       "type": "damage",
-      "seq": 169,
+      "seq": 179,
       "t": 9,
       "who": "掷弹兵",
       "vs": "伊萨武士 #2",
@@ -2972,7 +3099,7 @@
     },
     {
       "type": "decision",
-      "seq": 170,
+      "seq": 180,
       "t": 9,
       "who": "战斗工兵",
       "action": "ranged",
@@ -2986,7 +3113,7 @@
     },
     {
       "type": "roll",
-      "seq": 171,
+      "seq": 181,
       "t": 9,
       "who": "战斗工兵",
       "vs": "伊萨武士 #2",
@@ -3013,7 +3140,7 @@
     },
     {
       "type": "damage",
-      "seq": 172,
+      "seq": 182,
       "t": 9,
       "who": "战斗工兵",
       "vs": "伊萨武士 #2",
@@ -3026,14 +3153,14 @@
     },
     {
       "type": "status",
-      "seq": 173,
+      "seq": 183,
       "t": 9,
       "who": "伊萨武士 #2",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 174,
+      "seq": 184,
       "t": 9,
       "who": "伊萨武士 #2",
       "down": 3,
@@ -3042,17 +3169,17 @@
     },
     {
       "type": "turn_end",
-      "seq": 175,
+      "seq": 185,
       "t": 9
     },
     {
       "type": "turn_start",
-      "seq": 176,
+      "seq": 186,
       "t": 10
     },
     {
       "type": "turn_snapshot",
-      "seq": 177,
+      "seq": 187,
       "t": 10,
       "units": [
         {
@@ -3155,7 +3282,7 @@
     },
     {
       "type": "battle_end",
-      "seq": 178,
+      "seq": 188,
       "outcome": "全歼",
       "rounds": 10,
       "win": 1

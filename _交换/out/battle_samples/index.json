@@ -7,7 +7,7 @@
     "rounds": 10,
     "survivors": 2,
     "loss": 66.1,
-    "events": 178,
+    "events": 188,
     "path": "battle_samples/isa/"
   },
   {
@@ -18,7 +18,7 @@
     "rounds": 3,
     "survivors": 1,
     "loss": 71.6,
-    "events": 84,
+    "events": 91,
     "path": "battle_samples/ankoer/"
   },
   {
@@ -29,7 +29,7 @@
     "rounds": 5,
     "survivors": 4,
     "loss": 27.5,
-    "events": 84,
+    "events": 93,
     "path": "battle_samples/xile/"
   },
   {
@@ -40,7 +40,7 @@
     "rounds": 8,
     "survivors": 1,
     "loss": 78.9,
-    "events": 188,
+    "events": 196,
     "path": "battle_samples/duole/"
   }
 ]
