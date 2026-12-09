@@ -3,247 +3,94 @@
   "seed": 20261208,
   "initial_units": [
     {
+      "label": "掷弹兵",
       "name": "掷弹兵",
-      "body": 5,
-      "melee_acc": 30,
-      "melee_reach": 0,
-      "melee_dmg": 8,
-      "gun": {
-        "acc": 30,
-        "dmg": 7,
-        "rng": 8,
-        "mag": 3,
-        "shots": 1,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "rifle"
-      },
-      "ini": 4,
-      "move": 7,
-      "role": "grenadier",
+      "side": "p",
+      "pos": 0,
       "hp": 31,
-      "armor": 1,
-      "traits": "set()",
-      "scout": 20,
-      "will": 3
+      "maxhp": 31,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "猎骑兵",
       "name": "猎骑兵",
-      "body": 3,
-      "melee_acc": 15,
-      "melee_reach": 0,
-      "melee_dmg": 6,
-      "gun": {
-        "acc": 45,
-        "dmg": 10,
-        "rng": 10,
-        "mag": 3,
-        "shots": 1,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "rifle"
-      },
-      "ini": 6,
-      "move": 6,
-      "role": "shooter",
+      "side": "p",
+      "pos": 0,
       "hp": 25,
-      "armor": 1,
-      "traits": "set()",
-      "scout": 30,
-      "will": 3
+      "maxhp": 25,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "战斗工兵",
       "name": "战斗工兵",
-      "body": 4,
-      "melee_acc": 25,
-      "melee_reach": 0,
-      "melee_dmg": 8,
-      "gun": {
-        "acc": 30,
-        "dmg": 7,
-        "rng": 8,
-        "mag": 3,
-        "shots": 1,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "rifle"
-      },
-      "ini": 4,
-      "move": 6,
-      "role": "shooter",
+      "side": "p",
+      "pos": 0,
       "hp": 28,
-      "armor": 1,
-      "traits": "set()",
-      "scout": 20,
-      "will": 3
+      "maxhp": 28,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "医疗兵",
       "name": "医疗兵",
-      "body": 3,
-      "melee_acc": 15,
-      "melee_reach": 0,
-      "melee_dmg": 6,
-      "gun": {
-        "acc": 30,
-        "dmg": 7,
-        "rng": 8,
-        "mag": 3,
-        "shots": 1,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "rifle"
-      },
-      "ini": 5,
-      "move": 6,
-      "role": "medic",
+      "side": "p",
+      "pos": 0,
       "hp": 25,
-      "armor": 1,
-      "traits": "set()",
-      "scout": 25,
-      "will": 4
+      "maxhp": 25,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "安可尔叛军突击兵 #1",
       "name": "安可尔叛军突击兵",
+      "side": "e",
+      "pos": 11,
       "hp": 34,
-      "melee_acc": 50,
-      "melee_reach": 0,
-      "melee_dmg": 6,
-      "gun": {
-        "acc": 20,
-        "dmg": 6,
-        "rng": 6,
-        "mag": 24,
-        "shots": 3,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "smg"
-      },
-      "move": 8,
-      "armM": 0,
-      "armR": 0,
-      "ini": 3,
-      "traits": "{'锋行穿刺', '被抹去的过去'}",
-      "note": "",
-      "scout": 10,
-      "will": 3
+      "maxhp": 34,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "安可尔叛军突击兵 #2",
       "name": "安可尔叛军突击兵",
+      "side": "e",
+      "pos": 11,
       "hp": 34,
-      "melee_acc": 50,
-      "melee_reach": 0,
-      "melee_dmg": 6,
-      "gun": {
-        "acc": 20,
-        "dmg": 6,
-        "rng": 6,
-        "mag": 24,
-        "shots": 3,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "smg"
-      },
-      "move": 8,
-      "armM": 0,
-      "armR": 0,
-      "ini": 3,
-      "traits": "{'锋行穿刺', '被抹去的过去'}",
-      "note": "",
-      "scout": 10,
-      "will": 3
+      "maxhp": 34,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "安可尔叛军突击兵 #3",
       "name": "安可尔叛军突击兵",
+      "side": "e",
+      "pos": 11,
       "hp": 34,
-      "melee_acc": 50,
-      "melee_reach": 0,
-      "melee_dmg": 6,
-      "gun": {
-        "acc": 20,
-        "dmg": 6,
-        "rng": 6,
-        "mag": 24,
-        "shots": 3,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "smg"
-      },
-      "move": 8,
-      "armM": 0,
-      "armR": 0,
-      "ini": 3,
-      "traits": "{'锋行穿刺', '被抹去的过去'}",
-      "note": "",
-      "scout": 10,
-      "will": 3
+      "maxhp": 34,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "安可尔叛军射手",
       "name": "安可尔叛军射手",
+      "side": "e",
+      "pos": 11,
       "hp": 19,
-      "melee_acc": 30,
-      "melee_reach": 0,
-      "melee_dmg": 6,
-      "gun": {
-        "acc": 30,
-        "dmg": 7,
-        "rng": 8,
-        "mag": 6,
-        "shots": 1,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "rifle"
-      },
-      "move": 5,
-      "armM": 0,
-      "armR": 0,
-      "ini": 3,
-      "traits": "set()",
-      "note": "唯一不带「被抹去的过去」",
-      "scout": 20,
-      "will": 3
+      "maxhp": 19,
+      "down": 0,
+      "status": []
     },
     {
+      "label": "安可尔叛军医疗兵",
       "name": "安可尔叛军医疗兵",
+      "side": "e",
+      "pos": 11,
       "hp": 16,
-      "melee_acc": 20,
-      "melee_reach": 0,
-      "melee_dmg": 6,
-      "gun": {
-        "acc": 20,
-        "dmg": 7,
-        "rng": 6,
-        "mag": 6,
-        "shots": 1,
-        "reload": "move",
-        "far_sight": false,
-        "extend": true,
-        "rng_min": 0,
-        "close_class": "rifle"
-      },
-      "move": 5,
-      "armM": 0,
-      "armR": 0,
-      "ini": 3,
-      "traits": "{'被抹去的过去'}",
-      "note": "",
-      "scout": 10,
-      "will": 3
+      "maxhp": 16,
+      "down": 0,
+      "status": []
     }
   ],
   "meta": {
@@ -265,9 +112,9 @@
         "医疗兵"
       ],
       "enemies": [
-        "安可尔叛军突击兵",
-        "安可尔叛军突击兵",
-        "安可尔叛军突击兵",
+        "安可尔叛军突击兵 #1",
+        "安可尔叛军突击兵 #2",
+        "安可尔叛军突击兵 #3",
         "安可尔叛军射手",
         "安可尔叛军医疗兵"
       ],
@@ -280,8 +127,112 @@
       "t": 1
     },
     {
-      "type": "move",
+      "type": "turn_snapshot",
       "seq": 3,
+      "t": 1,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 25,
+          "maxhp": 25,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 28,
+          "maxhp": 28,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 25,
+          "maxhp": 25,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #1",
+          "side": "e",
+          "pos": 11,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #2",
+          "side": "e",
+          "pos": 11,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #3",
+          "side": "e",
+          "pos": 11,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军射手",
+          "side": "e",
+          "pos": 11,
+          "hp": 19,
+          "maxhp": 19,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军医疗兵",
+          "side": "e",
+          "pos": 11,
+          "hp": 16,
+          "maxhp": 16,
+          "down": 0,
+          "status": []
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 4,
+      "t": 1,
+      "order": [
+        "战斗工兵",
+        "安可尔叛军突击兵 #2",
+        "掷弹兵",
+        "安可尔叛军突击兵 #1",
+        "安可尔叛军射手",
+        "安可尔叛军突击兵 #3",
+        "猎骑兵",
+        "医疗兵",
+        "安可尔叛军医疗兵"
+      ]
+    },
+    {
+      "type": "move",
+      "seq": 5,
       "t": 1,
       "who": "战斗工兵",
       "from": 0,
@@ -291,7 +242,7 @@
     },
     {
       "type": "decision",
-      "seq": 4,
+      "seq": 6,
       "t": 1,
       "who": "战斗工兵",
       "action": "ranged",
@@ -300,7 +251,7 @@
     },
     {
       "type": "roll",
-      "seq": 5,
+      "seq": 7,
       "t": 1,
       "who": "战斗工兵",
       "vs": "安可尔叛军医疗兵",
@@ -321,7 +272,7 @@
     },
     {
       "type": "damage",
-      "seq": 6,
+      "seq": 8,
       "t": 1,
       "who": "战斗工兵",
       "vs": "安可尔叛军医疗兵",
@@ -334,16 +285,16 @@
     },
     {
       "type": "status",
-      "seq": 7,
+      "seq": 9,
       "t": 1,
       "who": "安可尔叛军医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 8,
+      "seq": 10,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "from": 11,
       "to": 6,
       "step": 5,
@@ -351,18 +302,18 @@
     },
     {
       "type": "decision",
-      "seq": 9,
+      "seq": 11,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
       "vs": "猎骑兵"
     },
     {
       "type": "roll",
-      "seq": 10,
+      "seq": 12,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 58,
@@ -381,9 +332,9 @@
     },
     {
       "type": "roll",
-      "seq": 11,
+      "seq": 13,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 30,
@@ -402,9 +353,9 @@
     },
     {
       "type": "roll",
-      "seq": 12,
+      "seq": 14,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 77,
@@ -423,9 +374,9 @@
     },
     {
       "type": "damage",
-      "seq": 13,
+      "seq": 15,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "猎骑兵",
       "kind": "ranged",
       "raw": 6,
@@ -436,16 +387,16 @@
     },
     {
       "type": "status",
-      "seq": 14,
+      "seq": 16,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 15,
+      "seq": 17,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "from": 11,
       "to": 6,
       "step": 5,
@@ -453,18 +404,18 @@
     },
     {
       "type": "decision",
-      "seq": 16,
+      "seq": 18,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
       "vs": "猎骑兵"
     },
     {
       "type": "roll",
-      "seq": 17,
+      "seq": 19,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 68,
@@ -483,9 +434,9 @@
     },
     {
       "type": "roll",
-      "seq": 18,
+      "seq": 20,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 77,
@@ -504,9 +455,9 @@
     },
     {
       "type": "damage",
-      "seq": 19,
+      "seq": 21,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
       "raw": 6,
@@ -517,9 +468,9 @@
     },
     {
       "type": "roll",
-      "seq": 20,
+      "seq": 22,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 83,
@@ -538,9 +489,9 @@
     },
     {
       "type": "damage",
-      "seq": 21,
+      "seq": 23,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "猎骑兵",
       "kind": "ranged",
       "raw": 6,
@@ -551,14 +502,14 @@
     },
     {
       "type": "status",
-      "seq": 22,
+      "seq": 24,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 23,
+      "seq": 25,
       "t": 1,
       "who": "安可尔叛军射手",
       "from": 11,
@@ -568,7 +519,7 @@
     },
     {
       "type": "decision",
-      "seq": 24,
+      "seq": 26,
       "t": 1,
       "who": "安可尔叛军射手",
       "action": "ranged",
@@ -577,7 +528,7 @@
     },
     {
       "type": "roll",
-      "seq": 25,
+      "seq": 27,
       "t": 1,
       "who": "安可尔叛军射手",
       "vs": "猎骑兵",
@@ -598,7 +549,7 @@
     },
     {
       "type": "damage",
-      "seq": 26,
+      "seq": 28,
       "t": 1,
       "who": "安可尔叛军射手",
       "vs": "猎骑兵",
@@ -611,16 +562,16 @@
     },
     {
       "type": "status",
-      "seq": 27,
+      "seq": 29,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "move",
-      "seq": 28,
+      "seq": 30,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "from": 11,
       "to": 6,
       "step": 5,
@@ -628,18 +579,18 @@
     },
     {
       "type": "decision",
-      "seq": 29,
+      "seq": 31,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
       "vs": "猎骑兵"
     },
     {
       "type": "roll",
-      "seq": 30,
+      "seq": 32,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 80,
@@ -658,9 +609,9 @@
     },
     {
       "type": "damage",
-      "seq": 31,
+      "seq": 33,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
       "raw": 6,
@@ -671,9 +622,9 @@
     },
     {
       "type": "roll",
-      "seq": 32,
+      "seq": 34,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 34,
@@ -692,9 +643,9 @@
     },
     {
       "type": "roll",
-      "seq": 33,
+      "seq": 35,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
       "dice": 74,
@@ -713,9 +664,9 @@
     },
     {
       "type": "damage",
-      "seq": 34,
+      "seq": 36,
       "t": 1,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "猎骑兵",
       "kind": "ranged",
       "raw": 6,
@@ -726,14 +677,14 @@
     },
     {
       "type": "status",
-      "seq": 35,
+      "seq": 37,
       "t": 1,
       "who": "猎骑兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 36,
+      "seq": 38,
       "t": 1,
       "who": "医疗兵",
       "action": "ranged",
@@ -742,7 +693,7 @@
     },
     {
       "type": "roll",
-      "seq": 37,
+      "seq": 39,
       "t": 1,
       "who": "医疗兵",
       "vs": "安可尔叛军射手",
@@ -763,7 +714,7 @@
     },
     {
       "type": "damage",
-      "seq": 38,
+      "seq": 40,
       "t": 1,
       "who": "医疗兵",
       "vs": "安可尔叛军射手",
@@ -776,60 +727,170 @@
     },
     {
       "type": "status",
-      "seq": 39,
+      "seq": 41,
       "t": 1,
       "who": "安可尔叛军射手",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 40,
+      "seq": 42,
       "t": 1,
       "who": "猎骑兵",
       "down": 1,
-      "note": "濒死"
+      "down_t": 0,
+      "note": "濒死（可挣扎，未死亡）"
     },
     {
       "type": "unit_down",
-      "seq": 41,
+      "seq": 43,
       "t": 1,
       "who": "安可尔叛军射手",
       "down": 3,
+      "down_t": 0,
       "note": "死亡"
     },
     {
       "type": "unit_down",
-      "seq": 42,
+      "seq": 44,
       "t": 1,
       "who": "安可尔叛军医疗兵",
       "down": 3,
+      "down_t": 0,
       "note": "死亡"
     },
     {
       "type": "turn_end",
-      "seq": 43,
+      "seq": 45,
       "t": 1
     },
     {
       "type": "turn_start",
-      "seq": 44,
+      "seq": 46,
       "t": 2
     },
     {
+      "type": "turn_snapshot",
+      "seq": 47,
+      "t": 2,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 1,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 1,
+          "hp": 28,
+          "maxhp": 28,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 25,
+          "maxhp": 25,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #1",
+          "side": "e",
+          "pos": 6,
+          "hp": 22,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #2",
+          "side": "e",
+          "pos": 6,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #3",
+          "side": "e",
+          "pos": 6,
+          "hp": 22,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军射手",
+          "side": "e",
+          "pos": 8,
+          "hp": 0,
+          "maxhp": 19,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军医疗兵",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 48,
+      "t": 2,
+      "order": [
+        "战斗工兵",
+        "掷弹兵",
+        "医疗兵",
+        "安可尔叛军突击兵 #1",
+        "安可尔叛军突击兵 #2",
+        "安可尔叛军突击兵 #3"
+      ]
+    },
+    {
       "type": "decision",
-      "seq": 45,
+      "seq": 49,
       "t": 2,
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
+      "vs": "安可尔叛军突击兵 #1"
     },
     {
       "type": "roll",
-      "seq": 46,
+      "seq": 50,
       "t": 2,
       "who": "战斗工兵",
-      "vs": "安可尔叛军突击兵",
+      "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
       "dice": 67,
       "bonus": 30,
@@ -847,10 +908,10 @@
     },
     {
       "type": "damage",
-      "seq": 47,
+      "seq": 51,
       "t": 2,
       "who": "战斗工兵",
-      "vs": "安可尔叛军突击兵",
+      "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
       "raw": 7,
       "crit": false,
@@ -860,26 +921,26 @@
     },
     {
       "type": "status",
-      "seq": 48,
+      "seq": 52,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 49,
+      "seq": 53,
       "t": 2,
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
+      "vs": "安可尔叛军突击兵 #1"
     },
     {
       "type": "roll",
-      "seq": 50,
+      "seq": 54,
       "t": 2,
       "who": "掷弹兵",
-      "vs": "安可尔叛军突击兵",
+      "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
       "dice": 27,
       "bonus": 30,
@@ -897,25 +958,25 @@
     },
     {
       "type": "status",
-      "seq": 51,
+      "seq": 55,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 52,
+      "seq": 56,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
       "vs": "医疗兵"
     },
     {
       "type": "roll",
-      "seq": 53,
+      "seq": 57,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 17,
@@ -934,9 +995,9 @@
     },
     {
       "type": "roll",
-      "seq": 54,
+      "seq": 58,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 92,
@@ -955,9 +1016,9 @@
     },
     {
       "type": "damage",
-      "seq": 55,
+      "seq": 59,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "医疗兵",
       "kind": "ranged",
       "raw": 7,
@@ -968,9 +1029,9 @@
     },
     {
       "type": "roll",
-      "seq": 56,
+      "seq": 60,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 43,
@@ -989,25 +1050,25 @@
     },
     {
       "type": "status",
-      "seq": 57,
+      "seq": 61,
       "t": 2,
       "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 58,
+      "seq": 62,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
       "vs": "医疗兵"
     },
     {
       "type": "roll",
-      "seq": 59,
+      "seq": 63,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 12,
@@ -1026,9 +1087,9 @@
     },
     {
       "type": "roll",
-      "seq": 60,
+      "seq": 64,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 89,
@@ -1047,9 +1108,9 @@
     },
     {
       "type": "damage",
-      "seq": 61,
+      "seq": 65,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "医疗兵",
       "kind": "ranged",
       "raw": 6,
@@ -1060,9 +1121,9 @@
     },
     {
       "type": "roll",
-      "seq": 62,
+      "seq": 66,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 9,
@@ -1081,25 +1142,25 @@
     },
     {
       "type": "status",
-      "seq": 63,
+      "seq": 67,
       "t": 2,
       "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 64,
+      "seq": 68,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
       "vs": "医疗兵"
     },
     {
       "type": "roll",
-      "seq": 65,
+      "seq": 69,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 58,
@@ -1118,9 +1179,9 @@
     },
     {
       "type": "roll",
-      "seq": 66,
+      "seq": 70,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 100,
@@ -1139,9 +1200,9 @@
     },
     {
       "type": "damage",
-      "seq": 67,
+      "seq": 71,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "医疗兵",
       "kind": "ranged",
       "raw": 8,
@@ -1152,9 +1213,9 @@
     },
     {
       "type": "roll",
-      "seq": 68,
+      "seq": 72,
       "t": 2,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "医疗兵",
       "kind": "ranged",
       "dice": 41,
@@ -1173,44 +1234,153 @@
     },
     {
       "type": "status",
-      "seq": 69,
+      "seq": 73,
       "t": 2,
       "who": "医疗兵",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 70,
+      "seq": 74,
       "t": 2,
       "who": "医疗兵",
       "down": 1,
-      "note": "濒死"
+      "down_t": 0,
+      "note": "濒死（可挣扎，未死亡）"
     },
     {
       "type": "turn_end",
-      "seq": 71,
+      "seq": 75,
       "t": 2
     },
     {
       "type": "turn_start",
-      "seq": 72,
+      "seq": 76,
       "t": 3
     },
     {
+      "type": "turn_snapshot",
+      "seq": 77,
+      "t": 3,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 1,
+          "hp": 28,
+          "maxhp": 28,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 1,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军突击兵 #1",
+          "side": "e",
+          "pos": 6,
+          "hp": 15,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #2",
+          "side": "e",
+          "pos": 6,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #3",
+          "side": "e",
+          "pos": 6,
+          "hp": 22,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军射手",
+          "side": "e",
+          "pos": 8,
+          "hp": 0,
+          "maxhp": 19,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军医疗兵",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 78,
+      "t": 3,
+      "order": [
+        "战斗工兵",
+        "掷弹兵",
+        "安可尔叛军突击兵 #1",
+        "安可尔叛军突击兵 #2",
+        "安可尔叛军突击兵 #3"
+      ]
+    },
+    {
       "type": "decision",
-      "seq": 73,
+      "seq": 79,
       "t": 3,
       "who": "战斗工兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
+      "vs": "安可尔叛军突击兵 #1"
     },
     {
       "type": "roll",
-      "seq": 74,
+      "seq": 80,
       "t": 3,
       "who": "战斗工兵",
-      "vs": "安可尔叛军突击兵",
+      "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
       "dice": 23,
       "bonus": 30,
@@ -1228,26 +1398,26 @@
     },
     {
       "type": "status",
-      "seq": 75,
+      "seq": 81,
       "t": 3,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 76,
+      "seq": 82,
       "t": 3,
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
+      "vs": "安可尔叛军突击兵 #1"
     },
     {
       "type": "roll",
-      "seq": 77,
+      "seq": 83,
       "t": 3,
       "who": "掷弹兵",
-      "vs": "安可尔叛军突击兵",
+      "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
       "dice": 4,
       "bonus": 30,
@@ -1265,25 +1435,25 @@
     },
     {
       "type": "status",
-      "seq": 78,
+      "seq": 84,
       "t": 3,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 79,
+      "seq": 85,
       "t": 3,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "action": "ranged",
       "reason": "射程内",
       "vs": "战斗工兵"
     },
     {
       "type": "roll",
-      "seq": 80,
+      "seq": 86,
       "t": 3,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
       "dice": 23,
@@ -1302,9 +1472,9 @@
     },
     {
       "type": "roll",
-      "seq": 81,
+      "seq": 87,
       "t": 3,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
       "dice": 44,
@@ -1323,106 +1493,14 @@
     },
     {
       "type": "roll",
-      "seq": 82,
+      "seq": 88,
       "t": 3,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
       "dice": 28,
       "bonus": 20,
       "total": 48,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 83,
-      "t": 3,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 84,
-      "t": 3,
-      "who": "安可尔叛军突击兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵"
-    },
-    {
-      "type": "roll",
-      "seq": 85,
-      "t": 3,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 94,
-      "bonus": 20,
-      "total": 114,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 86,
-      "t": 3,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "roll",
-      "seq": 87,
-      "t": 3,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 20,
-      "bonus": 20,
-      "total": 40,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "roll",
-      "seq": 88,
-      "t": 3,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 25,
-      "bonus": 20,
-      "total": 45,
       "target": 90,
       "mods": {
         "range": 0,
@@ -1445,7 +1523,7 @@
       "type": "decision",
       "seq": 90,
       "t": 3,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
       "vs": "战斗工兵"
@@ -1454,388 +1532,7 @@
       "type": "roll",
       "seq": 91,
       "t": 3,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 12,
-      "bonus": 20,
-      "total": 32,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "roll",
-      "seq": 92,
-      "t": 3,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 22,
-      "bonus": 20,
-      "total": 42,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "roll",
-      "seq": 93,
-      "t": 3,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 4,
-      "bonus": 20,
-      "total": 24,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 94,
-      "t": 3,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "turn_end",
-      "seq": 95,
-      "t": 3
-    },
-    {
-      "type": "turn_start",
-      "seq": 96,
-      "t": 4
-    },
-    {
-      "type": "decision",
-      "seq": 97,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵"
-    },
-    {
-      "type": "roll",
-      "seq": 98,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 42,
-      "bonus": 20,
-      "total": 62,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "roll",
-      "seq": 99,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 53,
-      "bonus": 20,
-      "total": 73,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "roll",
-      "seq": 100,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 42,
-      "bonus": 20,
-      "total": 62,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 101,
-      "t": 4,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 102,
-      "t": 4,
-      "who": "掷弹兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
-    },
-    {
-      "type": "roll",
-      "seq": 103,
-      "t": 4,
-      "who": "掷弹兵",
-      "vs": "安可尔叛军突击兵",
-      "kind": "ranged",
-      "dice": 39,
-      "bonus": 30,
-      "total": 69,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 104,
-      "t": 4,
-      "who": "掷弹兵",
-      "vs": "安可尔叛军突击兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 7
-    },
-    {
-      "type": "status",
-      "seq": 105,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 106,
-      "t": 4,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
-    },
-    {
-      "type": "roll",
-      "seq": 107,
-      "t": 4,
-      "who": "战斗工兵",
-      "vs": "安可尔叛军突击兵",
-      "kind": "ranged",
-      "dice": 63,
-      "bonus": 30,
-      "total": 93,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 108,
-      "t": 4,
-      "who": "战斗工兵",
-      "vs": "安可尔叛军突击兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 0,
-      "final": 7
-    },
-    {
-      "type": "status",
-      "seq": 109,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 110,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵"
-    },
-    {
-      "type": "roll",
-      "seq": 111,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 19,
-      "bonus": 20,
-      "total": 39,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "roll",
-      "seq": 112,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 49,
-      "bonus": 20,
-      "total": 69,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "roll",
-      "seq": 113,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 36,
-      "bonus": 20,
-      "total": 56,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 114,
-      "t": 4,
-      "who": "战斗工兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 115,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "战斗工兵"
-    },
-    {
-      "type": "roll",
-      "seq": 116,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "dice": 96,
-      "bonus": 20,
-      "total": 116,
-      "target": 90,
-      "mods": {
-        "range": 0,
-        "cover": 30,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 117,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
-    },
-    {
-      "type": "roll",
-      "seq": 118,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
       "dice": 94,
@@ -1854,9 +1551,9 @@
     },
     {
       "type": "damage",
-      "seq": 119,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
+      "seq": 92,
+      "t": 3,
+      "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
       "raw": 7,
@@ -1867,14 +1564,35 @@
     },
     {
       "type": "roll",
-      "seq": 120,
-      "t": 4,
-      "who": "安可尔叛军突击兵",
+      "seq": 93,
+      "t": 3,
+      "who": "安可尔叛军突击兵 #2",
       "vs": "战斗工兵",
       "kind": "ranged",
-      "dice": 8,
+      "dice": 20,
       "bonus": 20,
-      "total": 28,
+      "total": 40,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "roll",
+      "seq": 94,
+      "t": 3,
+      "who": "安可尔叛军突击兵 #2",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 25,
+      "bonus": 20,
+      "total": 45,
       "target": 90,
       "mods": {
         "range": 0,
@@ -1888,84 +1606,30 @@
     },
     {
       "type": "status",
-      "seq": 121,
-      "t": 4,
+      "seq": 95,
+      "t": 3,
       "who": "战斗工兵",
       "kind": "suppressed"
     },
     {
-      "type": "status",
-      "seq": 122,
-      "t": 4,
-      "who": "医疗兵",
-      "kind": "comatose"
-    },
-    {
-      "type": "turn_end",
-      "seq": 123,
-      "t": 4
-    },
-    {
-      "type": "turn_start",
-      "seq": 124,
-      "t": 5
-    },
-    {
       "type": "decision",
-      "seq": 125,
-      "t": 5,
-      "who": "战斗工兵",
-      "action": "ranged",
-      "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
-    },
-    {
-      "type": "roll",
-      "seq": 126,
-      "t": 5,
-      "who": "战斗工兵",
-      "vs": "安可尔叛军突击兵",
-      "kind": "ranged",
-      "dice": 10,
-      "bonus": 30,
-      "total": 40,
-      "target": 50,
-      "mods": {
-        "range": 0,
-        "cover": 0,
-        "close": 0,
-        "morale": 0,
-        "evade": 0,
-        "skill": 0
-      },
-      "result": "miss"
-    },
-    {
-      "type": "status",
-      "seq": 127,
-      "t": 5,
-      "who": "安可尔叛军突击兵",
-      "kind": "suppressed"
-    },
-    {
-      "type": "decision",
-      "seq": 128,
-      "t": 5,
-      "who": "安可尔叛军突击兵",
+      "seq": 96,
+      "t": 3,
+      "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
       "vs": "战斗工兵"
     },
     {
       "type": "roll",
-      "seq": 129,
-      "t": 5,
-      "who": "安可尔叛军突击兵",
+      "seq": 97,
+      "t": 3,
+      "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
-      "dice": 93,
+      "dice": 12,
       "bonus": 20,
-      "total": 113,
+      "total": 32,
       "target": 90,
       "mods": {
         "range": 0,
@@ -1975,26 +1639,13 @@
         "evade": 0,
         "skill": 0
       },
-      "result": "hit"
-    },
-    {
-      "type": "damage",
-      "seq": 130,
-      "t": 5,
-      "who": "安可尔叛军突击兵",
-      "vs": "战斗工兵",
-      "kind": "ranged",
-      "raw": 7,
-      "crit": false,
-      "flat": 0,
-      "armor": 1,
-      "final": 6
+      "result": "miss"
     },
     {
       "type": "roll",
-      "seq": 131,
-      "t": 5,
-      "who": "安可尔叛军突击兵",
+      "seq": 98,
+      "t": 3,
+      "who": "安可尔叛军突击兵 #3",
       "vs": "战斗工兵",
       "kind": "ranged",
       "dice": 22,
@@ -2013,9 +1664,748 @@
     },
     {
       "type": "roll",
+      "seq": 99,
+      "t": 3,
+      "who": "安可尔叛军突击兵 #3",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 4,
+      "bonus": 20,
+      "total": 24,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 100,
+      "t": 3,
+      "who": "战斗工兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "turn_end",
+      "seq": 101,
+      "t": 3
+    },
+    {
+      "type": "turn_start",
+      "seq": 102,
+      "t": 4
+    },
+    {
+      "type": "turn_snapshot",
+      "seq": 103,
+      "t": 4,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 1,
+          "hp": 22,
+          "maxhp": 28,
+          "down": 0,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 1,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军突击兵 #1",
+          "side": "e",
+          "pos": 6,
+          "hp": 15,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #2",
+          "side": "e",
+          "pos": 6,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #3",
+          "side": "e",
+          "pos": 6,
+          "hp": 22,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军射手",
+          "side": "e",
+          "pos": 8,
+          "hp": 0,
+          "maxhp": 19,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军医疗兵",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 104,
+      "t": 4,
+      "order": [
+        "安可尔叛军突击兵 #3",
+        "掷弹兵",
+        "战斗工兵",
+        "安可尔叛军突击兵 #2",
+        "安可尔叛军突击兵 #1"
+      ]
+    },
+    {
+      "type": "decision",
+      "seq": 105,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #3",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "战斗工兵"
+    },
+    {
+      "type": "roll",
+      "seq": 106,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #3",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 42,
+      "bonus": 20,
+      "total": 62,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "roll",
+      "seq": 107,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #3",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 53,
+      "bonus": 20,
+      "total": 73,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "roll",
+      "seq": 108,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #3",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 42,
+      "bonus": 20,
+      "total": 62,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 109,
+      "t": 4,
+      "who": "战斗工兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 110,
+      "t": 4,
+      "who": "掷弹兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "安可尔叛军突击兵 #1"
+    },
+    {
+      "type": "roll",
+      "seq": 111,
+      "t": 4,
+      "who": "掷弹兵",
+      "vs": "安可尔叛军突击兵 #1",
+      "kind": "ranged",
+      "dice": 39,
+      "bonus": 30,
+      "total": 69,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 112,
+      "t": 4,
+      "who": "掷弹兵",
+      "vs": "安可尔叛军突击兵 #1",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 7
+    },
+    {
+      "type": "status",
+      "seq": 113,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 114,
+      "t": 4,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "安可尔叛军突击兵 #1"
+    },
+    {
+      "type": "roll",
+      "seq": 115,
+      "t": 4,
+      "who": "战斗工兵",
+      "vs": "安可尔叛军突击兵 #1",
+      "kind": "ranged",
+      "dice": 63,
+      "bonus": 30,
+      "total": 93,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 116,
+      "t": 4,
+      "who": "战斗工兵",
+      "vs": "安可尔叛军突击兵 #1",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 0,
+      "final": 7
+    },
+    {
+      "type": "status",
+      "seq": 117,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 118,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #2",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "战斗工兵"
+    },
+    {
+      "type": "roll",
+      "seq": 119,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #2",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 19,
+      "bonus": 20,
+      "total": 39,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "roll",
+      "seq": 120,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #2",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 49,
+      "bonus": 20,
+      "total": 69,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "roll",
+      "seq": 121,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #2",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 36,
+      "bonus": 20,
+      "total": 56,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 122,
+      "t": 4,
+      "who": "战斗工兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 123,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "战斗工兵"
+    },
+    {
+      "type": "roll",
+      "seq": 124,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 96,
+      "bonus": 20,
+      "total": 116,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 125,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
+    },
+    {
+      "type": "roll",
+      "seq": 126,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 94,
+      "bonus": 20,
+      "total": 114,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 127,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
+    },
+    {
+      "type": "roll",
+      "seq": 128,
+      "t": 4,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 8,
+      "bonus": 20,
+      "total": 28,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 129,
+      "t": 4,
+      "who": "战斗工兵",
+      "kind": "suppressed"
+    },
+    {
+      "type": "status",
+      "seq": 130,
+      "t": 4,
+      "who": "医疗兵",
+      "kind": "comatose"
+    },
+    {
+      "type": "turn_end",
+      "seq": 131,
+      "t": 4
+    },
+    {
+      "type": "turn_start",
       "seq": 132,
+      "t": 5
+    },
+    {
+      "type": "turn_snapshot",
+      "seq": 133,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 1,
+          "hp": 10,
+          "maxhp": 28,
+          "down": 0,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军突击兵 #1",
+          "side": "e",
+          "pos": 6,
+          "hp": 1,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #2",
+          "side": "e",
+          "pos": 6,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #3",
+          "side": "e",
+          "pos": 6,
+          "hp": 22,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军射手",
+          "side": "e",
+          "pos": 8,
+          "hp": 0,
+          "maxhp": 19,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军医疗兵",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "initiative_order",
+      "seq": 134,
+      "t": 5,
+      "order": [
+        "战斗工兵",
+        "安可尔叛军突击兵 #1",
+        "安可尔叛军突击兵 #2",
+        "安可尔叛军突击兵 #3",
+        "掷弹兵"
+      ]
+    },
+    {
+      "type": "decision",
+      "seq": 135,
+      "t": 5,
+      "who": "战斗工兵",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "安可尔叛军突击兵 #1"
+    },
+    {
+      "type": "roll",
+      "seq": 136,
+      "t": 5,
+      "who": "战斗工兵",
+      "vs": "安可尔叛军突击兵 #1",
+      "kind": "ranged",
+      "dice": 10,
+      "bonus": 30,
+      "total": 40,
+      "target": 50,
+      "mods": {
+        "range": 0,
+        "cover": 0,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "status",
+      "seq": 137,
+      "t": 5,
+      "who": "安可尔叛军突击兵 #1",
+      "kind": "suppressed"
+    },
+    {
+      "type": "decision",
+      "seq": 138,
+      "t": 5,
+      "who": "安可尔叛军突击兵 #1",
+      "action": "ranged",
+      "reason": "射程内",
+      "vs": "战斗工兵"
+    },
+    {
+      "type": "roll",
+      "seq": 139,
+      "t": 5,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 93,
+      "bonus": 20,
+      "total": 113,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "hit"
+    },
+    {
+      "type": "damage",
+      "seq": 140,
+      "t": 5,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "raw": 7,
+      "crit": false,
+      "flat": 0,
+      "armor": 1,
+      "final": 6
+    },
+    {
+      "type": "roll",
+      "seq": 141,
+      "t": 5,
+      "who": "安可尔叛军突击兵 #1",
+      "vs": "战斗工兵",
+      "kind": "ranged",
+      "dice": 22,
+      "bonus": 20,
+      "total": 42,
+      "target": 90,
+      "mods": {
+        "range": 0,
+        "cover": 30,
+        "close": 0,
+        "morale": 0,
+        "evade": 0,
+        "skill": 0
+      },
+      "result": "miss"
+    },
+    {
+      "type": "roll",
+      "seq": 142,
+      "t": 5,
+      "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
       "dice": 97,
@@ -2034,9 +2424,9 @@
     },
     {
       "type": "damage",
-      "seq": 133,
+      "seq": 143,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "vs": "战斗工兵",
       "kind": "ranged",
       "raw": 7,
@@ -2047,25 +2437,25 @@
     },
     {
       "type": "status",
-      "seq": 134,
+      "seq": 144,
       "t": 5,
       "who": "战斗工兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 135,
+      "seq": 145,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "action": "ranged",
       "reason": "射程内",
       "vs": "掷弹兵"
     },
     {
       "type": "roll",
-      "seq": 136,
+      "seq": 146,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "掷弹兵",
       "kind": "ranged",
       "dice": 53,
@@ -2084,9 +2474,9 @@
     },
     {
       "type": "roll",
-      "seq": 137,
+      "seq": 147,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "掷弹兵",
       "kind": "ranged",
       "dice": 35,
@@ -2105,9 +2495,9 @@
     },
     {
       "type": "roll",
-      "seq": 138,
+      "seq": 148,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #2",
       "vs": "掷弹兵",
       "kind": "ranged",
       "dice": 17,
@@ -2126,25 +2516,25 @@
     },
     {
       "type": "status",
-      "seq": 139,
+      "seq": 149,
       "t": 5,
       "who": "掷弹兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 140,
+      "seq": 150,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "action": "ranged",
       "reason": "射程内",
       "vs": "掷弹兵"
     },
     {
       "type": "roll",
-      "seq": 141,
+      "seq": 151,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
       "dice": 54,
@@ -2163,9 +2553,9 @@
     },
     {
       "type": "roll",
-      "seq": 142,
+      "seq": 152,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
       "dice": 74,
@@ -2184,9 +2574,9 @@
     },
     {
       "type": "damage",
-      "seq": 143,
+      "seq": 153,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
       "raw": 6,
@@ -2197,9 +2587,9 @@
     },
     {
       "type": "roll",
-      "seq": 144,
+      "seq": 154,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
       "dice": 95,
@@ -2218,9 +2608,9 @@
     },
     {
       "type": "damage",
-      "seq": 145,
+      "seq": 155,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #3",
       "vs": "掷弹兵",
       "kind": "ranged",
       "raw": 7,
@@ -2231,26 +2621,26 @@
     },
     {
       "type": "status",
-      "seq": 146,
+      "seq": 156,
       "t": 5,
       "who": "掷弹兵",
       "kind": "suppressed"
     },
     {
       "type": "decision",
-      "seq": 147,
+      "seq": 157,
       "t": 5,
       "who": "掷弹兵",
       "action": "ranged",
       "reason": "射程内",
-      "vs": "安可尔叛军突击兵"
+      "vs": "安可尔叛军突击兵 #1"
     },
     {
       "type": "roll",
-      "seq": 148,
+      "seq": 158,
       "t": 5,
       "who": "掷弹兵",
-      "vs": "安可尔叛军突击兵",
+      "vs": "安可尔叛军突击兵 #1",
       "kind": "ranged",
       "dice": 29,
       "bonus": 30,
@@ -2268,32 +2658,133 @@
     },
     {
       "type": "status",
-      "seq": 149,
+      "seq": 159,
       "t": 5,
-      "who": "安可尔叛军突击兵",
+      "who": "安可尔叛军突击兵 #1",
       "kind": "suppressed"
     },
     {
       "type": "unit_down",
-      "seq": 150,
+      "seq": 160,
       "t": 5,
       "who": "战斗工兵",
       "down": 1,
-      "note": "濒死"
+      "down_t": 0,
+      "note": "濒死（可挣扎，未死亡）"
     },
     {
       "type": "turn_end",
-      "seq": 151,
+      "seq": 161,
       "t": 5
     },
     {
       "type": "turn_start",
-      "seq": 152,
+      "seq": 162,
       "t": 6
     },
     {
+      "type": "turn_snapshot",
+      "seq": 163,
+      "t": 6,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 20,
+          "maxhp": 31,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 1,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军突击兵 #1",
+          "side": "e",
+          "pos": 6,
+          "hp": 1,
+          "maxhp": 34,
+          "down": 0,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军突击兵 #2",
+          "side": "e",
+          "pos": 6,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #3",
+          "side": "e",
+          "pos": 6,
+          "hp": 22,
+          "maxhp": 34,
+          "down": 0,
+          "status": []
+        },
+        {
+          "label": "安可尔叛军射手",
+          "side": "e",
+          "pos": 8,
+          "hp": 0,
+          "maxhp": 19,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军医疗兵",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
       "type": "battle_end",
-      "seq": 153,
+      "seq": 164,
       "outcome": "撤退",
       "rounds": 6,
       "win": 0
