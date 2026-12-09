@@ -588,6 +588,7 @@
       "who": "伊萨红巫师",
       "down": 3,
       "down_t": 0,
+      "killer": "猎骑兵",
       "note": "死亡"
     },
     {
@@ -1104,6 +1105,7 @@
       "who": "伊萨步弓手",
       "down": 3,
       "down_t": 0,
+      "killer": "猎骑兵",
       "note": "死亡"
     },
     {
@@ -1429,6 +1431,7 @@
       "who": "猎骑兵",
       "down": 1,
       "down_t": 0,
+      "killer": "伊萨武士 #2",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -1438,6 +1441,7 @@
       "who": "伊萨武士 #1",
       "down": 3,
       "down_t": 0,
+      "killer": "医疗兵",
       "note": "死亡"
     },
     {
@@ -1780,6 +1784,7 @@
       "who": "猎骑兵",
       "down": 2,
       "down_t": 1,
+      "killer": null,
       "note": "濒死挣脱失败→昏迷"
     },
     {
@@ -2108,6 +2113,7 @@
       "who": "猎骑兵",
       "down": 1,
       "down_t": 0,
+      "killer": "伊萨武士 #2",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -2117,6 +2123,7 @@
       "who": "医疗兵",
       "down": 1,
       "down_t": 0,
+      "killer": "伊萨武士 #3",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -2126,6 +2133,7 @@
       "who": "伊萨武士 #3",
       "down": 3,
       "down_t": 0,
+      "killer": "掷弹兵",
       "note": "死亡"
     },
     {
@@ -2407,6 +2415,7 @@
       "who": "医疗兵",
       "down": 2,
       "down_t": 1,
+      "killer": null,
       "note": "濒死挣脱失败→昏迷"
     },
     {
@@ -2669,6 +2678,7 @@
       "who": "猎骑兵",
       "down": 2,
       "down_t": 2,
+      "killer": null,
       "note": "濒死挣脱失败→昏迷"
     },
     {
@@ -3165,6 +3175,7 @@
       "who": "伊萨武士 #2",
       "down": 3,
       "down_t": 0,
+      "killer": "战斗工兵",
       "note": "死亡"
     },
     {
@@ -3281,8 +3292,112 @@
       ]
     },
     {
-      "type": "battle_end",
+      "type": "final_snapshot",
       "seq": 188,
+      "dmg_sum": 266,
+      "t": 10,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 3,
+          "hp": 6,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "伊萨武士 #1",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": []
+        },
+        {
+          "label": "伊萨武士 #2",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨武士 #3",
+          "side": "e",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 31,
+          "down": 3,
+          "fate": "死亡",
+          "status": []
+        },
+        {
+          "label": "伊萨步弓手",
+          "side": "e",
+          "pos": 6,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨红巫师",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "battle_end",
+      "seq": 189,
       "outcome": "全歼",
       "rounds": 10,
       "win": 1

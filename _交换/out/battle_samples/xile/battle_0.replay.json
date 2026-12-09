@@ -736,6 +736,7 @@
       "who": "猎骑兵",
       "down": 1,
       "down_t": 0,
+      "killer": "西勒游击指挥官",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -745,6 +746,7 @@
       "who": "西勒游击队员 #1",
       "down": 3,
       "down_t": 0,
+      "killer": "医疗兵",
       "note": "死亡"
     },
     {
@@ -754,6 +756,7 @@
       "who": "西勒游击射手",
       "down": 3,
       "down_t": 0,
+      "killer": "掷弹兵",
       "note": "死亡"
     },
     {
@@ -898,6 +901,7 @@
       "who": "猎骑兵",
       "down": 2,
       "down_t": 0,
+      "killer": null,
       "note": "急救成功→昏迷"
     },
     {
@@ -1138,6 +1142,7 @@
       "who": "西勒游击队员 #2",
       "down": 3,
       "down_t": 0,
+      "killer": "战斗工兵",
       "note": "死亡"
     },
     {
@@ -1147,6 +1152,7 @@
       "who": "西勒游击队员 #3",
       "down": 3,
       "down_t": 0,
+      "killer": "掷弹兵",
       "note": "死亡"
     },
     {
@@ -1646,6 +1652,7 @@
       "who": "西勒游击指挥官",
       "down": 3,
       "down_t": 0,
+      "killer": "医疗兵",
       "note": "死亡"
     },
     {
@@ -1768,8 +1775,118 @@
       ]
     },
     {
-      "type": "battle_end",
+      "type": "final_snapshot",
       "seq": 93,
+      "dmg_sum": 129,
+      "t": 5,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 1,
+          "maxhp": 25,
+          "down": 0,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 1,
+          "hp": 28,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 19,
+          "maxhp": 25,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "西勒游击队员 #1",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "西勒游击队员 #2",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "西勒游击队员 #3",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "西勒游击射手",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 13,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "西勒游击指挥官",
+          "side": "e",
+          "pos": 8,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "battle_end",
+      "seq": 94,
       "outcome": "全歼",
       "rounds": 5,
       "win": 1

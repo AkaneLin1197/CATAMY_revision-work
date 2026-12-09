@@ -937,6 +937,7 @@
       "who": "猎骑兵",
       "down": 1,
       "down_t": 0,
+      "killer": "安可尔叛军突击兵 #1",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -946,6 +947,7 @@
       "who": "安可尔叛军射手",
       "down": 3,
       "down_t": 0,
+      "killer": "医疗兵",
       "note": "死亡"
     },
     {
@@ -955,6 +957,7 @@
       "who": "安可尔叛军医疗兵",
       "down": 3,
       "down_t": 0,
+      "killer": "掷弹兵",
       "note": "死亡"
     },
     {
@@ -1208,6 +1211,7 @@
       "who": "猎骑兵",
       "down": 2,
       "down_t": 0,
+      "killer": null,
       "note": "急救成功→昏迷"
     },
     {
@@ -1601,6 +1605,7 @@
       "who": "战斗工兵",
       "down": 1,
       "down_t": 0,
+      "killer": "安可尔叛军突击兵 #3",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -1610,6 +1615,7 @@
       "who": "医疗兵",
       "down": 1,
       "down_t": 0,
+      "killer": "安可尔叛军突击兵 #1",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -1730,8 +1736,116 @@
       ]
     },
     {
-      "type": "battle_end",
+      "type": "final_snapshot",
       "seq": 91,
+      "dmg_sum": 152,
+      "t": 3,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 1,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 1,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 1,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军突击兵 #1",
+          "side": "e",
+          "pos": 6,
+          "hp": 15,
+          "maxhp": 34,
+          "down": 0,
+          "fate": "逃离",
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #2",
+          "side": "e",
+          "pos": 6,
+          "hp": 34,
+          "maxhp": 34,
+          "down": 0,
+          "fate": "逃离",
+          "status": []
+        },
+        {
+          "label": "安可尔叛军突击兵 #3",
+          "side": "e",
+          "pos": 6,
+          "hp": 22,
+          "maxhp": 34,
+          "down": 0,
+          "fate": "逃离",
+          "status": []
+        },
+        {
+          "label": "安可尔叛军射手",
+          "side": "e",
+          "pos": 8,
+          "hp": 0,
+          "maxhp": 19,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "安可尔叛军医疗兵",
+          "side": "e",
+          "pos": 11,
+          "hp": 0,
+          "maxhp": 16,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "battle_end",
+      "seq": 92,
       "outcome": "撤退",
       "rounds": 3,
       "win": 0

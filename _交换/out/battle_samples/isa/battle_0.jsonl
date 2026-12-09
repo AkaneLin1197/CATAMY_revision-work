@@ -27,7 +27,7 @@
 {"type": "roll", "seq": 27, "t": 1, "who": "医疗兵", "vs": "伊萨步弓手", "kind": "ranged", "reach": {"n": 8, "min": 0, "extend": true}, "dice": 67, "bonus": 30, "total": 97, "target": 50, "mods": {"range": 0, "cover": 0, "close": 0, "morale": 0, "fatigue": 0, "evade": 0, "skill": 0}, "result": "hit"}
 {"type": "damage", "seq": 28, "t": 1, "who": "医疗兵", "vs": "伊萨步弓手", "kind": "ranged", "raw": 7, "crit": false, "flat": 0, "armor": 0, "final": 7}
 {"type": "status", "seq": 29, "t": 1, "who": "伊萨步弓手", "kind": "suppressed"}
-{"type": "unit_down", "seq": 30, "t": 1, "who": "伊萨红巫师", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 30, "t": 1, "who": "伊萨红巫师", "down": 3, "down_t": 0, "killer": "猎骑兵", "note": "死亡"}
 {"type": "turn_end", "seq": 31, "t": 1}
 {"type": "turn_start", "seq": 32, "t": 2}
 {"type": "turn_snapshot", "seq": 33, "t": 2, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 1, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #1", "side": "e", "pos": 4, "hp": 19, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #2", "side": "e", "pos": 4, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #3", "side": "e", "pos": 4, "hp": 19, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨步弓手", "side": "e", "pos": 6, "hp": 9, "maxhp": 28, "down": 0, "fate": null, "status": ["suppressed"]}, {"label": "伊萨红巫师", "side": "e", "pos": 11, "hp": 0, "maxhp": 25, "down": 3, "fate": "死亡", "status": ["suppressed"]}]}
@@ -59,7 +59,7 @@
 {"type": "decision", "seq": 59, "t": 2, "who": "伊萨武士 #2", "action": "melee", "reason": "接敌", "vs": "猎骑兵"}
 {"type": "roll", "seq": 60, "t": 2, "who": "伊萨武士 #2", "vs": "猎骑兵", "kind": "melee", "bonus": 40, "mods": {"morale": 0, "parry": 15, "mass_atk": 0, "mass_def": 0, "fatigue": 0, "grapple_adv": 0}, "result": "hit"}
 {"type": "damage", "seq": 61, "t": 2, "who": "伊萨武士 #2", "vs": "猎骑兵", "kind": "melee", "raw": 12, "crit": false, "flat": 0, "armor": 1, "final": 11}
-{"type": "unit_down", "seq": 62, "t": 2, "who": "伊萨步弓手", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 62, "t": 2, "who": "伊萨步弓手", "down": 3, "down_t": 0, "killer": "猎骑兵", "note": "死亡"}
 {"type": "turn_end", "seq": 63, "t": 2}
 {"type": "turn_start", "seq": 64, "t": 3}
 {"type": "turn_snapshot", "seq": 65, "t": 3, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 3, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 1, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #1", "side": "e", "pos": 1, "hp": 5, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #2", "side": "e", "pos": 1, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #3", "side": "e", "pos": 1, "hp": 19, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨步弓手", "side": "e", "pos": 6, "hp": 0, "maxhp": 28, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨红巫师", "side": "e", "pos": 11, "hp": 0, "maxhp": 25, "down": 3, "fate": "死亡", "status": ["suppressed"]}]}
@@ -79,8 +79,8 @@
 {"type": "move", "seq": 79, "t": 3, "who": "战斗工兵", "from": 1, "to": 2, "step": -1, "left_cover": false}
 {"type": "decision", "seq": 80, "t": 3, "who": "战斗工兵", "action": "melee", "reason": "接敌", "vs": "伊萨武士 #3"}
 {"type": "roll", "seq": 81, "t": 3, "who": "战斗工兵", "vs": "伊萨武士 #3", "kind": "melee", "bonus": 25, "mods": {"morale": 0, "parry": 40, "mass_atk": 0, "mass_def": 0, "fatigue": 0, "grapple_adv": 0}, "result": "miss"}
-{"type": "unit_down", "seq": 82, "t": 3, "who": "猎骑兵", "down": 1, "down_t": 0, "note": "濒死（可挣扎，未死亡）"}
-{"type": "unit_down", "seq": 83, "t": 3, "who": "伊萨武士 #1", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 82, "t": 3, "who": "猎骑兵", "down": 1, "down_t": 0, "killer": "伊萨武士 #2", "note": "濒死（可挣扎，未死亡）"}
+{"type": "unit_down", "seq": 83, "t": 3, "who": "伊萨武士 #1", "down": 3, "down_t": 0, "killer": "医疗兵", "note": "死亡"}
 {"type": "turn_end", "seq": 84, "t": 3}
 {"type": "turn_start", "seq": 85, "t": 4}
 {"type": "turn_snapshot", "seq": 86, "t": 4, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 0, "maxhp": 25, "down": 1, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 2, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #1", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨武士 #2", "side": "e", "pos": 1, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #3", "side": "e", "pos": 1, "hp": 19, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨步弓手", "side": "e", "pos": 6, "hp": 0, "maxhp": 28, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨红巫师", "side": "e", "pos": 11, "hp": 0, "maxhp": 25, "down": 3, "fate": "死亡", "status": ["suppressed"]}]}
@@ -101,7 +101,7 @@
 {"type": "roll", "seq": 101, "t": 4, "who": "伊萨武士 #2", "vs": "医疗兵", "kind": "melee", "bonus": 40, "mods": {"morale": 0, "parry": 15, "mass_atk": 0, "mass_def": 0, "fatigue": 0, "grapple_adv": 0}, "result": "hit"}
 {"type": "damage", "seq": 102, "t": 4, "who": "伊萨武士 #2", "vs": "医疗兵", "kind": "melee", "raw": 12, "crit": false, "flat": 0, "armor": 1, "final": 11}
 {"type": "decision", "seq": 103, "t": 4, "who": "医疗兵", "action": "revive", "reason": "队友急救失败", "vs": "猎骑兵"}
-{"type": "unit_down", "seq": 104, "t": 4, "who": "猎骑兵", "down": 2, "down_t": 1, "note": "濒死挣脱失败→昏迷"}
+{"type": "unit_down", "seq": 104, "t": 4, "who": "猎骑兵", "down": 2, "down_t": 1, "killer": null, "note": "濒死挣脱失败→昏迷"}
 {"type": "status", "seq": 105, "t": 4, "who": "猎骑兵", "kind": "comatose"}
 {"type": "turn_end", "seq": 106, "t": 4}
 {"type": "turn_start", "seq": 107, "t": 5}
@@ -121,9 +121,9 @@
 {"type": "decision", "seq": 121, "t": 5, "who": "掷弹兵", "action": "melee", "reason": "接敌", "vs": "伊萨武士 #3"}
 {"type": "roll", "seq": 122, "t": 5, "who": "掷弹兵", "vs": "伊萨武士 #3", "kind": "melee", "bonus": 30, "mods": {"morale": 0, "parry": 40, "mass_atk": 0, "mass_def": 0, "fatigue": 0, "grapple_adv": 0}, "result": "hit"}
 {"type": "damage", "seq": 123, "t": 5, "who": "掷弹兵", "vs": "伊萨武士 #3", "kind": "melee", "raw": 8, "crit": false, "flat": 0, "armor": 1, "final": 7}
-{"type": "unit_down", "seq": 124, "t": 5, "who": "猎骑兵", "down": 1, "down_t": 0, "note": "濒死（可挣扎，未死亡）"}
-{"type": "unit_down", "seq": 125, "t": 5, "who": "医疗兵", "down": 1, "down_t": 0, "note": "濒死（可挣扎，未死亡）"}
-{"type": "unit_down", "seq": 126, "t": 5, "who": "伊萨武士 #3", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 124, "t": 5, "who": "猎骑兵", "down": 1, "down_t": 0, "killer": "伊萨武士 #2", "note": "濒死（可挣扎，未死亡）"}
+{"type": "unit_down", "seq": 125, "t": 5, "who": "医疗兵", "down": 1, "down_t": 0, "killer": "伊萨武士 #3", "note": "濒死（可挣扎，未死亡）"}
+{"type": "unit_down", "seq": 126, "t": 5, "who": "伊萨武士 #3", "down": 3, "down_t": 0, "killer": "掷弹兵", "note": "死亡"}
 {"type": "turn_end", "seq": 127, "t": 5}
 {"type": "turn_start", "seq": 128, "t": 6}
 {"type": "turn_snapshot", "seq": 129, "t": 6, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 0, "maxhp": 25, "down": 1, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 3, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 0, "maxhp": 25, "down": 1, "fate": null, "status": []}, {"label": "伊萨武士 #1", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨武士 #2", "side": "e", "pos": 1, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "伊萨武士 #3", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨步弓手", "side": "e", "pos": 6, "hp": 0, "maxhp": 28, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨红巫师", "side": "e", "pos": 11, "hp": 0, "maxhp": 25, "down": 3, "fate": "死亡", "status": ["suppressed"]}]}
@@ -139,7 +139,7 @@
 {"type": "decision", "seq": 139, "t": 6, "who": "掷弹兵", "action": "melee", "reason": "接敌", "vs": "伊萨武士 #2"}
 {"type": "roll", "seq": 140, "t": 6, "who": "掷弹兵", "vs": "伊萨武士 #2", "kind": "melee", "bonus": 30, "mods": {"morale": 0, "parry": 40, "mass_atk": 0, "mass_def": 0, "fatigue": 0, "grapple_adv": 0}, "result": "hit"}
 {"type": "damage", "seq": 141, "t": 6, "who": "掷弹兵", "vs": "伊萨武士 #2", "kind": "melee", "raw": 8, "crit": false, "flat": 0, "armor": 1, "final": 7}
-{"type": "unit_down", "seq": 142, "t": 6, "who": "医疗兵", "down": 2, "down_t": 1, "note": "濒死挣脱失败→昏迷"}
+{"type": "unit_down", "seq": 142, "t": 6, "who": "医疗兵", "down": 2, "down_t": 1, "killer": null, "note": "濒死挣脱失败→昏迷"}
 {"type": "status", "seq": 143, "t": 6, "who": "医疗兵", "kind": "comatose"}
 {"type": "turn_end", "seq": 144, "t": 6}
 {"type": "turn_start", "seq": 145, "t": 7}
@@ -154,7 +154,7 @@
 {"type": "roll", "seq": 154, "t": 7, "who": "掷弹兵", "vs": "伊萨武士 #2", "kind": "melee", "bonus": 30, "mods": {"morale": 0, "parry": 40, "mass_atk": 0, "mass_def": 0, "fatigue": 0, "grapple_adv": 0}, "result": "miss"}
 {"type": "decision", "seq": 155, "t": 7, "who": "伊萨武士 #2", "action": "melee", "reason": "接敌", "vs": "战斗工兵"}
 {"type": "roll", "seq": 156, "t": 7, "who": "伊萨武士 #2", "vs": "战斗工兵", "kind": "melee", "bonus": 40, "mods": {"morale": 0, "parry": 25, "mass_atk": 0, "mass_def": 0, "fatigue": 0, "grapple_adv": 0}, "result": "miss"}
-{"type": "unit_down", "seq": 157, "t": 7, "who": "猎骑兵", "down": 2, "down_t": 2, "note": "濒死挣脱失败→昏迷"}
+{"type": "unit_down", "seq": 157, "t": 7, "who": "猎骑兵", "down": 2, "down_t": 2, "killer": null, "note": "濒死挣脱失败→昏迷"}
 {"type": "status", "seq": 158, "t": 7, "who": "猎骑兵", "kind": "comatose"}
 {"type": "turn_end", "seq": 159, "t": 7}
 {"type": "turn_start", "seq": 160, "t": 8}
@@ -181,8 +181,9 @@
 {"type": "roll", "seq": 181, "t": 9, "who": "战斗工兵", "vs": "伊萨武士 #2", "kind": "ranged", "reach": {"n": 8, "min": 0, "extend": true}, "dice": 30, "bonus": 30, "total": 60, "target": 50, "mods": {"range": 0, "cover": 0, "close": 0, "morale": 0, "fatigue": 0, "evade": 0, "skill": 0}, "result": "hit"}
 {"type": "damage", "seq": 182, "t": 9, "who": "战斗工兵", "vs": "伊萨武士 #2", "kind": "ranged", "raw": 7, "crit": false, "flat": 0, "armor": 0, "final": 7}
 {"type": "status", "seq": 183, "t": 9, "who": "伊萨武士 #2", "kind": "suppressed"}
-{"type": "unit_down", "seq": 184, "t": 9, "who": "伊萨武士 #2", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 184, "t": 9, "who": "伊萨武士 #2", "down": 3, "down_t": 0, "killer": "战斗工兵", "note": "死亡"}
 {"type": "turn_end", "seq": 185, "t": 9}
 {"type": "turn_start", "seq": 186, "t": 10}
 {"type": "turn_snapshot", "seq": 187, "t": 10, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 0, "maxhp": 25, "down": 2, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 3, "hp": 6, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 0, "maxhp": 25, "down": 2, "fate": null, "status": []}, {"label": "伊萨武士 #1", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨武士 #2", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨武士 #3", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨步弓手", "side": "e", "pos": 6, "hp": 0, "maxhp": 28, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨红巫师", "side": "e", "pos": 11, "hp": 0, "maxhp": 25, "down": 3, "fate": "死亡", "status": ["suppressed"]}]}
-{"type": "battle_end", "seq": 188, "outcome": "全歼", "rounds": 10, "win": 1}
+{"type": "final_snapshot", "seq": 188, "dmg_sum": 266, "t": 10, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 0, "maxhp": 25, "down": 2, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 3, "hp": 6, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 0, "maxhp": 25, "down": 2, "fate": null, "status": []}, {"label": "伊萨武士 #1", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨武士 #2", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨武士 #3", "side": "e", "pos": 1, "hp": 0, "maxhp": 31, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨步弓手", "side": "e", "pos": 6, "hp": 0, "maxhp": 28, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨红巫师", "side": "e", "pos": 11, "hp": 0, "maxhp": 25, "down": 3, "fate": "死亡", "status": ["suppressed"]}]}
+{"type": "battle_end", "seq": 189, "outcome": "全歼", "rounds": 10, "win": 1}

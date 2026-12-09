@@ -858,6 +858,7 @@
       "who": "猎骑兵",
       "down": 1,
       "down_t": 0,
+      "killer": "铎勒正规军 #5",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -867,6 +868,7 @@
       "who": "铎勒正规军 #2",
       "down": 3,
       "down_t": 0,
+      "killer": "猎骑兵",
       "note": "死亡"
     },
     {
@@ -1169,6 +1171,7 @@
       "who": "猎骑兵",
       "down": 2,
       "down_t": 0,
+      "killer": null,
       "note": "急救成功→昏迷"
     },
     {
@@ -1804,6 +1807,7 @@
       "who": "医疗兵",
       "down": 1,
       "down_t": 0,
+      "killer": "铎勒正规军 #4",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -2244,6 +2248,7 @@
       "who": "铎勒正规军 #1",
       "down": 3,
       "down_t": 0,
+      "killer": "战斗工兵",
       "note": "死亡"
     },
     {
@@ -3067,6 +3072,7 @@
       "who": "医疗兵",
       "down": 3,
       "down_t": 3,
+      "killer": "铎勒正规军 #4",
       "note": "死亡"
     },
     {
@@ -3438,6 +3444,7 @@
       "who": "战斗工兵",
       "down": 1,
       "down_t": 0,
+      "killer": "铎勒正规军 #4",
       "note": "濒死（可挣扎，未死亡）"
     },
     {
@@ -3447,6 +3454,7 @@
       "who": "铎勒正规军 #3",
       "down": 3,
       "down_t": 0,
+      "killer": "掷弹兵",
       "note": "死亡"
     },
     {
@@ -3571,8 +3579,120 @@
       ]
     },
     {
-      "type": "battle_end",
+      "type": "final_snapshot",
       "seq": 196,
+      "dmg_sum": 223,
+      "t": 8,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 23,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 2,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 1,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 0,
+          "maxhp": 25,
+          "down": 3,
+          "fate": null,
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #1",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #2",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #3",
+          "side": "e",
+          "pos": 10,
+          "hp": 0,
+          "maxhp": 28,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "铎勒正规军 #4",
+          "side": "e",
+          "pos": 10,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": "逃离",
+          "status": []
+        },
+        {
+          "label": "铎勒正规军 #5",
+          "side": "e",
+          "pos": 10,
+          "hp": 16,
+          "maxhp": 28,
+          "down": 0,
+          "fate": "逃离",
+          "status": []
+        }
+      ]
+    },
+    {
+      "type": "battle_end",
+      "seq": 197,
       "outcome": "撤退",
       "rounds": 8,
       "win": 0

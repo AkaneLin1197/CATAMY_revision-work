@@ -425,6 +425,7 @@
       "who": "伊萨征召弓手",
       "down": 3,
       "down_t": 0,
+      "killer": "猎骑兵",
       "note": "死亡"
     },
     {
@@ -781,6 +782,7 @@
       "who": "伊萨征召兵 #1",
       "down": 3,
       "down_t": 0,
+      "killer": "猎骑兵",
       "note": "死亡"
     },
     {
@@ -790,6 +792,7 @@
       "who": "伊萨征召兵 #2",
       "down": 3,
       "down_t": 0,
+      "killer": "战斗工兵",
       "note": "死亡"
     },
     {
@@ -886,8 +889,92 @@
       ]
     },
     {
-      "type": "battle_end",
+      "type": "final_snapshot",
       "seq": 48,
+      "dmg_sum": 58,
+      "t": 3,
+      "units": [
+        {
+          "label": "掷弹兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 31,
+          "maxhp": 31,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "猎骑兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 20,
+          "maxhp": 25,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "战斗工兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 28,
+          "maxhp": 28,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "医疗兵",
+          "side": "p",
+          "pos": 0,
+          "hp": 25,
+          "maxhp": 25,
+          "down": 0,
+          "fate": null,
+          "status": []
+        },
+        {
+          "label": "伊萨征召兵 #1",
+          "side": "e",
+          "pos": 5,
+          "hp": 0,
+          "maxhp": 13,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨征召兵 #2",
+          "side": "e",
+          "pos": 2,
+          "hp": 0,
+          "maxhp": 13,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        },
+        {
+          "label": "伊萨征召弓手",
+          "side": "e",
+          "pos": 9,
+          "hp": 0,
+          "maxhp": 10,
+          "down": 3,
+          "fate": "死亡",
+          "status": [
+            "suppressed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "battle_end",
+      "seq": 49,
       "outcome": "全歼",
       "rounds": 3,
       "win": 1

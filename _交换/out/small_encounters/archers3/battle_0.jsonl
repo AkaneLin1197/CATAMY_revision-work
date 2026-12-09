@@ -19,10 +19,11 @@
 {"type": "roll", "seq": 19, "t": 1, "who": "猎骑兵", "vs": "伊萨征召弓手 #2", "kind": "ranged", "reach": {"n": 10, "min": 0, "extend": true}, "dice": 58, "bonus": 45, "total": 103, "target": 50, "mods": {"range": 0, "cover": 0, "close": 0, "morale": 0, "fatigue": 0, "evade": 0, "skill": 0}, "result": "hit"}
 {"type": "damage", "seq": 20, "t": 1, "who": "猎骑兵", "vs": "伊萨征召弓手 #2", "kind": "ranged", "raw": 10, "crit": false, "flat": 0, "armor": 0, "final": 10}
 {"type": "status", "seq": 21, "t": 1, "who": "伊萨征召弓手 #2", "kind": "suppressed"}
-{"type": "unit_down", "seq": 22, "t": 1, "who": "伊萨征召弓手 #1", "down": 3, "down_t": 0, "note": "死亡"}
-{"type": "unit_down", "seq": 23, "t": 1, "who": "伊萨征召弓手 #2", "down": 3, "down_t": 0, "note": "死亡"}
-{"type": "unit_down", "seq": 24, "t": 1, "who": "伊萨征召弓手 #3", "down": 3, "down_t": 0, "note": "死亡"}
+{"type": "unit_down", "seq": 22, "t": 1, "who": "伊萨征召弓手 #1", "down": 3, "down_t": 0, "killer": "掷弹兵", "note": "死亡"}
+{"type": "unit_down", "seq": 23, "t": 1, "who": "伊萨征召弓手 #2", "down": 3, "down_t": 0, "killer": "猎骑兵", "note": "死亡"}
+{"type": "unit_down", "seq": 24, "t": 1, "who": "伊萨征召弓手 #3", "down": 3, "down_t": 0, "killer": "掷弹兵", "note": "死亡"}
 {"type": "turn_end", "seq": 25, "t": 1}
 {"type": "turn_start", "seq": 26, "t": 2}
 {"type": "turn_snapshot", "seq": 27, "t": 2, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 1, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召弓手 #1", "side": "e", "pos": 9, "hp": 0, "maxhp": 10, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨征召弓手 #2", "side": "e", "pos": 6, "hp": 0, "maxhp": 10, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨征召弓手 #3", "side": "e", "pos": 11, "hp": 0, "maxhp": 10, "down": 3, "fate": "死亡", "status": []}]}
-{"type": "battle_end", "seq": 28, "outcome": "全歼", "rounds": 2, "win": 1}
+{"type": "final_snapshot", "seq": 28, "dmg_sum": 41, "t": 2, "units": [{"label": "掷弹兵", "side": "p", "pos": 0, "hp": 31, "maxhp": 31, "down": 0, "fate": null, "status": []}, {"label": "猎骑兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "战斗工兵", "side": "p", "pos": 1, "hp": 28, "maxhp": 28, "down": 0, "fate": null, "status": []}, {"label": "医疗兵", "side": "p", "pos": 0, "hp": 25, "maxhp": 25, "down": 0, "fate": null, "status": []}, {"label": "伊萨征召弓手 #1", "side": "e", "pos": 9, "hp": 0, "maxhp": 10, "down": 3, "fate": "死亡", "status": []}, {"label": "伊萨征召弓手 #2", "side": "e", "pos": 6, "hp": 0, "maxhp": 10, "down": 3, "fate": "死亡", "status": ["suppressed"]}, {"label": "伊萨征召弓手 #3", "side": "e", "pos": 11, "hp": 0, "maxhp": 10, "down": 3, "fate": "死亡", "status": []}]}
+{"type": "battle_end", "seq": 29, "outcome": "全歼", "rounds": 2, "win": 1}
