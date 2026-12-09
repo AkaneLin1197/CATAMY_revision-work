@@ -181,11 +181,25 @@ function buildActions(){
       else if(e.type==='roll'&&e.who===cur.who){ cur.rolls++; if(e.result==='hit') cur.hits++; }
       else if(e.type==='damage'&&e.who===cur.who){ cur.dmg+=e.final||0; }
       else if(e.type==='damage'&&e.vs===cur.who){ cur.taken+=e.final||0; }
-      // 击倒：按 unit_down.killer（击倒者）归因；killer 是本行动者才计入
-      else if(e.type==='unit_down'&&e.down===3&&e.killer===cur.who){ cur.downs++; }
+      // 击倒：unit_down 是回合末批量发的，killer 未必等于当前 cur.who。
+      // 用全局 killer→action 反查（见下方 killerActs），找不到标未知，不丢击杀。
+      else if(e.type==='unit_down'&&e.down===3){ /* 击倒统一在下方按 killer 回填，避免归错 action */ }
       // 压制：被压制者恰是本行动目标（status 事件 who=被压制者）
       else if(e.type==='status'&&e.kind==='suppressed'&&cur.vs&&e.who===cur.vs){ cur.supp++; }
     }
+  });
+  // 击倒回填：unit_down 回合末批量发，按 killer 反查击倒者自己的 action（同回合最后一个），
+  // 不再要求 killer==当前 cur.who，避免掷弹兵手雷击杀被丢。找不到 killer 的 action 则不计入（账本仍按 killer 记）。
+  EV.forEach((d,i)=>{
+    if(d.type!=='unit_down'||d.down!==3||!d.killer) return;
+    let owner=null;
+    for(let j=i;j>=0;j--){
+      if(EV[j].type==='turn_start') break;
+      if(EV[j].type==='decision'&&EV[j].who===d.killer){ owner=EV[j]; break; }
+    }
+    if(!owner) return;
+    const target=acts.find(x=>x.seq0===owner.seq);
+    if(target) target.downs++;
   });
   // 给每个事件标它所属 action 的评级
   verdicts=new Array(EV.length).fill(null);
