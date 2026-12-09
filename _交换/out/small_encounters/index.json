@@ -1,0 +1,41 @@
+[
+  {
+    "label": "征召兵×3",
+    "slug": "conscripts3",
+    "outcome": "全歼",
+    "win": 1,
+    "rounds": 2,
+    "events": 27,
+    "survivors": 4,
+    "loss": 0.0,
+    "rout_fled": 2,
+    "over5": false,
+    "path": "small_encounters/conscripts3/"
+  },
+  {
+    "label": "征召兵×2+弓手×1",
+    "slug": "mixed",
+    "outcome": "全歼",
+    "win": 1,
+    "rounds": 3,
+    "events": 48,
+    "survivors": 4,
+    "loss": 4.6,
+    "rout_fled": 0,
+    "over5": false,
+    "path": "small_encounters/mixed/"
+  },
+  {
+    "label": "征召弓手×3",
+    "slug": "archers3",
+    "outcome": "全歼",
+    "win": 1,
+    "rounds": 2,
+    "events": 25,
+    "survivors": 4,
+    "loss": 0.0,
+    "rout_fled": 0,
+    "over5": false,
+    "path": "small_encounters/archers3/"
+  }
+]
